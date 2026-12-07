@@ -1,9 +1,10 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/combobox.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/combobox.njk --%>
 <%--
   Renders an input-first combobox component.
 
   @param id {string} [optional] - Unique identifier for the combobox component.
-  @param selected {string|array} [optional] - The initially selected value(s), converted with JteHelper.value.
+  @param selected {string|array} [optional] - The initially selected value(s), converted with JteHelper.value. An empty
+    string selects nothing.
   @param name {string} [optional] - The name attribute for the hidden input storing the selected value.
   @param multiple {boolean} [optional] [default=false] - Enables multiple selection mode with chips.
   @param placeholder {string} [optional] - Placeholder text for the visible input.
@@ -48,8 +49,9 @@
       throw new IllegalArgumentException("only one of selected and selectedList must be specified");
     }
 
-    if (selected != null) {
-      selectedArray = List.of(JteHelper.value(selected));
+    final String selectedValue = JteHelper.value(selected);
+    if (selectedValue != null && !selectedValue.isEmpty()) {
+      selectedArray = List.of(selectedValue);
     } else if (selectedList != null) {
       selectedArray = selectedList.stream().map(JteHelper::value).toList();
     } else {
@@ -81,6 +83,7 @@
             class="${JteHelper.clazz(inputAttrs)}"
             placeholder="${placeholder}"
             autocomplete="off"
+            autocorrect="off"
             spellcheck="false"
             aria-autocomplete="list"
             aria-expanded="false"
@@ -94,6 +97,7 @@
                 role="combobox"
                 placeholder="${placeholder}"
                 autocomplete="off"
+                autocorrect="off"
                 spellcheck="false"
                 aria-autocomplete="list"
                 aria-expanded="false"
@@ -103,7 +107,6 @@
             <span role="group" data-align="inline-end">
                 <button type="button" data-clear aria-label="Clear selection">
                     <svg
-                        class="size-4"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -153,6 +156,7 @@
             class="${JteHelper.clazz(inputAttrs)}"
             placeholder="${placeholder}"
             autocomplete="off"
+            autocorrect="off"
             spellcheck="false"
             aria-autocomplete="list"
             aria-expanded="false"

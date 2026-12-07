@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/select.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/select.njk --%>
 <%--
   Renders a list of items for the select component.
 
@@ -22,14 +22,15 @@
 @for(var entry : ForSupport.of(items))
     !{var itemId = parentIdPrefix + "-" + entry.getIndex();}
     @if(entry.get() instanceof Group group)
-        !{
-            if (group.label() == null) {
-                throw new IllegalArgumentException("Unsupported select group without label: " + group);
-            }
-        }
         !{var groupLabelId = group.id() != null ? group.id() : "group-label-" + itemId;}
-        <div role="group" aria-labelledby="${groupLabelId}" $unsafe{JteHelper.attrs(group.attrs())}>
-            <div role="heading" id="${groupLabelId}">${group.label()}</div>
+        <div
+            role="group"
+            aria-labelledby="${group.label() != null ? groupLabelId : null}"
+            $unsafe{JteHelper.attrs(group.attrs())}
+        >
+            @if(group.label() != null)
+                <div data-group-label aria-hidden="true" id="${groupLabelId}">${group.label()}</div>
+            @endif
             @if(group.items() != null)
                 @template.basecoat.selectRenderItems(
                     items = group.items(),
@@ -41,12 +42,17 @@
     @elseif(entry.get() instanceof Separator)
         <hr role="separator" />
     @elseif(entry.get() instanceof Option option)
+        <%--
+          An option without value submits its trimmed text label. It is rendered as data-value, because Basecoat's
+          scripts would otherwise read the text of rich content instead of the label used for the selection here.
+        --%>
+        !{var optionValue = option.value() != null ? option.value() : (option.label() != null ? option.label().trim() : null);}
         <div
             id="${itemId}"
             role="option"
-            data-value="${option.value()}"
+            data-value="${optionValue}"
             data-label="${option.content() != null ? option.label() : null}"
-            aria-selected="${option.value() != null && selectedArray.contains(option.value()) ? "true" : null}"
+            aria-selected="${optionValue != null && selectedArray.contains(optionValue) ? "true" : null}"
             $unsafe{JteHelper.attrs(option.attrs())}
         >
             @if(option.content() != null)

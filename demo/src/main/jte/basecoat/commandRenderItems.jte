@@ -1,8 +1,9 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/command.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/command.njk --%>
 <%--
   Renders a list of items for the command component.
 
-  @param items {array} - Array of items to render.
+  @param items {array} - Array of items to render. If url is provided, an item renders as <a role="option"> instead of
+    <div role="option">; a disabled link has no href.
   @param parent_id_prefix {string} [optional] - The prefix for the item id.
 --%>
 
@@ -21,14 +22,15 @@
 @for(var entry : ForSupport.of(items))
     !{var itemId = parentIdPrefix + "-" + entry.getIndex();}
     @if(entry.get() instanceof Group group)
-        !{
-            if (group.label() == null) {
-                throw new IllegalArgumentException("Unsupported command group without label: " + group);
-            }
-        }
         !{var groupLabelId = group.id() != null ? group.id() : "group-label-" + itemId;}
-        <div role="group" aria-labelledby="${groupLabelId}" $unsafe{JteHelper.attrs(group.attrs())}>
-            <span role="heading" id="${groupLabelId}">${group.label()}</span>
+        <div
+            role="group"
+            aria-labelledby="${group.label() != null ? groupLabelId : null}"
+            $unsafe{JteHelper.attrs(group.attrs())}
+        >
+            @if(group.label() != null)
+                <span data-group-label aria-hidden="true" id="${groupLabelId}">${group.label()}</span>
+            @endif
             @if(group.items() != null)
                 @template.basecoat.commandRenderItems(
                     items = group.items(),
@@ -37,16 +39,17 @@
             @endif
         </div>
     @elseif(entry.get() instanceof Separator)
-        <hr role="separator" />
+        <hr aria-hidden="true" role="separator" />
     @elseif(entry.get() instanceof MenuItem menuItem)
         @if(menuItem.url() != null)
             <a
                 id="${itemId}"
-                role="menuitem"
-                href="${menuItem.url()}"
+                href="${menuItem.disabled() ? null : menuItem.url()}"
+                tabindex="-1"
+                role="option"
                 data-keywords="${menuItem.keywords()}"
                 aria-disabled="${menuItem.disabled() ? "true" : null}"
-                $unsafe{JteHelper.attrs(menuItem.attrs(), "href")}
+                $unsafe{JteHelper.attrs(menuItem.attrs(), List.of("href", "tabindex"))}
             >
                 ${menuItem.icon()}
                 @if(menuItem.content() != null)
@@ -58,7 +61,7 @@
         @else
             <div
                 id="${itemId}"
-                role="menuitem"
+                role="option"
                 data-keywords="${menuItem.keywords()}"
                 aria-disabled="${menuItem.disabled() ? "true" : null}"
                 $unsafe{JteHelper.attrs(menuItem.attrs())}

@@ -31,6 +31,35 @@
     );
 
     final Content emptyPanel = @`<div class="aspect-video rounded-lg border border-dashed"></div>`;
+
+    final Content outlinePanel = @`
+        @template.examples.adminDashboard.components.dataTable.outlinePanel(
+            page = page,
+            selection = selection,
+            baseUrl = baseUrl,
+            pageSizeItems = pageSizeItems
+        )
+    `;
+
+    final String panelClass = "order-1 mt-6 basis-full!";
+    final List<BasecoatTab> documentTabs = List.of(
+        BasecoatTab.of("Outline")
+            .withTabAttrs(Map.of("data-view", "outline"))
+            .withPanel(outlinePanel)
+            .withPanelAttrs(Map.of("class", panelClass, "data-view", "outline")),
+        BasecoatTab.of(@`Past Performance <span class="badge" data-variant="secondary">3</span>`)
+            .withTabAttrs(Map.of("data-view", "past-performance"))
+            .withPanel(emptyPanel)
+            .withPanelAttrs(Map.of("class", panelClass, "data-view", "past-performance")),
+        BasecoatTab.of(@`Key Personnel <span class="badge" data-variant="secondary">2</span>`)
+            .withTabAttrs(Map.of("data-view", "key-personnel"))
+            .withPanel(emptyPanel)
+            .withPanelAttrs(Map.of("class", panelClass, "data-view", "key-personnel")),
+        BasecoatTab.of("Focus Documents")
+            .withTabAttrs(Map.of("data-view", "focus-documents"))
+            .withPanel(emptyPanel)
+            .withPanelAttrs(Map.of("class", panelClass, "data-view", "focus-documents"))
+    );
 }
 
 <section id="outline-table" class="flex w-full flex-wrap items-center gap-2 px-4 lg:px-6" aria-label="Document views">
@@ -46,31 +75,7 @@
 
     @template.basecoat.tabs(
         id = "document-tabs",
-        tabs = List.of(
-            BasecoatTab.of("Outline")
-                .withTabAttrs(Map.of("data-view", "outline"))
-                .withPanel(@`
-                    @template.examples.adminDashboard.components.dataTable.outlinePanel(
-                        page = page,
-                        selection = selection,
-                        baseUrl = baseUrl,
-                        pageSizeItems = pageSizeItems
-                    )
-                `)
-                .withPanelAttrs(Map.of("class", "order-1 mt-6 basis-full!", "data-view", "outline")),
-            BasecoatTab.of(@`Past Performance <span class="badge" data-variant="secondary">3</span>`)
-                .withTabAttrs(Map.of("data-view", "past-performance"))
-                .withPanel(emptyPanel)
-                .withPanelAttrs(Map.of("class", "order-1 mt-6 basis-full!", "data-view", "past-performance")),
-            BasecoatTab.of(@`Key Personnel <span class="badge" data-variant="secondary">2</span>`)
-                .withTabAttrs(Map.of("data-view", "key-personnel"))
-                .withPanel(emptyPanel)
-                .withPanelAttrs(Map.of("class", "order-1 mt-6 basis-full!", "data-view", "key-personnel")),
-            BasecoatTab.of("Focus Documents")
-                .withTabAttrs(Map.of("data-view", "focus-documents"))
-                .withPanel(emptyPanel)
-                .withPanelAttrs(Map.of("class", "order-1 mt-6 basis-full!", "data-view", "focus-documents"))
-        ),
+        tabs = documentTabs,
         mainAttrs = Map.of("class", "contents!"),
         tablistAttrs = Map.of("class", "hidden lg:flex")
     )

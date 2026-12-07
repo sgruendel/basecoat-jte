@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/card"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Card documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -17,92 +18,109 @@
             <div class="card w-full max-w-sm">
                 <header>
                     <h2>Login to your account</h2>
-                    <p>Enter your details below to login to your account</p>
+                    <p>Enter your email below to login to your account</p>
+                    <div class="card-action">
+                        <button type="button" class="btn" data-variant="link">Sign Up</button>
+                    </div>
                 </header>
-                <section>
-                    <form class="form grid gap-6">
+                <div>
+                    <form class="grid gap-6">
                         <div class="grid gap-2">
-                            <label for="demo-card-form-email">Email</label>
-                            <input type="email" id="demo-card-form-email" />
+                            <label class="label" for="demo-card-form-email">Email</label>
+                            <input class="input" type="email" id="demo-card-form-email" placeholder="m@example.com" />
                         </div>
                         <div class="grid gap-2">
-                            <div class="flex items-center gap-2">
-                                <label for="demo-card-form-password">Password</label>
-                                <a href="#" class="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                                    >Forgot your password?</a
-                                >
+                            <div class="flex items-center">
+                                <label class="label" for="demo-card-form-password">Password</label>
+                                <a href="#" class="ms-auto inline-block text-sm underline-offset-4 hover:underline">
+                                    Forgot your password?
+                                </a>
                             </div>
-                            <input type="password" id="demo-card-form-password" />
+                            <input class="input" type="password" id="demo-card-form-password" />
                         </div>
                     </form>
-                </section>
-                <footer class="flex flex-col items-center gap-2">
+                </div>
+                <footer class="flex-col gap-2">
                     <button type="button" class="btn w-full">Login</button>
-                    <button type="button" class="btn-outline w-full">Login with Google</button>
-                    <p class="mt-4 text-center text-sm">
-                        Don't have an account?
-                        <a href="#" class="underline-offset-4 hover:underline">Sign up</a>
-                    </p>
+                    <button type="button" class="btn w-full" data-variant="outline">Login with Google</button>
                 </footer>
             </div>
 
-            <div class="card">
+            <div class="card w-full max-w-sm">
                 <header>
                     <h2>Meeting Notes</h2>
                     <p>Transcript from the meeting with the client.</p>
                 </header>
-                <section class="text-sm">
+                <div>
                     <p>Client requested dashboard redesign with focus on mobile responsiveness.</p>
-                    <ol class="mt-4 flex list-decimal flex-col gap-2 pl-6">
+                    <ol class="mt-4 flex list-decimal flex-col gap-2 ps-6">
                         <li>New analytics widgets for daily/weekly metrics</li>
                         <li>Simplified navigation menu</li>
                         <li>Dark mode support</li>
                         <li>Timeline: 6 weeks</li>
                         <li>Follow-up meeting scheduled for next Tuesday</li>
                     </ol>
-                </section>
-                <footer class="flex items-center">
-                    <div
-                        class="[&_img]:ring-background flex -space-x-2 [&_img]:size-8 [&_img]:shrink-0 [&_img]:rounded-full [&_img]:object-cover [&_img]:ring-2 [&_img]:grayscale"
-                    >
-                        <img alt="@hunvreus" src="https://github.com/hunvreus.png" />
-                        <img alt="@shadcn" src="https://github.com/shadcn.png" />
-                        <img alt="@adamwathan" src="https://github.com/adamwathan.png" />
+                </div>
+                <footer>
+                    <div class="avatar-group [&_.avatar]:grayscale">
+                        <span class="avatar">
+                            <img src="https://github.com/hunvreus.png" alt="@hunvreus" />
+                            <span aria-hidden="true">HU</span>
+                        </span>
+                        <span class="avatar">
+                            <img src="https://github.com/shadcn.png" alt="@shadcn" />
+                            <span aria-hidden="true">CN</span>
+                        </span>
+                        <span class="avatar">
+                            <img src="https://github.com/adamwathan.png" alt="@adamwathan" />
+                            <span aria-hidden="true">AD</span>
+                        </span>
                     </div>
                 </footer>
             </div>
 
-            <div class="card">
+            <div class="card w-full max-w-sm">
+                <img
+                    alt="Photo by Drew Beamer"
+                    loading="lazy"
+                    class="aspect-video w-full object-cover"
+                    src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80&w=1080&q=75"
+                />
                 <header>
                     <h2>Is this an image?</h2>
                     <p>This is a card with an image.</p>
+                    <div class="card-action">
+                        <span class="badge" data-variant="secondary">Featured</span>
+                    </div>
                 </header>
-                <section class="px-0">
-                    <img
-                        alt="Photo by Drew Beamer"
-                        loading="lazy"
-                        width="500"
-                        height="500"
-                        class="aspect-video object-cover"
-                        style="color:transparent"
-                        srcset="
-                            https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80&w=640&q=75  1x,
-                            https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80&w=1080&q=75 2x
-                        "
-                        src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80&w=1080&q=75"
-                    />
-                </section>
-                <footer class="flex items-center gap-2">
-                    <span class="badge-outline"> ${lucideBed()} 1 </span>
-                    <span class="badge-outline"> ${lucideBath()} 2 </span>
-                    <span class="badge-outline"> ${lucideLandPlot()} 350m² </span>
-                    <span class="ml-auto font-medium tabular-nums"> $135,000 </span>
+                <footer class="gap-2">
+                    <span class="badge" data-variant="outline">${lucideBed().attr("data-icon", "inline-start")} 1</span>
+                    <span class="badge" data-variant="outline"
+                        >${lucideBath().attr("data-icon", "inline-start")} 2</span
+                    >
+                    <span class="badge" data-variant="outline"
+                        >${lucideLandPlot().attr("data-icon", "inline-start")} 350m²</span
+                    >
+                    <span class="ms-auto font-medium tabular-nums">$135,000</span>
                 </footer>
+            </div>
+
+            <div class="card w-full max-w-sm" data-size="sm">
+                <header>
+                    <h2>Small Card</h2>
+                    <p>This card uses the small size variant.</p>
+                    <div class="card-action">
+                        <button type="button" class="btn" data-size="sm" data-variant="outline">Action</button>
+                    </div>
+                </header>
+                <div>
+                    <p>The card component supports a size attribute for a more compact appearance.</p>
+                </div>
             </div>
 
             <div class="flex w-full flex-wrap items-start gap-8 md:*:[.card]:basis-1/4">
                 <div class="card">
-                    <section>Content Only</section>
+                    <div>Content Only</div>
                 </div>
 
                 <div class="card">
@@ -117,7 +135,7 @@
                         <h2>Header and Content</h2>
                         <p>This is a card with a header and a content.</p>
                     </header>
-                    <section>Content only.</section>
+                    <div>Content only.</div>
                 </div>
 
                 <div class="card">
@@ -133,7 +151,7 @@
                 </div>
 
                 <div class="card">
-                    <section>Content</section>
+                    <div>Content</div>
                     <footer>Footer</footer>
                 </div>
 
@@ -142,7 +160,7 @@
                         <h2>Header + Content + Footer</h2>
                         <p>This is a card with a header, content and footer.</p>
                     </header>
-                    <section>Content</section>
+                    <div>Content</div>
                     <footer>Footer</footer>
                 </div>
             </div>

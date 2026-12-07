@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/label"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Label documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -13,24 +14,22 @@
         </a>
     </header>
     <div class="p-4">
-        <div class="flex flex-col gap-y-4">
-            <div class="grid w-full max-w-sm gap-6">
-                <div class="flex items-center gap-3">
-                    <input type="checkbox" id="label-demo-terms" class="input" />
-                    <label for="label-demo-terms" class="label">Accept terms and conditions</label>
-                </div>
-                <div class="grid gap-3">
-                    <label for="label-demo-text" class="label">Username</label>
-                    <input type="text" id="label-demo-text" class="input" placeholder="Username" />
-                </div>
-                <div class="grid gap-3">
-                    <label for="label-demo-disabled" class="label">Disabled</label>
-                    <input type="text" id="label-demo-disabled" class="peer input" placeholder="Disabled" disabled />
-                </div>
-                <div class="grid gap-3">
-                    <label for="label-demo-textarea" class="label">Message</label>
-                    <textarea id="label-demo-textarea" class="textarea" placeholder="Message"></textarea>
-                </div>
+        <div class="grid w-full max-w-sm gap-6">
+            <div class="flex items-center gap-3">
+                <input type="checkbox" id="label-demo-terms" class="input" />
+                <label for="label-demo-terms" class="label">Accept terms and conditions</label>
+            </div>
+            <div class="grid gap-3">
+                <label for="label-demo-text" class="label">Username</label>
+                <input type="text" id="label-demo-text" class="input" placeholder="Username" />
+            </div>
+            <div role="group" class="field" data-disabled="true">
+                <label for="label-demo-disabled">Disabled</label>
+                <input type="text" id="label-demo-disabled" placeholder="Disabled" disabled />
+            </div>
+            <div class="grid gap-3">
+                <label for="label-demo-textarea" class="label">Message</label>
+                <textarea id="label-demo-textarea" class="textarea" placeholder="Message"></textarea>
             </div>
         </div>
     </div>

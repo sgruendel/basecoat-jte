@@ -8,6 +8,7 @@
         <a
             href="https://basecoatui.com/components/dialog"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Dialog documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -21,23 +22,24 @@
                 trigger = "Edit Profile",
                 title = "Edit profile",
                 description = "This is a dialog with scrollable content.",
-                triggerAttrs = Map.of("class", "btn-outline"),
+                triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
                 dialogAttrs = Map.of("class", "w-full sm:max-w-[425px] max-h-[612px]"),
                 content = @`
-                    <form class="form grid gap-4">
-                        <div class="grid gap-3">
+                    <form class="grid gap-4">
+                        <div role="group" class="field">
                             <label for="demo-dialog-edit-profile-name">Name</label>
                             <input type="text" value="Pedro Duarte" id="demo-dialog-edit-profile-name" />
                         </div>
-                        <div class="grid gap-3">
+                        <div role="group" class="field">
                             <label for="demo-dialog-edit-profile-username">Username</label>
-                            <input type="text" value="@peduarte" id="demo-dialog-edit-profile-username" />
+                            <input type="text" value="peduarte" id="demo-dialog-edit-profile-username" />
                         </div>
                     </form>
                 `,
                 footer = @`
                     <button
-                        class="btn-outline"
+                        class="btn"
+                        data-variant="outline"
                         type="button"
                         onclick="document.getElementById('demo-dialog-edit-profile').close()"
                     >
@@ -58,7 +60,7 @@
                 trigger = "Scrollable content",
                 title = "Scrollable Content",
                 description = "This is a dialog with scrollable content.",
-                triggerAttrs = Map.of("class", "btn-outline"),
+                triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
                 dialogAttrs = Map.of("class", "w-full sm:max-w-[425px] max-h-[612px]"),
                 bodyAttrs = Map.of("class", "overflow-y-auto scrollbar"),
                 content = @`
@@ -137,7 +139,8 @@
                 `,
                 footer = @`
                     <button
-                        class="btn-outline"
+                        class="btn"
+                        data-variant="outline"
                         type="button"
                         onclick="document.getElementById('dialog-example').close()"
                     >

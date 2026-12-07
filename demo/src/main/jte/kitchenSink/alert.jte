@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/alert"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Alert documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -17,21 +18,30 @@
             <div class="alert">
                 ${lucideCircleCheckBig()}
                 <h2>Success! Your changes have been saved</h2>
-                <section>This is an alert with icon, title and description.</section>
+                <p>This is an alert with icon, title and description.</p>
             </div>
 
             <div class="alert">
                 ${lucideBookmarkCheck()}
-                <section>This is an alert with icon, description and no title.</section>
+                <p>This is an alert with icon, description and no title.</p>
             </div>
 
             <div class="alert">
-                <section>This one has a description only. No title. No icon.</section>
+                <p>This one has a description only. No title. No icon.</p>
             </div>
 
             <div class="alert">
                 ${lucidePopcorn()}
                 <h2>Let's try one with icon and title.</h2>
+            </div>
+
+            <div class="alert">
+                ${lucideCircleFadingArrowUp()}
+                <h2>Update available</h2>
+                <p>A new version is ready to install.</p>
+                <footer>
+                    <button type="button" class="btn" data-variant="outline" data-size="sm">Install</button>
+                </footer>
             </div>
 
             <div class="alert">
@@ -44,10 +54,10 @@
 
             <div class="alert">
                 ${lucideGift()}
-                <section>
+                <p>
                     This is a very long alert description that demonstrates how the component handles extended text
                     content and potentially wraps across multiple lines
-                </section>
+                </p>
             </div>
 
             <div class="alert">
@@ -56,31 +66,31 @@
                     This is an extremely long alert title that spans multiple lines to demonstrate how the component
                     handles very lengthy headings while maintaining readability and proper text wrapping behavior
                 </h2>
-                <section>
+                <p>
                     This is an equally long description that contains detailed information about the alert. It shows how
                     the component can accommodate extensive content while preserving proper spacing, alignment, and
                     readability across different screen sizes and viewport widths. This helps ensure the user experience
                     remains consistent regardless of the content length.
-                </section>
+                </p>
             </div>
 
-            <div class="alert-destructive">
+            <div class="alert" data-variant="destructive">
                 ${lucideCircleExclamationPoint()}
                 <h2>Something went wrong!</h2>
-                <section>Your session has expired. Please log in again.</section>
+                <p>Your session has expired. Please log in again.</p>
             </div>
 
-            <div class="alert-destructive">
+            <div class="alert" data-variant="destructive">
                 ${lucideCircleExclamationPoint()}
                 <h2>Something went wrong!</h2>
-                <section>
+                <div>
                     <p>Please verify your billing information and try again.</p>
                     <ul>
                         <li>Check your card details</li>
                         <li>Ensure sufficient funds</li>
                         <li>Verify billing address</li>
                     </ul>
-                </section>
+                </div>
             </div>
 
             <div
@@ -88,7 +98,7 @@
             >
                 ${lucideCircleCheckBig()}
                 <h2>Plot Twist: This Alert is Actually Amber!</h2>
-                <section>This one has custom colors for light and dark mode.</section>
+                <p>This one has custom colors for light and dark mode.</p>
             </div>
         </div>
     </div>

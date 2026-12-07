@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/select.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/select.njk --%>
 <%--
   Renders a select component.
 
@@ -6,7 +6,10 @@
   @param selected {string|array} [optional] - The initially selected value(s), converted with JteHelper.value.
   @param name {string} [optional] - The name attribute for the hidden input storing the selected value.
   @param multiple {boolean} [optional] [default=false] - Enables multiple selection mode.
-  @param placeholder {string} [optional] - Placeholder text shown when no option is selected.
+  @param placeholder {string} [optional] - Placeholder text shown when no option is selected. Without placeholder, a
+    single select without selection selects its first option.
+  @param items {array} [optional] - Array of options, groups and separators (alternative to options). An option without
+    value submits its trimmed text label, rendered as data-value.
   @param close_on_select {boolean} [optional] [default=false] - Closes the popover when selecting an option in multiple mode.
   @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
   @param trigger_attrs {object} [optional] - Additional HTML attributes for the trigger button.
@@ -81,13 +84,17 @@
     }
     final Option firstOption = allOptions.isEmpty() ? null : allOptions.getFirst();
     final List<Option> selectedOptions = allOptions.stream()
-      .filter(option -> option.value() != null && selectedArray.contains(option.value()))
+      .filter(option -> {
+        // like selectRenderItems: an option without value submits its text label
+        final var optionValue = option.value() != null ? option.value() : (option.label() != null ? option.label().trim() : null);
+        return optionValue != null && selectedArray.contains(optionValue);
+      })
       .toList();
 
     final Option defaultOption;
     if (!selectedOptions.isEmpty()) {
       defaultOption = selectedOptions.getFirst();
-    } else if (placeholder != null) {
+    } else if (multiple || placeholder != null) {
       // show the placeholder, like a native select without a selected option
       defaultOption = null;
     } else {
@@ -101,15 +108,13 @@
     if (multiple && !selectedOptions.isEmpty()) {
       selectedOptions.forEach(so -> labels.add(so.label() != null ? so.label() : so.value()));
       defaultLabel = String.join(", ", labels);
-    } else if (placeholder != null && selectedOptions.isEmpty()) {
-      defaultLabel = placeholder;
     } else if (defaultOption != null) {
       defaultLabel = defaultOption.label();
       if (defaultLabel == null) {
         defaultContent = defaultOption.content();
       }
     } else {
-      defaultLabel = "";
+      defaultLabel = placeholder != null ? placeholder : "";
     }
 
     final String value;
@@ -118,6 +123,8 @@
       value = JsonHelper.write(selectedArray);
     } else if (defaultOption != null && defaultOption.value() != null) {
       value = defaultOption.value();
+    } else if (defaultOption != null && defaultOption.label() != null) {
+      value = defaultOption.label().trim();
     } else {
       value = "";
     }
@@ -139,8 +146,8 @@
         aria-controls="${id}-listbox"
         $unsafe{JteHelper.attrs(triggerAttrs, "class")}
     >
-        <span class="truncate">@if(defaultContent != null)${defaultContent}@else${defaultLabel}@endif</span>
-        ${lucideChevronDown().cssClass("text-muted-foreground opacity-50 shrink-0")}
+        <span>@if(defaultContent != null)${defaultContent}@else${defaultLabel}@endif</span>
+        ${lucideChevronDown()}
     </button>
     <div id="${id}-popover" data-popover aria-hidden="true" $unsafe{JteHelper.attrs(popoverAttrs)}>
         <div

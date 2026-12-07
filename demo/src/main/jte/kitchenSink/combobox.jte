@@ -1,3 +1,7 @@
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.Group
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.Option
+
+@import java.util.List
 @import java.util.Map
 
 @import static io.github.sgruendel.lucide.jte.LucideIcons.*
@@ -8,6 +12,7 @@
         <a
             href="https://basecoatui.com/components/combobox"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Combobox documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -15,59 +20,91 @@
         </a>
     </header>
     <div class="p-4">
+        !{
+            var frameworks = List.of(
+                Option.of("Next.js", "next"),
+                Option.of("SvelteKit", "sveltekit"),
+                Option.of("Nuxt.js", "nuxt"),
+                Option.of("Remix", "remix"),
+                Option.of("Astro", "astro")
+            );
+            var timezones = List.of(
+                Group.of(
+                    "Americas",
+                    List.of(
+                        Option.of("(GMT-5) New York", "America/New_York"),
+                        Option.of("(GMT-8) Los Angeles", "America/Los_Angeles"),
+                        Option.of("(GMT-6) Chicago", "America/Chicago"),
+                        Option.of("(GMT-5) Toronto", "America/Toronto"),
+                        Option.of("(GMT-3) Sao Paulo", "America/Sao_Paulo")
+                    )
+                ),
+                Group.of(
+                    "Europe",
+                    List.of(
+                        Option.of("(GMT+0) London", "Europe/London"),
+                        Option.of("(GMT+1) Paris", "Europe/Paris"),
+                        Option.of("(GMT+1) Berlin", "Europe/Berlin"),
+                        Option.of("(GMT+1) Madrid", "Europe/Madrid"),
+                        Option.of("(GMT+1) Amsterdam", "Europe/Amsterdam")
+                    )
+                ),
+                Group.of(
+                    "Asia/Pacific",
+                    List.of(
+                        Option.of("(GMT+9) Tokyo", "Asia/Tokyo"),
+                        Option.of("(GMT+8) Shanghai", "Asia/Shanghai"),
+                        Option.of("(GMT+8) Singapore", "Asia/Singapore"),
+                        Option.of("(GMT+4) Dubai", "Asia/Dubai"),
+                        Option.of("(GMT+11) Sydney", "Australia/Sydney")
+                    )
+                )
+            );
+        }
         <div class="flex flex-wrap items-start gap-4">
             @template.basecoat.combobox(
-                id = "framework-combobox",
+                id = "demo-combobox-framework",
                 name = "framework",
                 placeholder = "Select a framework",
-                inputAttrs = Map.of("class", "w-48"),
+                inputAttrs = Map.of("class", "w-48", "aria-label", "Framework"),
                 listboxAttrs = Map.of("data-empty", "No framework found."),
-                options = @`
-                    <div role="option" data-value="Next.js">Next.js</div>
-                    <div role="option" data-value="SvelteKit">SvelteKit</div>
-                    <div role="option" data-value="Nuxt.js">Nuxt.js</div>
-                    <div role="option" data-value="Remix">Remix</div>
-                    <div role="option" data-value="Astro">Astro</div>
-                `
+                items = frameworks
             )
 
-            @template.basecoat.select(
-                id = "timezone-combobox",
-                popoverAttrs = Map.of("class", "w-72"),
-                listboxAttrs = Map.of("data-empty", "No timezone found."),
-                options = @`
-                    <div class="scrollbar max-h-64 overflow-y-auto">
-                        <div role="group" aria-labelledby="demo-combobox-timezones-group-0">
-                            <span id="demo-combobox-timezones-group-0" role="heading">Americas</span>
-                            <div role="option" data-value="America/New_York">(GMT-5) New York</div>
-                            <div role="option" data-value="America/Los_Angeles">(GMT-8) Los Angeles</div>
-                            <div role="option" data-value="America/Chicago">(GMT-6) Chicago</div>
-                            <div role="option" data-value="America/Toronto">(GMT-5) Toronto</div>
-                            <div role="option" data-value="America/Vancouver">(GMT-8) Vancouver</div>
-                            <div role="option" data-value="America/Sao_Paulo">(GMT-3) Sao Paulo</div>
-                        </div>
-                        <div role="group" aria-labelledby="demo-combobox-timezones-group-1">
-                            <span id="demo-combobox-timezones-group-1" role="heading">Europe</span>
-                            <div role="option" data-value="Europe/London">(GMT+0) London</div>
-                            <div role="option" data-value="Europe/Paris">(GMT+1) Paris</div>
-                            <div role="option" data-value="Europe/Berlin">(GMT+1) Berlin</div>
-                            <div role="option" data-value="Europe/Rome">(GMT+1) Rome</div>
-                            <div role="option" data-value="Europe/Madrid">(GMT+1) Madrid</div>
-                            <div role="option" data-value="Europe/Amsterdam">(GMT+1) Amsterdam</div>
-                        </div>
-                        <div role="group" aria-labelledby="demo-combobox-timezones-group-2">
-                            <span id="demo-combobox-timezones-group-2" role="heading">Asia/Pacific</span>
-                            <div role="option" data-value="Asia/Tokyo">(GMT+9) Tokyo</div>
-                            <div role="option" data-value="Asia/Shanghai">(GMT+8) Shanghai</div>
-                            <div role="option" data-value="Asia/Singapore">(GMT+8) Singapore</div>
-                            <div role="option" data-value="Asia/Dubai">(GMT+4) Dubai</div>
-                            <div role="option" data-value="Australia/Sydney">(GMT+11) Sydney</div>
-                            <div role="option" data-value="Asia/Seoul">(GMT+9) Seoul</div>
-                        </div>
-                    </div>
-                    <hr role="separator" />
-                    <div role="option">${lucideCirclePlus()} Create timezone</div>
-                `
+            @template.basecoat.combobox(
+                id = "demo-combobox-clear",
+                name = "framework-clear",
+                placeholder = "With clear button",
+                clear = true,
+                selected = "astro",
+                inputAttrs = Map.of("class", "w-48", "aria-label", "Framework"),
+                listboxAttrs = Map.of("data-empty", "No framework found."),
+                items = frameworks
+            )
+
+            @template.basecoat.combobox(
+                id = "demo-combobox-multiple",
+                name = "frameworks",
+                placeholder = "Add frameworks",
+                multiple = true,
+                selectedList = List.of("next", "remix"),
+                inputAttrs = Map.of("aria-label", "Frameworks"),
+                mainAttrs = Map.of("class", "w-72"),
+                listboxAttrs = Map.of("data-empty", "No framework found."),
+                items = frameworks
+            )
+
+            @template.basecoat.combobox(
+                id = "demo-combobox-timezone",
+                name = "timezone",
+                placeholder = "Select a timezone",
+                autoHighlight = true,
+                inputAttrs = Map.of("class", "w-60", "aria-label", "Timezone"),
+                listboxAttrs = Map.of(
+                    "data-empty", "No timezone found.",
+                    "class", "scrollbar max-h-64 overflow-y-auto"
+                ),
+                items = timezones
             )
         </div>
     </div>

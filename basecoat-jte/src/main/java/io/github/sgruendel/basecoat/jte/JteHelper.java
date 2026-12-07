@@ -33,6 +33,11 @@ public final class JteHelper {
     /**
      * Renders HTML attributes, to be written with {@code $unsafe{...}} into an element's start tag.
      *
+     * <p>A {@code null} value omits the attribute. A {@link Boolean} value renders a boolean HTML attribute: {@code
+     * true} renders the attribute name only and {@code false} omits it. ARIA attributes ({@code aria-*}) are no boolean
+     * attributes, so their {@link Boolean} values are rendered as {@code "true"} and {@code "false"}, e.g. {@code
+     * aria-disabled="true"}, which Basecoat's scripts check for.
+     *
      * @param attrs the attributes, may be {@code null}
      * @return the attributes, each preceded by a space, or {@code null} if {@code attrs} is {@code null} or empty
      * @throws IllegalArgumentException if an attribute name is not a valid HTML attribute name
@@ -96,6 +101,23 @@ public final class JteHelper {
                 .filter(entry -> !keysToSkip.contains(entry.getKey()))
                 .forEach(entry -> sb.append(htmlAttr(entry.getKey().toString(), entry.getValue())));
         return sb.toString();
+    }
+
+    /**
+     * Checks if an attribute map renders an attribute, so a template only renders its own default for that attribute
+     * if the caller didn't set it, e.g. a default {@code aria-label}.
+     *
+     * @param attrs the attributes, may be {@code null}
+     * @param key the key of the attribute
+     * @return {@code true} if {@link #attrs(Map)} renders the attribute: its value is not {@code null}, and not
+     *     {@code false} unless it is an ARIA attribute
+     */
+    public static boolean hasAttr(final Map<?, ?> attrs, final Object key) {
+
+        if (attrs == null || attrs.isEmpty() || key == null) {
+            return false;
+        }
+        return isRendered(key.toString(), attrs.get(key));
     }
 
     /**
@@ -183,13 +205,23 @@ public final class JteHelper {
         }
     }
 
+    private static boolean isAriaAttr(final String name) {
+
+        return name.regionMatches(true, 0, "aria-", 0, "aria-".length());
+    }
+
+    private static boolean isRendered(final String name, final Object value) {
+
+        return value != null && (!Boolean.FALSE.equals(value) || isAriaAttr(name));
+    }
+
     private static String htmlAttr(final String name, final Object value) {
 
         requireHtmlAttrName(name);
-        if (value == null || Boolean.FALSE.equals(value)) {
+        if (!isRendered(name, value)) {
             return "";
         }
-        if (Boolean.TRUE.equals(value)) {
+        if (value instanceof Boolean && !isAriaAttr(name)) {
             return " " + name;
         }
         return " %s=\"%s\"".formatted(name, escapeHtmlAttributeValue(name, value.toString()));

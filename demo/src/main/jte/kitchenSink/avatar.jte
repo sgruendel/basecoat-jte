@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/avatar"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Avatar documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -14,48 +15,58 @@
     </header>
     <div class="p-4">
         <div class="flex flex-row flex-wrap items-center gap-4">
-            <img
-                class="size-8 shrink-0 rounded-full object-cover"
-                alt="@hunvreus"
-                src="https://github.com/hunvreus.png"
-            />
+            <span class="avatar">
+                <img src="https://github.com/hunvreus.png" alt="@hunvreus" />
+                <span aria-hidden="true">HU</span>
+            </span>
 
-            <span class="bg-muted flex size-8 shrink-0 items-center justify-center rounded-full">CN</span>
+            <span class="avatar"><span>CN</span></span>
 
-            <img
-                class="size-12 shrink-0 rounded-full object-cover"
-                alt="@hunvreus"
-                src="https://github.com/hunvreus.png"
-            />
+            <span class="avatar" data-size="lg">
+                <img src="https://github.com/hunvreus.png" alt="@hunvreus" />
+                <span aria-hidden="true">HU</span>
+            </span>
 
-            <img
-                class="size-8 shrink-0 rounded-lg object-cover"
-                alt="@hunvreus"
-                src="https://github.com/hunvreus.png"
-            />
+            <span class="avatar rounded-lg after:rounded-lg">
+                <img src="https://github.com/hunvreus.png" alt="@hunvreus" class="rounded-lg" />
+                <span aria-hidden="true">HU</span>
+            </span>
 
-            <div
-                class="[&_img]:ring-background flex -space-x-2 [&_img]:size-8 [&_img]:shrink-0 [&_img]:rounded-full [&_img]:object-cover [&_img]:ring-2 [&_img]:grayscale"
-            >
-                <img alt="@hunvreus" src="https://github.com/hunvreus.png" />
-                <img alt="@shadcn" src="https://github.com/shadcn.png" />
-                <img alt="@adamwathan" src="https://github.com/adamwathan.png" />
+            <span class="avatar">
+                <img src="https://github.com/shadcn.png" alt="@shadcn" />
+                <span aria-hidden="true">CN</span>
+                <span class="avatar-badge bg-green-600 dark:bg-green-800"></span>
+            </span>
+
+            <div class="avatar-group [&_.avatar]:grayscale">
+                <span class="avatar">
+                    <img src="https://github.com/hunvreus.png" alt="@hunvreus" />
+                    <span aria-hidden="true">HU</span>
+                </span>
+                <span class="avatar">
+                    <img src="https://github.com/shadcn.png" alt="@shadcn" />
+                    <span aria-hidden="true">CN</span>
+                </span>
+                <span class="avatar">
+                    <img src="https://github.com/adamwathan.png" alt="@adamwathan" />
+                    <span aria-hidden="true">AD</span>
+                </span>
             </div>
 
-            <div
-                class="[&_img]:ring-background flex -space-x-2 [&_img]:size-12 [&_img]:shrink-0 [&_img]:rounded-full [&_img]:object-cover [&_img]:ring-2 [&_img]:grayscale"
-            >
-                <img alt="@hunvreus" src="https://github.com/hunvreus.png" />
-                <img alt="@shadcn" src="https://github.com/shadcn.png" />
-                <img alt="@adamwathan" src="https://github.com/adamwathan.png" />
-            </div>
-
-            <div
-                class="[&_img]:ring-background flex -space-x-2 hover:space-x-1 [&_img]:size-12 [&_img]:shrink-0 [&_img]:rounded-full [&_img]:object-cover [&_img]:ring-2 [&_img]:grayscale [&_img]:transition-all [&_img]:duration-300 [&_img]:ease-in-out"
-            >
-                <img alt="@hunvreus" src="https://github.com/hunvreus.png" />
-                <img alt="@shadcn" src="https://github.com/shadcn.png" />
-                <img alt="@adamwathan" src="https://github.com/adamwathan.png" />
+            <div class="avatar-group [&_.avatar]:grayscale">
+                <span class="avatar" data-size="lg">
+                    <img src="https://github.com/hunvreus.png" alt="@hunvreus" />
+                    <span aria-hidden="true">HU</span>
+                </span>
+                <span class="avatar" data-size="lg">
+                    <img src="https://github.com/shadcn.png" alt="@shadcn" />
+                    <span aria-hidden="true">CN</span>
+                </span>
+                <span class="avatar" data-size="lg">
+                    <img src="https://github.com/adamwathan.png" alt="@adamwathan" />
+                    <span aria-hidden="true">AD</span>
+                </span>
+                <span data-count>+3</span>
             </div>
         </div>
     </div>

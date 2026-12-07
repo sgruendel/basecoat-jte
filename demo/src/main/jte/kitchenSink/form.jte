@@ -3,114 +3,183 @@
         <h2 class="text-sm font-medium">Form</h2>
     </header>
     <div class="p-4">
-        <form class="form grid w-full max-w-sm gap-6">
-            <div class="grid gap-2">
+        <form class="grid w-full max-w-sm gap-6" onsubmit="event.preventDefault()">
+            <div role="group" class="field">
                 <label for="demo-form-text">Username</label>
-                <input type="text" id="demo-form-text" placeholder="hunvreus" />
-                <p class="text-muted-foreground text-sm">This is your public display name.</p>
+                <input
+                    type="text"
+                    id="demo-form-text"
+                    placeholder="hunvreus"
+                    aria-describedby="demo-form-text-description"
+                />
+                <p id="demo-form-text-description">This is your public display name.</p>
             </div>
 
-            <div class="grid gap-2">
+            <div role="group" class="field">
                 <label for="demo-form-select">Email</label>
-                <select id="demo-form-select">
+                <select id="demo-form-select" aria-describedby="demo-form-select-description">
                     <option value="bob@example.com">m@example.com</option>
                     <option value="alice@example.com">m@google.com</option>
                     <option value="john@example.com">m@support.com</option>
                 </select>
-                <p class="text-muted-foreground text-sm">You can manage email addresses in your email settings.</p>
+                <p id="demo-form-select-description">You can manage email addresses in your email settings.</p>
             </div>
 
-            <div class="grid gap-2">
-                <label for="demo-form-text">Bio</label>
-                <textarea id="demo-form-textarea" placeholder="I like to..." rows="3"></textarea>
-                <p class="text-muted-foreground text-sm">You can @mention other users and organizations.</p>
+            <div role="group" class="field">
+                <label for="demo-form-textarea">Bio</label>
+                <textarea
+                    id="demo-form-textarea"
+                    placeholder="I like to..."
+                    rows="3"
+                    aria-describedby="demo-form-textarea-description"
+                ></textarea>
+                <p id="demo-form-textarea-description">You can mention other users and organizations.</p>
             </div>
 
-            <div class="flex flex-col gap-3">
-                <label for="demo-form-radio">Notify me about...</label>
-                <fieldset id="demo-form-radio" class="grid gap-3">
-                    <label class="font-normal"
-                        ><input type="radio" name="demo-form-radio" value="1" />All new messages</label
-                    >
-                    <label class="font-normal"
-                        ><input type="radio" name="demo-form-radio" value="2" />Direct messages and mentions</label
-                    >
-                    <label class="font-normal"><input type="radio" name="demo-form-radio" value="3" />Nothing</label>
-                </fieldset>
-            </div>
-
-            <div class="flex flex-row items-start gap-3 rounded-md border p-4 shadow-xs">
-                <input type="checkbox" id="demo-form-checkbox" />
-                <div class="flex flex-col gap-1">
-                    <label for="demo-form-checkbox" class="leading-snug"
-                        >Use different settings for my mobile devices</label
-                    >
-                    <p class="text-muted-foreground text-sm leading-snug">
-                        You can manage your mobile notifications in the mobile settings page.
-                    </p>
+            <fieldset class="fieldset">
+                <legend data-variant="label">Notify me about...</legend>
+                <div role="radiogroup" aria-label="Notifications">
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input type="radio" id="demo-form-radio-all" name="demo-form-radio" value="all" checked />
+                        <label for="demo-form-radio-all" class="font-normal">All new messages</label>
+                    </div>
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input type="radio" id="demo-form-radio-direct" name="demo-form-radio" value="direct" />
+                        <label for="demo-form-radio-direct" class="font-normal">Direct messages and mentions</label>
+                    </div>
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input type="radio" id="demo-form-radio-nothing" name="demo-form-radio" value="nothing" />
+                        <label for="demo-form-radio-nothing" class="font-normal">Nothing</label>
+                    </div>
                 </div>
-            </div>
+            </fieldset>
 
-            <div class="flex flex-col gap-4">
-                <header>
-                    <label for="demo-form-checkboxes" class="text-base leading-normal">Sidebar</label>
-                    <p class="text-muted-foreground text-sm">Select the items you want to display in the sidebar.</p>
-                </header>
-                <fieldset id="demo-form-checkboxes" class="flex flex-col gap-2">
-                    <label class="leading-tight font-normal">
-                        <input type="checkbox" name="demo-form-checkboxes" value="1" checked />
-                        Recents
-                    </label>
-                    <label class="leading-tight font-normal">
-                        <input type="checkbox" name="demo-form-checkboxes" value="2" checked />
-                        Home
-                    </label>
-                    <label class="leading-tight font-normal">
-                        <input type="checkbox" name="demo-form-checkboxes" value="3" />
-                        Applications
-                    </label>
-                    <label class="leading-tight font-normal">
-                        <input type="checkbox" name="demo-form-checkboxes" value="4" />
-                        Desktop
-                    </label>
-                    <label class="leading-tight font-normal">
-                        <input type="checkbox" name="demo-form-checkboxes" value="5" />
-                        Download
-                    </label>
-                    <label class="leading-tight font-normal">
-                        <input type="checkbox" name="demo-form-checkboxes" value="6" />
-                        Documents
-                    </label>
-                </fieldset>
-            </div>
+            <label>
+                <span class="field" data-orientation="horizontal">
+                    <input
+                        type="checkbox"
+                        id="demo-form-checkbox"
+                        aria-labelledby="demo-form-checkbox-label"
+                        aria-describedby="demo-form-checkbox-description"
+                    />
+                    <span>
+                        <strong id="demo-form-checkbox-label">Use different settings for my mobile devices</strong>
+                        <span id="demo-form-checkbox-description">
+                            You can manage your mobile notifications in the mobile settings page.
+                        </span>
+                    </span>
+                </span>
+            </label>
 
-            <div class="grid gap-2">
+            <fieldset class="fieldset">
+                <legend data-variant="label">Sidebar</legend>
+                <p>Select the items you want to display in the sidebar.</p>
+                <div role="group" aria-label="Sidebar items">
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input
+                            type="checkbox"
+                            id="demo-form-sidebar-recents"
+                            name="demo-form-sidebar"
+                            value="recents"
+                            checked
+                        />
+                        <label for="demo-form-sidebar-recents" class="font-normal">Recents</label>
+                    </div>
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input
+                            type="checkbox"
+                            id="demo-form-sidebar-home"
+                            name="demo-form-sidebar"
+                            value="home"
+                            checked
+                        />
+                        <label for="demo-form-sidebar-home" class="font-normal">Home</label>
+                    </div>
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input
+                            type="checkbox"
+                            id="demo-form-sidebar-applications"
+                            name="demo-form-sidebar"
+                            value="applications"
+                        />
+                        <label for="demo-form-sidebar-applications" class="font-normal">Applications</label>
+                    </div>
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input
+                            type="checkbox"
+                            id="demo-form-sidebar-desktop"
+                            name="demo-form-sidebar"
+                            value="desktop"
+                        />
+                        <label for="demo-form-sidebar-desktop" class="font-normal">Desktop</label>
+                    </div>
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input
+                            type="checkbox"
+                            id="demo-form-sidebar-downloads"
+                            name="demo-form-sidebar"
+                            value="downloads"
+                        />
+                        <label for="demo-form-sidebar-downloads" class="font-normal">Downloads</label>
+                    </div>
+                    <div role="group" class="field" data-orientation="horizontal">
+                        <input
+                            type="checkbox"
+                            id="demo-form-sidebar-documents"
+                            name="demo-form-sidebar"
+                            value="documents"
+                        />
+                        <label for="demo-form-sidebar-documents" class="font-normal">Documents</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div role="group" class="field">
                 <label for="demo-form-date">Date of birth</label>
-                <input type="date" id="demo-form-date" />
-                <p class="text-muted-foreground text-sm">Your date of birth is used to calculate your age.</p>
+                <input type="date" id="demo-form-date" aria-describedby="demo-form-date-description" />
+                <p id="demo-form-date-description">Your date of birth is used to calculate your age.</p>
             </div>
 
-            <section class="grid gap-4">
-                <h3 class="text-lg font-medium">Email Notifications</h3>
-                <div class="flex flex-row items-start justify-between gap-2 rounded-lg border p-4 shadow-xs">
-                    <div class="flex flex-col gap-0.5">
-                        <label for="demo-form-switch" class="leading-normal">Marketing emails</label>
-                        <p class="text-muted-foreground text-sm">
-                            Receive emails about new products, features, and more.
-                        </p>
-                    </div>
-                    <input type="checkbox" id="demo-form-switch" role="switch" />
+            <fieldset class="fieldset">
+                <legend>Email Notifications</legend>
+                <div role="group" class="grid gap-3" aria-label="Email notifications">
+                    <label>
+                        <span class="field" data-orientation="horizontal">
+                            <span>
+                                <strong id="demo-form-switch-label">Marketing emails</strong>
+                                <span id="demo-form-switch-description"
+                                    >Receive emails about new products, features, and more.</span
+                                >
+                            </span>
+                            <input
+                                type="checkbox"
+                                id="demo-form-switch"
+                                role="switch"
+                                aria-labelledby="demo-form-switch-label"
+                                aria-describedby="demo-form-switch-description"
+                            />
+                        </span>
+                    </label>
+                    <label>
+                        <span class="field" data-orientation="horizontal" data-disabled="true">
+                            <span>
+                                <strong id="demo-form-switch-disabled-label">Security emails</strong>
+                                <span id="demo-form-switch-disabled-description"
+                                    >Receive emails about your account security.</span
+                                >
+                            </span>
+                            <input
+                                type="checkbox"
+                                id="demo-form-switch-disabled"
+                                role="switch"
+                                aria-labelledby="demo-form-switch-disabled-label"
+                                aria-describedby="demo-form-switch-disabled-description"
+                                disabled
+                            />
+                        </span>
+                    </label>
                 </div>
-                <div class="flex flex-row items-start justify-between gap-2 rounded-lg border p-4 shadow-xs">
-                    <div class="flex flex-col gap-0.5 opacity-60">
-                        <label for="demo-form-switch-disabled" class="leading-normal">Marketing emails</label>
-                        <p class="text-muted-foreground text-sm">
-                            Receive emails about new products, features, and more.
-                        </p>
-                    </div>
-                    <input type="checkbox" id="demo-form-switch-disabled" role="switch" disabled />
-                </div>
-            </section>
+            </fieldset>
 
             <button type="submit" class="btn">Submit</button>
         </form>

@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/command.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/command.njk --%>
 <%--
   Renders a command dialog (modal command palette).
 
@@ -6,9 +6,12 @@
   @param items {array} [optional] - Array of items to render (alternative to content).
   @param placeholder {string} [optional] [default="Type a command or search..."] - Placeholder text for the search input.
   @param empty_text {string} [optional] [default="No results found."] - Text displayed when no results match the search.
-  @param dialog_attrs {object} [optional] - Additional HTML attributes for the dialog element.
-  @param input_attrs {object} [optional] - Additional HTML attributes for the search input.
-  @param menu_attrs {object} [optional] - Additional HTML attributes for the menu div.
+  @param dialog_attrs {object} [optional] - Additional HTML attributes for the dialog element. Set aria-label or
+    aria-labelledby to replace the default aria-label "Command menu".
+  @param input_attrs {object} [optional] - Additional HTML attributes for the search input. Set aria-label or
+    aria-labelledby to replace the default aria-label "Search commands".
+  @param menu_attrs {object} [optional] - Additional HTML attributes for the listbox div. Set aria-label or
+    aria-labelledby to replace the default aria-label "Commands".
   @param open {boolean} [optional] [default=false] - Whether the command dialog should be open initially.
 --%>
 
@@ -32,7 +35,7 @@
 <dialog
     id="${id}"
     class="${JteHelper.classAppend("command-dialog", dialogAttrs)}"
-    aria-label="Command menu"
+    aria-label="${JteHelper.hasAttr(dialogAttrs, "aria-label") || JteHelper.hasAttr(dialogAttrs, "aria-labelledby") ? null : "Command menu"}"
     open="${open}"
     onpointerdown="this.dataset.backdropPress = event.target === this"
     onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()"
@@ -45,7 +48,8 @@
             inputAttrs = inputAttrs
         )
         <div
-            role="menu"
+            role="listbox"
+            aria-label="${JteHelper.hasAttr(menuAttrs, "aria-label") || JteHelper.hasAttr(menuAttrs, "aria-labelledby") ? null : "Commands"}"
             id="${id}-menu"
             aria-orientation="vertical"
             data-empty="${emptyText}"

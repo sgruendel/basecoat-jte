@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/sidebar.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/sidebar.njk --%>
 <%--
   Renders a sidebar component.
 
@@ -9,7 +9,7 @@
   @param header {string} [optional] - Header content for the sidebar.
   @param footer {string} [optional] - Footer content for the sidebar.
   @param menu {array} [optional] - Array of menu items for the sidebar.
-  @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
+  @param main_attrs {object} [optional] - Additional HTML attributes for the main container div; id is ignored.
   @param header_attrs {object} [optional] - Additional HTML attributes for the header element.
   @param content_attrs {object} [optional] - Additional HTML attributes for the content section.
   @param footer_attrs {object} [optional] - Additional HTML attributes for the footer element.
@@ -41,7 +41,7 @@
     data-side="${side}"
     aria-hidden="${Boolean.toString(!open)}"
     inert="${!open}"
-    $unsafe{JteHelper.attrs(mainAttrs, "class")}
+    $unsafe{JteHelper.attrs(mainAttrs, List.of("class", "id"))}
 >
     <nav aria-label="${label}">
         @if(header != null)

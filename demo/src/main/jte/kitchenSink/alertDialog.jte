@@ -8,6 +8,7 @@
         <a
             href="https://basecoatui.com/components/alert-dialog"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Alert Dialog documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -15,30 +16,25 @@
         </a>
     </header>
     <div class="p-4">
-        @template.basecoat.dialog(
+        @template.basecoat.alertDialog(
             id = "alert-dialog-demo",
             title = "Are you absolutely sure?",
             description = "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
             trigger = "Open dialog",
-            triggerAttrs = Map.of("class", "btn-outline"),
+            triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
             footer = @`
                 <button
-                    class="btn-outline"
+                    class="btn"
+                    data-variant="outline"
                     type="button"
                     onclick="document.getElementById('alert-dialog-demo').close()"
                 >
                     Cancel
                 </button>
-                <button
-                    class="btn-primary"
-                    type="button"
-                    onclick="document.getElementById('alert-dialog-demo').close()"
-                >
+                <button class="btn" type="button" onclick="document.getElementById('alert-dialog-demo').close()">
                     Continue
                 </button>
-            `,
-            closeButton = false,
-            closeOnOverlayClick = false
+            `
         )
     </div>
 </section>

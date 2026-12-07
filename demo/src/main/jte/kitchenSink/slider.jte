@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/slider"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Slider documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -14,26 +15,7 @@
     </header>
     <div class="p-4">
         <div class="max-w-sm">
-            <input type="range" class="input w-full" min="0" max="27" value="12" />
+            <input type="range" class="input w-full" aria-label="Level" min="0" max="27" value="12" />
         </div>
     </div>
 </section>
-<script>
-    (() => {
-        const sliders = document.querySelectorAll('input[type="range"].input');
-        if (!sliders) return;
-
-        const updateSlider = (el) => {
-            const min = parseFloat(el.min || 0);
-            const max = parseFloat(el.max || 100);
-            const value = parseFloat(el.value);
-            const percent = max === min ? 0 : ((value - min) / (max - min)) * 100;
-            el.style.setProperty('--slider-value', percent + '%');
-        };
-
-        sliders.forEach((slider) => {
-            updateSlider(slider);
-            slider.addEventListener('input', (event) => updateSlider(event.target));
-        });
-    })();
-</script>

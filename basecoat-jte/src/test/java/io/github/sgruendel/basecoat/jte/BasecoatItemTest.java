@@ -8,10 +8,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import gg.jte.Content;
+import io.github.sgruendel.basecoat.jte.BasecoatItem.CheckboxMenuItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Group;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.MenuItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.NavItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Option;
+import io.github.sgruendel.basecoat.jte.BasecoatItem.RadioMenuItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Submenu;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -85,6 +87,7 @@ class BasecoatItemTest {
         final var item = MenuItem.of("Profile", "/profile");
         final var updated = item.withIcon(CONTENT)
                 .withKeywords("account")
+                .withShortcut("⇧⌘P")
                 .withDisabled(true)
                 .withAttrs(Map.of("data-x", "1"));
 
@@ -94,6 +97,7 @@ class BasecoatItemTest {
         assertEquals("/profile", updated.url());
         assertSame(CONTENT, updated.icon());
         assertEquals("account", updated.keywords());
+        assertEquals("⇧⌘P", updated.shortcut());
         assertTrue(updated.disabled());
         assertEquals(Map.of("data-x", "1"), updated.attrs());
         assertSame(CONTENT, MenuItem.of(CONTENT).content());
@@ -109,11 +113,27 @@ class BasecoatItemTest {
     }
 
     @Test
+    void checkableMenuItemsSetCheckedStateAndOptionalFields() {
+
+        final var checkbox = CheckboxMenuItem.of("Status Bar", true)
+                .withShortcut("⌘B")
+                .withDisabled(true)
+                .withAttrs(Map.of("data-x", "1"));
+        assertEquals(new CheckboxMenuItem("Status Bar", null, true, "⌘B", true, Map.of("data-x", "1")), checkbox);
+        assertFalse(CheckboxMenuItem.of(CONTENT, false).checked());
+
+        final var radio = RadioMenuItem.of(CONTENT, false).withShortcut("⌘T");
+        assertEquals(new RadioMenuItem(null, CONTENT, false, "⌘T", false, null), radio);
+        assertTrue(RadioMenuItem.of("Top", true).checked());
+    }
+
+    @Test
     void sidebarItemsSupportCurrentOpenAndIcons() {
 
         final var home = NavItem.of("Home", "/").withCurrent(true).withIcon(CONTENT);
         assertTrue(home.current());
         assertSame(CONTENT, home.icon());
+        assertEquals("Start page", home.withDescription("Start page").description());
         assertEquals("/", NavItem.of(CONTENT, "/").url());
 
         final var submenu = Submenu.of("Settings", List.of(home)).withOpen(true).withIcon(CONTENT);
@@ -144,6 +164,8 @@ class BasecoatItemTest {
         assertThrows(IllegalArgumentException.class, () -> MenuItem.of((String) null, "/"));
         assertThrows(IllegalArgumentException.class, () -> NavItem.of((String) null, "/"));
         assertThrows(IllegalArgumentException.class, () -> Submenu.of((Content) null, List.of()));
+        assertThrows(IllegalArgumentException.class, () -> CheckboxMenuItem.of((String) null, true));
+        assertThrows(IllegalArgumentException.class, () -> RadioMenuItem.of((Content) null, true));
     }
 
     @Test
@@ -161,11 +183,18 @@ class BasecoatItemTest {
                 new Option("Apple", CONTENT, "apple", merged),
                 new Option("Apple", CONTENT, "apple", attrs).withAttr("data-y", "2"));
         assertEquals(
-                new MenuItem("Profile", CONTENT, "/profile", icon, "account", true, merged),
-                new MenuItem("Profile", CONTENT, "/profile", icon, "account", true, attrs).withAttr("data-y", "2"));
+                new MenuItem("Profile", CONTENT, "/profile", icon, "account", "⌘P", true, merged),
+                new MenuItem("Profile", CONTENT, "/profile", icon, "account", "⌘P", true, attrs)
+                        .withAttr("data-y", "2"));
         assertEquals(
-                new NavItem("Home", CONTENT, "/", true, icon, merged),
-                new NavItem("Home", CONTENT, "/", true, icon, attrs).withAttr("data-y", "2"));
+                new CheckboxMenuItem("Status Bar", CONTENT, true, "⌘B", true, merged),
+                new CheckboxMenuItem("Status Bar", CONTENT, true, "⌘B", true, attrs).withAttr("data-y", "2"));
+        assertEquals(
+                new RadioMenuItem("Top", CONTENT, true, "⌘T", true, merged),
+                new RadioMenuItem("Top", CONTENT, true, "⌘T", true, attrs).withAttr("data-y", "2"));
+        assertEquals(
+                new NavItem("Home", CONTENT, "/", true, icon, "Start", merged),
+                new NavItem("Home", CONTENT, "/", true, icon, "Start", attrs).withAttr("data-y", "2"));
         assertEquals(
                 new Submenu("Settings", CONTENT, icon, true, merged, items),
                 new Submenu("Settings", CONTENT, icon, true, attrs, items).withAttr("data-y", "2"));
