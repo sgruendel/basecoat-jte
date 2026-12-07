@@ -502,10 +502,10 @@ class BasecoatTemplatesTest {
                                 BasecoatTab.of("C").withTabAttr("disabled", true))));
 
         assertThat(html)
-                .contains("id=\"t-tab-0\" aria-controls=\"t-panel-0\" aria-selected=\"true\""
-                        + " aria-disabled=\"true\" tabindex=\"-1\" >")
-                .contains("id=\"t-tab-1\" aria-controls=\"t-panel-1\" aria-selected=\"false\""
-                        + " aria-disabled=\"false\" tabindex=\"-1\" >")
+                .contains("id=\"t-tab-0\" aria-controls=\"t-panel-0\" aria-selected=\"true\" tabindex=\"-1\""
+                        + " aria-disabled=\"true\" >")
+                .contains("id=\"t-tab-1\" aria-controls=\"t-panel-1\" aria-selected=\"false\" tabindex=\"-1\""
+                        + " aria-disabled=\"false\" >")
                 .contains("id=\"t-tab-2\" aria-controls=\"t-panel-2\" aria-selected=\"false\" tabindex=\"-1\" disabled"
                         + " >");
     }

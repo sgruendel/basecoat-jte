@@ -23,7 +23,6 @@
 
 @import java.util.List
 @import java.util.Map
-@import java.util.Objects
 
 @param String id
 @param List<BasecoatTab> tabs = null
@@ -43,20 +42,15 @@
 <div id="${id}" class="${JteHelper.classAppend("tabs", mainAttrs)}" $unsafe{JteHelper.attrs(mainAttrs, "class")}>
     <nav role="tablist" aria-orientation="${orientation}" $unsafe{JteHelper.attrs(tablistAttrs, "aria-orientation")}>
         @for(var tab : ForSupport.of(tabs))
-            !{
-                var isDefaultTab = tab.getIndex() == defaultTabIndex;
-                var tabAttrs = tab.get().tabAttrs();
-                var ariaDisabled = tabAttrs != null ? Objects.toString(tabAttrs.get("aria-disabled"), null) : null;
-            }
+            !{var isDefaultTab = tab.getIndex() == defaultTabIndex;}
             <button
                 type="button"
                 role="tab"
                 id="${id}-tab-${tab.getIndex()}"
                 aria-controls="${id}-panel-${tab.getIndex()}"
                 aria-selected="${Boolean.toString(isDefaultTab)}"
-                aria-disabled="${ariaDisabled}"
                 tabindex="${isDefaultTab && !tab.get().isDisabled() ? "0" : "-1"}"
-                $unsafe{JteHelper.attrs(tabAttrs, "aria-disabled")}
+                $unsafe{JteHelper.attrs(tab.get().tabAttrs())}
             >
                 @if(tab.get().tabContent() != null)
                     ${tab.get().tabContent()}

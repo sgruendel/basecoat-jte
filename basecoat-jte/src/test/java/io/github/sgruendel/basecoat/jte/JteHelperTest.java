@@ -40,11 +40,14 @@ class JteHelperTest {
         attrs.put("disabled", true);
         attrs.put("hidden", false);
         attrs.put("title", null);
+        attrs.put("aria-expanded", false);
 
         assertTrue(JteHelper.hasAttr(attrs, "aria-label"));
         assertTrue(JteHelper.hasAttr(attrs, "disabled"));
         assertFalse(JteHelper.hasAttr(attrs, "hidden"));
         assertFalse(JteHelper.hasAttr(attrs, "title"));
+        // attrs renders aria-expanded="false"
+        assertTrue(JteHelper.hasAttr(attrs, "aria-expanded"));
         assertFalse(JteHelper.hasAttr(attrs, "role"));
         assertFalse(JteHelper.hasAttr(null, "role"));
         assertFalse(JteHelper.hasAttr(Map.of(), "role"));
@@ -109,6 +112,18 @@ class JteHelperTest {
         attrs.put("id", "primary");
 
         assertEquals(" disabled id=\"primary\"", JteHelper.attrs(attrs));
+    }
+
+    @Test
+    void attrsRendersBooleanAriaAttributesAsValues() {
+
+        final Map<String, Object> attrs = new LinkedHashMap<>();
+        attrs.put("aria-disabled", true);
+        attrs.put("aria-expanded", false);
+        attrs.put("ARIA-Hidden", true);
+        attrs.put("aria-label", null);
+
+        assertEquals(" aria-disabled=\"true\" aria-expanded=\"false\" ARIA-Hidden=\"true\"", JteHelper.attrs(attrs));
     }
 
     @Test
