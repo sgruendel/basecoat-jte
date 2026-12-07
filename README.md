@@ -223,7 +223,7 @@ render:
 )
 ```
 
-Example navigation menu usage:
+Example navigation menu usage, marking the link to the current page:
 
 ```jte
 @import io.github.sgruendel.basecoat.jte.BasecoatItem.NavItem
@@ -232,17 +232,28 @@ Example navigation menu usage:
 @import java.util.List
 @import java.util.Map
 
+@param String currentPath
+
 @template.basecoat.navigationMenu(
   id = "main-nav",
+  isCurrent = currentPath::equals,
   items = List.of(
     Submenu.of(
       "Getting started",
-      List.of(NavItem.of("Introduction", "/docs").withDescription("Re-usable components built with Tailwind CSS."))
+      List.of(
+        NavItem.of("Introduction", "/docs/introduction")
+          .withDescription("Re-usable components built with Tailwind CSS.")
+      )
     ).withAttrs(Map.of("class", "grid w-80 gap-1")),
-    NavItem.of("Docs", "/docs").withCurrent(true)
+    NavItem.of("Docs", "/docs")
   )
 )
 ```
+
+The navigation menu and the sidebar render `aria-current="page"` on links marked with `withCurrent(true)` and on links
+whose URL the optional `isCurrent` predicate accepts, including links in submenus. The predicate leaves the matching
+rule to the app: `currentPath::equals` for an exact match, or a method of your own for prefix matches, query strings or
+context paths. It is only called for links with a URL, and `withCurrent(false)` can't override it.
 
 ### Items
 

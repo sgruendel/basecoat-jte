@@ -21,9 +21,11 @@ import io.github.sgruendel.basecoat.jte.BasecoatToast;
 import io.github.sgruendel.basecoat.jte.BasecoatToast.Button;
 import io.github.sgruendel.basecoat.jte.BasecoatToast.Category;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import org.junit.jupiter.api.Test;
 
 /** Renders the precompiled Basecoat component templates with {@link BasecoatItem} lists. */
@@ -818,6 +820,91 @@ class BasecoatTemplatesTest {
                 .rootCause()
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageStartingWith("Unsupported navigation menu link: Separator");
+    }
+
+    @Test
+    void navigationMenuMarksLinksAcceptedByIsCurrent() {
+
+        final Predicate<String> isCurrent = "/models"::equals;
+        final var html = render(
+                "basecoat/navigationMenu.jte",
+                Map.of(
+                        "id",
+                        "nav",
+                        "isCurrent",
+                        isCurrent,
+                        "items",
+                        List.of(
+                                Submenu.of(
+                                        "Inventory",
+                                        List.of(NavItem.of("Items", "/items"), NavItem.of("Models", "/models"))),
+                                NavItem.of("Models", "/models"),
+                                NavItem.of("Docs", "/docs"))));
+
+        assertThat(html)
+                .contains("<li> <a href=\"/models\" aria-current=\"page\" > Models </a> </li> <li> <a href=\"/docs\"")
+                .contains("<li> <a href=\"/models\" aria-current=\"page\" > Models </a> </li> </ul>")
+                .contains("<a href=\"/items\" > Items </a>")
+                .contains("<a href=\"/docs\" > Docs </a>");
+        assertThat(html.split("aria-current=", -1)).hasSize(3);
+    }
+
+    @Test
+    void isCurrentAddsToLinksMarkedWithCurrent() {
+
+        final Predicate<String> isCurrent = "/models"::equals;
+        final var html = render(
+                "basecoat/navigationMenu.jte",
+                Map.of(
+                        "id",
+                        "nav",
+                        "isCurrent",
+                        isCurrent,
+                        "items",
+                        List.of(
+                                NavItem.of("Models", "/models"),
+                                NavItem.of("Docs", "/docs").withCurrent(true),
+                                NavItem.of("Items", "/items"))));
+
+        assertThat(html)
+                .contains("<a href=\"/models\" aria-current=\"page\" >")
+                .contains("<a href=\"/docs\" aria-current=\"page\" >")
+                .contains("<a href=\"/items\" >");
+    }
+
+    @Test
+    void sidebarPassesIsCurrentToNestedLinksWithUrl() {
+
+        final List<String> tested = new ArrayList<>();
+        final Predicate<String> isCurrent = url -> {
+            tested.add(url);
+            return url.equals("/me");
+        };
+        final var html = render(
+                "basecoat/sidebar.jte",
+                Map.of(
+                        "id",
+                        "nav",
+                        "isCurrent",
+                        isCurrent,
+                        "menu",
+                        List.of(Group.of(List.of(
+                                NavItem.of("Home", "/"),
+                                NavItem.of("Placeholder", null),
+                                Submenu.of(
+                                        "Settings",
+                                        List.of(Submenu.of(
+                                                "Account",
+                                                List.of(
+                                                        NavItem.of("Profile", "/me"),
+                                                        NavItem.of("Logout", null))))))))));
+
+        assertThat(html)
+                .contains("<a href=\"/me\" aria-current=\"page\" > <span>Profile</span> </a>")
+                .contains("<a href=\"/\" > <span>Home</span> </a>")
+                .contains("<a href=\"#\" > <span>Placeholder</span> </a>")
+                .contains("<a href=\"#\" > <span>Logout</span> </a>");
+        assertThat(tested).containsExactly("/", "/me");
     }
 
     @Test

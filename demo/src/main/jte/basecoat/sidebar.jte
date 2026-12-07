@@ -13,6 +13,8 @@
   @param header_attrs {object} [optional] - Additional HTML attributes for the header element.
   @param content_attrs {object} [optional] - Additional HTML attributes for the content section.
   @param footer_attrs {object} [optional] - Additional HTML attributes for the footer element.
+  @param isCurrent {Predicate<String>} [optional] - Marks links whose URL it accepts as the current page, in addition to
+    NavItem.current(). It is only called for links with a URL, and withCurrent(false) can't override it.
 --%>
 
 @import gg.jte.Content
@@ -21,6 +23,7 @@
 
 @import java.util.List
 @import java.util.Map
+@import java.util.function.Predicate
 
 @param String id
 @param String label = "Sidebar navigation"
@@ -34,6 +37,7 @@
 @param Map<?, ?> contentAttrs = null
 @param Map<?, ?> footerAttrs = null
 @param Content content = null
+@param Predicate<String> isCurrent = null
 
 <aside
     id="${id}"
@@ -52,7 +56,8 @@
             @if(menu != null)
                 @template.basecoat.sidebarRenderItems(
                     items = menu,
-                    parentIdPrefix = id + "-content"
+                    parentIdPrefix = id + "-content",
+                    isCurrent = isCurrent
                 )
             @else
                 ${content}
