@@ -4,6 +4,8 @@
 
   @param items {array} - The array of items to render.
   @param parent_id_prefix {string} [optional] - Prefix for generating element IDs.
+  @param isCurrent {Predicate<String>} [optional] - Marks links whose URL it accepts as the current page, in addition to
+    NavItem.current(). It is only called for links with a URL, and withCurrent(false) can't override it.
 --%>
 
 @import gg.jte.support.ForSupport
@@ -15,9 +17,11 @@
 @import io.github.sgruendel.basecoat.jte.JteHelper
 
 @import java.util.List
+@import java.util.function.Predicate
 
 @param List<? extends BasecoatItem> items
 @param String parentIdPrefix = "content"
+@param Predicate<String> isCurrent = null
 
 @for(var entry : ForSupport.of(items))
     !{var itemId = parentIdPrefix + "-" + entry.getIndex();}
@@ -35,7 +39,8 @@
                 @if(group.items() != null)
                     @template.basecoat.sidebarRenderItems(
                         items = group.items(),
-                        parentIdPrefix = itemId
+                        parentIdPrefix = itemId,
+                        isCurrent = isCurrent
                     )
                 @endif
             </ul>
@@ -53,17 +58,19 @@
                     @if(submenu.items() != null)
                         @template.basecoat.sidebarRenderItems(
                             items = submenu.items(),
-                            parentIdPrefix = itemId
+                            parentIdPrefix = itemId,
+                            isCurrent = isCurrent
                         )
                     @endif
                 </ul>
             </details>
         </li>
     @elseif(entry.get() instanceof NavItem navItem)
+        !{var current = navItem.current() || isCurrent != null && navItem.url() != null && isCurrent.test(navItem.url());}
         <li>
             <a
                 href="${navItem.url() != null ? navItem.url() : "#"}"
-                aria-current="${navItem.current() ? "page" : null}"
+                aria-current="${current ? "page" : null}"
                 $unsafe{JteHelper.attrs(navItem.attrs(), List.of("href", "aria-current"))}
             >
                 ${navItem.icon()}

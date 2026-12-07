@@ -9,6 +9,8 @@
   @param label {string} [optional] [default="Main navigation"] - Accessible name of the navigation.
   @param main_attrs {object} [optional] - Additional HTML attributes for the nav element.
   @param align {string} [optional] - Alignment of the shared panel relative to the menu, rendered as data-align.
+  @param isCurrent {Predicate<String>} [optional] - Marks links whose URL it accepts as the current page, in addition to
+    NavItem.current(). It is only called for links with a URL, and withCurrent(false) can't override it.
 --%>
 
 @import gg.jte.support.ForSupport
@@ -20,6 +22,7 @@
 @import java.util.ArrayList
 @import java.util.List
 @import java.util.Map
+@import java.util.function.Predicate
 
 @import static io.github.sgruendel.lucide.jte.LucideIcons.*
 
@@ -28,6 +31,7 @@
 @param String label = "Main navigation"
 @param Map<?, ?> mainAttrs = null
 @param String align = null
+@param Predicate<String> isCurrent = null
 
 !{
     // the id of each submenu's list of links, shared by its button and the list in the panel
@@ -63,10 +67,11 @@
                     </button>
                 </li>
             @elseif(entry.get() instanceof NavItem navItem)
+                !{var current = navItem.current() || isCurrent != null && navItem.url() != null && isCurrent.test(navItem.url());}
                 <li>
                     <a
                         href="${navItem.url()}"
-                        aria-current="${navItem.current() ? "page" : null}"
+                        aria-current="${current ? "page" : null}"
                         $unsafe{JteHelper.attrs(navItem.attrs(), List.of("href", "aria-current"))}
                     >
                         ${navItem.icon()}
@@ -95,10 +100,11 @@
                     @if(submenu.items() != null)
                         @for(var link : submenu.items())
                             @if(link instanceof NavItem navItem)
+                                !{var current = navItem.current() || isCurrent != null && navItem.url() != null && isCurrent.test(navItem.url());}
                                 <li>
                                     <a
                                         href="${navItem.url()}"
-                                        aria-current="${navItem.current() ? "page" : null}"
+                                        aria-current="${current ? "page" : null}"
                                         $unsafe{JteHelper.attrs(navItem.attrs(), List.of("href", "aria-current"))}
                                     >
                                         ${navItem.icon()}
