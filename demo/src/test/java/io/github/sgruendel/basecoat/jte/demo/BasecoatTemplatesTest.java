@@ -488,6 +488,29 @@ class BasecoatTemplatesTest {
     }
 
     @Test
+    void tabsRenderBooleanAriaDisabledAsAttributeValues() {
+
+        final var html = render(
+                "basecoat/tabs.jte",
+                Map.of(
+                        "id",
+                        "t",
+                        "tabs",
+                        List.of(
+                                BasecoatTab.of("A").withTabAttr("aria-disabled", true),
+                                BasecoatTab.of("B").withTabAttr("aria-disabled", false),
+                                BasecoatTab.of("C").withTabAttr("disabled", true))));
+
+        assertThat(html)
+                .contains("id=\"t-tab-0\" aria-controls=\"t-panel-0\" aria-selected=\"true\""
+                        + " aria-disabled=\"true\" tabindex=\"-1\" >")
+                .contains("id=\"t-tab-1\" aria-controls=\"t-panel-1\" aria-selected=\"false\""
+                        + " aria-disabled=\"false\" tabindex=\"-1\" >")
+                .contains("id=\"t-tab-2\" aria-controls=\"t-panel-2\" aria-selected=\"false\" tabindex=\"-1\" disabled"
+                        + " >");
+    }
+
+    @Test
     void dropdownMenuRendersCheckboxAndRadioItemsAndShortcuts() {
 
         final var html = render(
