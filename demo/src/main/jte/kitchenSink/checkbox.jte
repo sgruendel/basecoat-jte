@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/checkbox"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Checkbox documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -13,36 +14,50 @@
         </a>
     </header>
     <div class="p-4">
-        <div class="flex max-w-lg flex-col gap-6">
-            <label class="label gap-3">
-                <input type="checkbox" class="input" />
-                Accept terms and conditions
-            </label>
-            <div class="flex items-start gap-3">
-                <input type="checkbox" id="demo-checkbox-label-and-description" class="input" />
-                <div class="grid gap-2">
-                    <label for="demo-checkbox-label-and-description" class="label">Accept terms and conditions</label>
-                    <p class="text-muted-foreground text-sm">
-                        By clicking this checkbox, you agree to the terms and conditions.
-                    </p>
-                </div>
+        <div role="group" class="fieldset max-w-lg">
+            <div role="group" class="field" data-orientation="horizontal">
+                <input type="checkbox" id="demo-checkbox-terms" class="input" />
+                <label for="demo-checkbox-terms">Accept terms and conditions</label>
             </div>
-            <label class="label gap-3">
-                <input type="checkbox" class="input" disabled />
-                Enable notifications
-            </label>
-            <label
-                class="hover:bg-accent/50 flex items-start gap-3 rounded-lg border p-3 has-[input[type='checkbox']:checked]:border-blue-600 has-[input[type='checkbox']:checked]:bg-blue-50 dark:has-[input[type='checkbox']:checked]:border-blue-900 dark:has-[input[type='checkbox']:checked]:bg-blue-950"
-            >
+            <div role="group" class="field" data-orientation="horizontal">
                 <input
                     type="checkbox"
-                    class="input checked:border-blue-600 checked:bg-blue-600 checked:after:bg-white dark:checked:border-blue-700 dark:checked:bg-blue-700"
+                    id="demo-checkbox-description"
+                    class="input"
                     checked
+                    aria-describedby="demo-checkbox-description-text"
                 />
-                <div class="grid gap-2">
-                    <h2 class="text-sm leading-none font-medium">Enable notifications</h2>
-                    <p class="text-muted-foreground text-sm">You can enable or disable notifications at any time.</p>
-                </div>
+                <section>
+                    <label for="demo-checkbox-description">Accept terms and conditions</label>
+                    <p id="demo-checkbox-description-text">
+                        By clicking this checkbox, you agree to the terms and conditions.
+                    </p>
+                </section>
+            </div>
+            <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
+                <input type="checkbox" id="demo-checkbox-disabled" class="input" disabled />
+                <label for="demo-checkbox-disabled">Enable notifications</label>
+            </div>
+            <div role="group" class="field" data-orientation="horizontal" data-invalid>
+                <input type="checkbox" id="demo-checkbox-invalid" class="input" aria-invalid="true" />
+                <label for="demo-checkbox-invalid">I have read the privacy policy</label>
+            </div>
+            <label>
+                <span class="field" data-orientation="horizontal">
+                    <input
+                        type="checkbox"
+                        class="input"
+                        checked
+                        aria-labelledby="demo-checkbox-card-label"
+                        aria-describedby="demo-checkbox-card-description"
+                    />
+                    <span>
+                        <strong id="demo-checkbox-card-label">Enable notifications</strong>
+                        <span id="demo-checkbox-card-description">
+                            You can enable or disable notifications at any time.
+                        </span>
+                    </span>
+                </span>
             </label>
         </div>
     </div>

@@ -11,6 +11,7 @@
         <a
             href="https://basecoatui.com/components/tabs"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Tabs documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -29,18 +30,18 @@
                                     <h2>Account</h2>
                                     <p>Make changes to your account here. Click save when you're done.</p>
                                 </header>
-                                <section>
-                                    <form class="form grid gap-6">
-                                        <div class="grid gap-3">
+                                <div>
+                                    <form class="grid gap-6">
+                                        <div role="group" class="field">
                                             <label for="demo-tabs-account-name">Name</label>
                                             <input type="text" id="demo-tabs-account-name" value="Pedro Duarte" />
                                         </div>
-                                        <div class="grid gap-3">
+                                        <div role="group" class="field">
                                             <label for="demo-tabs-account-username">Username</label>
-                                            <input type="text" id="demo-tabs-account-username" value="@peduarte" />
+                                            <input type="text" id="demo-tabs-account-username" value="peduarte" />
                                         </div>
                                     </form>
-                                </section>
+                                </div>
                                 <footer>
                                     <button type="button" class="btn">Save changes</button>
                                 </footer>
@@ -54,18 +55,18 @@
                                     <h2>Password</h2>
                                     <p>Change your password here. After saving, you'll be logged out.</p>
                                 </header>
-                                <section>
-                                    <form class="form grid gap-6">
-                                        <div class="grid gap-3">
+                                <div>
+                                    <form class="grid gap-6">
+                                        <div role="group" class="field">
                                             <label for="demo-tabs-password-current">Current password</label>
                                             <input type="password" id="demo-tabs-password-current" />
                                         </div>
-                                        <div class="grid gap-3">
+                                        <div role="group" class="field">
                                             <label for="demo-tabs-password-new">New password</label>
                                             <input type="password" id="demo-tabs-password-new" />
                                         </div>
                                     </form>
-                                </section>
+                                </div>
                                 <footer>
                                     <button type="button" class="btn">Save Password</button>
                                 </footer>
@@ -80,6 +81,26 @@
             @template.basecoat.tabs(
                 id = "demo-tabs-without-panels",
                 tabs = List.of(BasecoatTab.of("Home"), BasecoatTab.of("Settings"))
+            )
+
+            @template.basecoat.tabs(
+                id = "demo-tabs-line",
+                tabs = List.of(
+                    BasecoatTab.of("Overview").withPanel(@`Overview content.`),
+                    BasecoatTab.of("Analytics").withPanel(@`Analytics content.`),
+                    BasecoatTab.of("Reports").withPanel(@`Reports content.`)
+                ),
+                tablistAttrs = Map.of("aria-label", "Dashboard", "data-variant", "line")
+            )
+
+            @template.basecoat.tabs(
+                id = "demo-tabs-vertical",
+                tabs = List.of(
+                    BasecoatTab.of("Account").withPanel(@`Account content.`),
+                    BasecoatTab.of("Password").withPanel(@`Password content.`),
+                    BasecoatTab.of("Notifications").withPanel(@`Notifications content.`)
+                ),
+                tablistAttrs = Map.of("aria-label", "Settings", "aria-orientation", "vertical")
             )
 
             @template.basecoat.tabs(

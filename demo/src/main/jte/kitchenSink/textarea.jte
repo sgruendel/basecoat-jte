@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/textarea"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Textarea documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -13,30 +14,34 @@
         </a>
     </header>
     <div class="p-4">
-        <div class="flex flex-col gap-y-10">
-            <textarea class="textarea" placeholder="Type your message here"></textarea>
-            <textarea class="textarea" placeholder="Type your message here" aria-invalid="true"></textarea>
-            <div class="grid gap-3">
-                <label for="textarea-demo-label" class="label">Label</label>
-                <textarea id="textarea-demo-label" class="textarea" placeholder="Type your message here"></textarea>
+        <div class="flex max-w-sm flex-col gap-6">
+            <textarea class="textarea" aria-label="Message" placeholder="Type your message here"></textarea>
+            <div role="group" class="field">
+                <label for="demo-textarea-label">Label</label>
+                <textarea id="demo-textarea-label" placeholder="Type your message here"></textarea>
             </div>
-            <div class="grid gap-3">
-                <label for="textarea-demo-label-and-description" class="label">With label and description</label>
+            <div role="group" class="field">
+                <label for="demo-textarea-description">With label and description</label>
                 <textarea
-                    id="textarea-demo-label-and-description"
-                    class="textarea"
+                    id="demo-textarea-description"
                     placeholder="Type your message here"
+                    aria-describedby="demo-textarea-description-text"
                 ></textarea>
-                <p class="text-muted-foreground text-sm">Type your message and press enter to send.</p>
+                <p id="demo-textarea-description-text">Type your message and press enter to send.</p>
             </div>
-            <div class="grid gap-3">
-                <label for="textarea-demo-disabled" class="label">Disabled</label>
+            <div role="group" class="field" data-invalid>
+                <label for="demo-textarea-invalid">Invalid</label>
                 <textarea
-                    id="textarea-demo-disabled"
-                    class="textarea"
+                    id="demo-textarea-invalid"
                     placeholder="Type your message here"
-                    disabled
+                    aria-invalid="true"
+                    aria-describedby="demo-textarea-invalid-error"
                 ></textarea>
+                <p id="demo-textarea-invalid-error">Your message is too short.</p>
+            </div>
+            <div role="group" class="field" data-disabled="true">
+                <label for="demo-textarea-disabled">Disabled</label>
+                <textarea id="demo-textarea-disabled" placeholder="Type your message here" disabled></textarea>
             </div>
         </div>
     </div>

@@ -12,16 +12,17 @@
         <a
             href="https://basecoatui.com/components/select"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Select documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
             ${lucideBookOpen().cssClass("size-4")}
         </a>
     </header>
-    <div class="gap p-4">
+    <div class="p-4">
         <div class="flex flex-col gap-4">
             <div class="flex flex-wrap items-center gap-2 md:flex-row">
-                <select class="select w-[180px]">
+                <select class="select w-[180px]" aria-label="Fruit">
                     <optgroup label="Fruits">
                         <option>Apple</option>
                         <option>Banana</option>
@@ -31,8 +32,16 @@
                         <option>Pineapple</option>
                     </optgroup>
                 </select>
-                <select class="select w-[180px]" disabled>
+                <select class="select w-[180px]" data-size="sm" aria-label="Small size">
+                    <option>Small</option>
+                    <option>Apple</option>
+                    <option>Banana</option>
+                </select>
+                <select class="select w-[180px]" aria-label="Disabled" disabled>
                     <option>Disabled</option>
+                </select>
+                <select class="select w-[180px]" aria-label="Invalid" aria-invalid="true">
+                    <option>Invalid</option>
                 </select>
             </div>
 
@@ -56,6 +65,7 @@
                     )
                     @template.basecoat.select(
                         id = "select-scrollbar",
+                        placeholder = "Select an item",
                         triggerAttrs = Map.of("class", "w-[180px]"),
                         listboxAttrs = Map.of("class", "scrollbar overflow-y-auto max-h-64"),
                         options = @`
@@ -68,7 +78,7 @@
                     @template.basecoat.select(
                         id = "select-disabled",
                         triggerAttrs = Map.of("disabled", true, "class", "w-[180px]"),
-                        options = @`<div role="option" data-value="disabled">Disabled</div>`
+                        options = @`<div role="option" data-value="disabled" aria-selected="true">Disabled</div>`
                     )
 
                     @template.basecoat.select(
@@ -76,24 +86,51 @@
                         name = "chart-type",
                         triggerAttrs = Map.of("class", "w-[180px]"),
                         options = @`
-                            <div type="button" role="option" data-value="bar">
-                                <span class="flex items-center gap-2">
-                                    ${lucideChartBar().cssClass("text-muted-foreground")} Bar
-                                </span>
+                            <div role="option" data-value="bar" aria-selected="true">
+                                ${lucideChartBar().cssClass("text-muted-foreground")} Bar
                             </div>
-                            <div type="button" role="option" data-value="line">
-                                <span class="flex items-center gap-2">
-                                    ${lucideChartLine().cssClass("text-muted-foreground")} Line
-                                </span>
+                            <div role="option" data-value="line">
+                                ${lucideChartLine().cssClass("text-muted-foreground")} Line
                             </div>
-                            <div type="button" role="option" data-value="pie">
-                                <span class="flex items-center gap-2">
-                                    ${lucideChartPie().cssClass("text-muted-foreground")} Pie
-                                </span>
+                            <div role="option" data-value="pie">
+                                ${lucideChartPie().cssClass("text-muted-foreground")} Pie
                             </div>
                         `
                     )
                 </div>
+            </div>
+
+            <div role="group" class="field max-w-xs" data-invalid="true">
+                <label for="select-invalid-trigger">Fruit</label>
+                @template.basecoat.select(
+                    id = "select-invalid",
+                    name = "fruit",
+                    placeholder = "Select a fruit",
+                    triggerAttrs = Map.of("class", "w-[180px]", "aria-invalid", "true"),
+                    items = List.of(
+                        Option.of("Apple", "apple"),
+                        Option.of("Banana", "banana"),
+                        Option.of("Blueberry", "blueberry")
+                    )
+                )
+                <p role="alert">Please select a valid fruit.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                @template.basecoat.select(
+                    id = "select-multiple",
+                    name = "fruits",
+                    multiple = true,
+                    placeholder = "Select fruits",
+                    selectedList = List.of("apple", "banana"),
+                    triggerAttrs = Map.of("class", "w-[240px]"),
+                    items = List.of(
+                        Option.of("Apple", "apple"),
+                        Option.of("Banana", "banana"),
+                        Option.of("Blueberry", "blueberry"),
+                        Option.of("Pineapple", "pineapple")
+                    )
+                )
             </div>
         </div>
     </div>

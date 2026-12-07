@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/accordion"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Accordion documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -13,123 +14,50 @@
         </a>
     </header>
     <div class="p-4">
-        <div class="group grid w-full max-w-xl gap-4">
+        <div class="grid w-full max-w-xl gap-8">
             <section class="accordion">
-                <details class="group border-b last:border-b-0">
-                    <summary
-                        class="focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-md transition-all outline-none focus-visible:ring-[3px]"
-                    >
-                        <h2
-                            class="flex flex-1 items-start justify-between gap-4 py-4 text-left text-sm font-medium hover:underline"
-                        >
-                            Is it accessible?
-                            ${lucideChevronDown().cssClass("text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open:rotate-180")}
-                        </h2>
-                    </summary>
-                    <section class="pb-4">
-                        <p class="text-sm">Yes. It adheres to the WAI-ARIA design pattern.</p>
-                    </section>
+                <details open>
+                    <summary>Is it accessible? ${lucideChevronDown()}</summary>
+                    <section>Yes. It uses native disclosure semantics.</section>
                 </details>
-                <details class="group border-b last:border-b-0">
-                    <summary
-                        class="focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-md transition-all outline-none focus-visible:ring-[3px]"
-                    >
-                        <h2
-                            class="flex flex-1 items-start justify-between gap-4 py-4 text-left text-sm font-medium hover:underline"
-                        >
-                            Is it styled?
-                            ${lucideChevronDown().cssClass("text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open:rotate-180")}
-                        </h2>
-                    </summary>
-                    <section class="pb-4">
-                        <p class="text-sm">
-                            Yes. It comes with default styles that matches the other components' aesthetic.
-                        </p>
-                    </section>
+                <details>
+                    <summary>Is it styled? ${lucideChevronDown()}</summary>
+                    <section>Yes. It comes with default styles that match the other components' aesthetic.</section>
                 </details>
-                <details class="group border-b last:border-b-0">
-                    <summary
-                        class="focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-md transition-all outline-none focus-visible:ring-[3px]"
-                    >
-                        <h2
-                            class="flex flex-1 items-start justify-between gap-4 py-4 text-left text-sm font-medium hover:underline"
-                        >
-                            Is it animated?
-                            ${lucideChevronDown().cssClass("text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open:rotate-180")}
-                        </h2>
+                <details>
+                    <summary>Is it animated? ${lucideChevronDown()}</summary>
+                    <section>Yes. It's animated by default and respects reduced motion.</section>
+                </details>
+                <details aria-disabled="true">
+                    <summary>Can items be disabled? ${lucideChevronDown()}</summary>
+                    <section>Yes, with aria-disabled="true" on the details element.</section>
+                </details>
+            </section>
+            <section class="accordion" data-multiple>
+                <details>
+                    <summary>
+                        What are the key considerations when implementing a comprehensive enterprise-level
+                        authentication system? ${lucideChevronDown()}
                     </summary>
                     <section>
-                        <p class="text-sm">Yes. It's animated by default, but you can disable it if you prefer.</p>
+                        Implementing a robust enterprise authentication system requires careful consideration of
+                        multiple factors. This includes secure password hashing and storage, multi-factor authentication
+                        (MFA) implementation, session management, OAuth2 and SSO integration, regular security audits,
+                        rate limiting to prevent brute force attacks, and maintaining detailed audit logs.
+                    </section>
+                </details>
+                <details>
+                    <summary>
+                        How does modern distributed system architecture handle eventual consistency and data
+                        synchronization across multiple regions? ${lucideChevronDown()}
+                    </summary>
+                    <section>
+                        Modern distributed systems employ various strategies to maintain data consistency across
+                        regions. This often involves using techniques like CRDT (Conflict-Free Replicated Data Types),
+                        vector clocks, and gossip protocols.
                     </section>
                 </details>
             </section>
-            <section class="accordion">
-                <details class="group border-b last:border-b-0">
-                    <summary
-                        class="focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-md transition-all outline-none focus-visible:ring-[3px]"
-                    >
-                        <h2
-                            class="flex flex-1 items-start justify-between gap-4 py-4 text-left text-sm font-medium hover:underline"
-                        >
-                            What are the key considerations when implementing a comprehensive enterprise-level
-                            authentication system?
-                            ${lucideChevronDown().cssClass("text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open:rotate-180")}
-                        </h2>
-                    </summary>
-                    <section class="pb-4">
-                        <p class="text-sm">
-                            Implementing a robust enterprise authentication system requires careful consideration of
-                            multiple factors. This includes secure password hashing and storage, multi-factor
-                            authentication (MFA) implementation, session management, OAuth2 and SSO integration, regular
-                            security audits, rate limiting to prevent brute force attacks, and maintaining detailed
-                            audit logs. Additionally, you'll need to consider scalability, performance impact, and
-                            compliance with relevant data protection regulations such as GDPR or HIPAA.
-                        </p>
-                    </section>
-                </details>
-                <details class="group">
-                    <summary
-                        class="focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-md transition-all outline-none focus-visible:ring-[3px]"
-                    >
-                        <h2
-                            class="flex flex-1 items-start justify-between gap-4 py-4 text-left text-sm font-medium hover:underline"
-                        >
-                            How does modern distributed system architecture handle eventual consistency and data
-                            synchronization across multiple regions?
-                            ${lucideChevronDown().cssClass("text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open:rotate-180")}
-                        </h2>
-                    </summary>
-                    <section>
-                        <p class="text-sm">
-                            Modern distributed systems employ various strategies to maintain data consistency across
-                            regions. This often involves using techniques like CRDT (Conflict-Free Replicated Data
-                            Types), vector clocks, and gossip protocols. Systems might implement event sourcing
-                            patterns, utilize message queues for asynchronous updates, and employ sophisticated conflict
-                            resolution strategies. Popular solutions like Amazon's DynamoDB and Google's Spanner
-                            demonstrate different approaches to solving these challenges, balancing between consistency,
-                            availability, and partition tolerance as described in the CAP theorem.
-                        </p>
-                    </section>
-                </details>
-            </section>
-            <script>
-                (() => {
-                    const accordions = document.querySelectorAll('.accordion');
-                    accordions.forEach((accordion) => {
-                        accordion.addEventListener('click', (event) => {
-                            const summary = event.target.closest('summary');
-                            if (!summary) return;
-                            const details = summary.closest('details');
-                            if (!details) return;
-                            accordion.querySelectorAll('details').forEach((detailsEl) => {
-                                if (detailsEl !== details) {
-                                    detailsEl.removeAttribute('open');
-                                }
-                            });
-                        });
-                    });
-                })();
-            </script>
         </div>
     </div>
 </section>

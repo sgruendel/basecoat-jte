@@ -6,6 +6,7 @@
         <a
             href="https://basecoatui.com/components/toast"
             class="text-muted-foreground hover:text-foreground"
+            aria-label="Toast documentation"
             data-tooltip="See documentation"
             data-side="left"
         >
@@ -15,7 +16,9 @@
     <div class="p-4">
         <div class="flex flex-wrap items-center gap-2">
             <button
-                class="btn-outline"
+                type="button"
+                class="btn"
+                data-variant="outline"
                 hx-trigger="click"
                 hx-get="/fragments/toast/success"
                 hx-target="#toaster"
@@ -24,7 +27,9 @@
                 Success
             </button>
             <button
-                class="btn-outline"
+                type="button"
+                class="btn"
+                data-variant="outline"
                 hx-trigger="click"
                 hx-get="/fragments/toast/error"
                 hx-target="#toaster"
@@ -33,7 +38,9 @@
                 Error
             </button>
             <button
-                class="btn-outline"
+                type="button"
+                class="btn"
+                data-variant="outline"
                 hx-trigger="click"
                 hx-get="/fragments/toast/info"
                 hx-target="#toaster"
@@ -42,7 +49,9 @@
                 Info
             </button>
             <button
-                class="btn-outline"
+                type="button"
+                class="btn"
+                data-variant="outline"
                 hx-trigger="click"
                 hx-get="/fragments/toast/warning"
                 hx-target="#toaster"
