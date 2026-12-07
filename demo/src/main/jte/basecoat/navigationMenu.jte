@@ -17,6 +17,7 @@
 @import io.github.sgruendel.basecoat.jte.BasecoatItem.Submenu
 @import io.github.sgruendel.basecoat.jte.JteHelper
 
+@import java.util.ArrayList
 @import java.util.List
 @import java.util.Map
 
@@ -28,6 +29,18 @@
 @param Map<?, ?> mainAttrs = null
 @param String align = null
 
+!{
+    // the id of each submenu's list of links, shared by its button and the list in the panel
+    final List<String> panelIds = new ArrayList<>();
+    for (int i = 0; i < items.size(); i++) {
+      panelIds.add(
+        items.get(i) instanceof Submenu submenu && JteHelper.hasAttr(submenu.attrs(), "id")
+          ? String.valueOf(submenu.attrs().get("id"))
+          : id + "-" + i
+      );
+    }
+}
+
 <nav
     id="${id}"
     class="${JteHelper.classAppend("navigation-menu", mainAttrs)}"
@@ -37,11 +50,7 @@
     <ul>
         @for(var entry : ForSupport.of(items))
             @if(entry.get() instanceof Submenu submenu)
-                !{
-                    var panelId = JteHelper.hasAttr(submenu.attrs(), "id")
-                    ? String.valueOf(submenu.attrs().get("id"))
-                    : id + "-" + entry.getIndex();
-                }
+                !{var panelId = panelIds.get(entry.getIndex());}
                 <li>
                     <button type="button" aria-controls="${panelId}" aria-expanded="false">
                         ${submenu.icon()}
@@ -77,11 +86,7 @@
     <div data-popover data-align="${align}" aria-hidden="true">
         @for(var entry : ForSupport.of(items))
             @if(entry.get() instanceof Submenu submenu)
-                !{
-                    var panelId = JteHelper.hasAttr(submenu.attrs(), "id")
-                    ? String.valueOf(submenu.attrs().get("id"))
-                    : id + "-" + entry.getIndex();
-                }
+                !{var panelId = panelIds.get(entry.getIndex());}
                 <ul
                     id="${panelId}"
                     aria-hidden="true"

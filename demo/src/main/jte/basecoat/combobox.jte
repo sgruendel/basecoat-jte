@@ -49,8 +49,9 @@
       throw new IllegalArgumentException("only one of selected and selectedList must be specified");
     }
 
-    if (selected != null && !"".equals(JteHelper.value(selected))) {
-      selectedArray = List.of(JteHelper.value(selected));
+    final String selectedValue = JteHelper.value(selected);
+    if (selectedValue != null && !selectedValue.isEmpty()) {
+      selectedArray = List.of(selectedValue);
     } else if (selectedList != null) {
       selectedArray = selectedList.stream().map(JteHelper::value).toList();
     } else {
