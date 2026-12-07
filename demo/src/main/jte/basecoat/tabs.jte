@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/tabs.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/tabs.njk --%>
 <%--
   Renders a tabs component.
 
@@ -7,9 +7,10 @@
     Each object should have:
     - id {string}: Unique identifier prefix for the tab and panel.
     - tab {string}: HTML content for the tab button.
-    - panel {string} [optional]: HTML content for the tab panel.
+    - panel {string} [optional]: HTML content for the tab panel; every tab has a panel, empty if this is omitted.
     - tab_attrs {object} [optional]: Additional HTML attributes for the tab button.
-    - panel_attrs {object} [optional]: Additional HTML attributes for the tab panel div.
+    - panel_attrs {object} [optional]: Additional HTML attributes for the tab panel div. Set tabindex to replace the
+      default tabindex="0".
   @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
   @param tablist_attrs {object} [optional] - Additional HTML attributes for the tablist nav element.
     Set aria-orientation="vertical" for vertical tabs or data-variant="line" for line tabs.
@@ -61,18 +62,16 @@
     </nav>
 
     @for(var tab : ForSupport.of(tabs))
-        @if(tab.get().panel() != null)
-            !{var isDefaultTab = tab.getIndex() == defaultTabIndex;}
-            <div
-                role="tabpanel"
-                id="${id}-panel-${tab.getIndex()}"
-                aria-labelledby="${id}-tab-${tab.getIndex()}"
-                tabindex="-1"
-                hidden="${!isDefaultTab}"
-                $unsafe{JteHelper.attrs(tab.get().panelAttrs())}
-            >
-                ${tab.get().panel()}
-            </div>
-        @endif
+        !{var isDefaultTab = tab.getIndex() == defaultTabIndex;}
+        <div
+            role="tabpanel"
+            id="${id}-panel-${tab.getIndex()}"
+            aria-labelledby="${id}-tab-${tab.getIndex()}"
+            tabindex="${JteHelper.hasAttr(tab.get().panelAttrs(), "tabindex") ? null : "0"}"
+            hidden="${!isDefaultTab}"
+            $unsafe{JteHelper.attrs(tab.get().panelAttrs())}
+        >
+            ${tab.get().panel()}
+        </div>
     @endfor
 </div>

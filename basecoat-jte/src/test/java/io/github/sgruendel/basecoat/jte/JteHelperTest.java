@@ -1,6 +1,7 @@
 package io.github.sgruendel.basecoat.jte;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -29,6 +30,24 @@ class JteHelperTest {
         assertEquals("42", JteHelper.value(42L));
         assertEquals("apple", JteHelper.value("apple"));
         assertEquals("LIGHT_BLUE", JteHelper.value(Color.LIGHT_BLUE));
+    }
+
+    @Test
+    void hasAttrIsTrueForAttributesThatAreRendered() {
+
+        final Map<String, Object> attrs = new LinkedHashMap<>();
+        attrs.put("aria-label", "Label");
+        attrs.put("disabled", true);
+        attrs.put("hidden", false);
+        attrs.put("title", null);
+
+        assertTrue(JteHelper.hasAttr(attrs, "aria-label"));
+        assertTrue(JteHelper.hasAttr(attrs, "disabled"));
+        assertFalse(JteHelper.hasAttr(attrs, "hidden"));
+        assertFalse(JteHelper.hasAttr(attrs, "title"));
+        assertFalse(JteHelper.hasAttr(attrs, "role"));
+        assertFalse(JteHelper.hasAttr(null, "role"));
+        assertFalse(JteHelper.hasAttr(Map.of(), "role"));
     }
 
     @Test

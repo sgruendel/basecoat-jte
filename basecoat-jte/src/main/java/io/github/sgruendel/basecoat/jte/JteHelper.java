@@ -99,6 +99,24 @@ public final class JteHelper {
     }
 
     /**
+     * Checks if an attribute map renders an attribute, so a template only renders its own default for that attribute
+     * if the caller didn't set it, e.g. a default {@code aria-label}.
+     *
+     * @param attrs the attributes, may be {@code null}
+     * @param key the key of the attribute
+     * @return {@code true} if the attribute is set to a value other than {@code null} and {@code false}, which
+     *     {@link #attrs(Map)} omit
+     */
+    public static boolean hasAttr(final Map<?, ?> attrs, final Object key) {
+
+        if (attrs == null || attrs.isEmpty()) {
+            return false;
+        }
+        final Object value = attrs.get(key);
+        return value != null && !Boolean.FALSE.equals(value);
+    }
+
+    /**
      * Returns the {@code class} attribute of an attribute map.
      *
      * @param attrs the attributes, may be {@code null}

@@ -4,7 +4,7 @@ import gg.jte.Content;
 import java.util.Map;
 
 /**
- * A tab of the tabs template, consisting of the tab button and an optional panel. The tab button shows either plain
+ * A tab of the tabs template, consisting of the tab button and its panel. The tab button shows either plain
  * text, which is HTML-escaped, or rich content, so exactly one of {@code tabText} and {@code tabContent} must be set.
  * Optional fields are set with {@code with*} methods, each returning a new tab.
  *
@@ -12,8 +12,9 @@ import java.util.Map;
  * @param tabContent rich tab button content; {@code null} if {@code tabText} is set
  * @param tabAttrs additional HTML attributes for the tab button; set {@code disabled} or {@code aria-disabled} to
  *     disable the tab, see {@link #isDisabled()}
- * @param panel the panel content; no panel if {@code null}
- * @param panelAttrs additional HTML attributes for the panel element
+ * @param panel the panel content; an empty panel if {@code null}
+ * @param panelAttrs additional HTML attributes for the panel element; set {@code tabindex} to override the default
+ *     {@code 0}, which makes a panel without focusable content reachable by keyboard
  */
 public record BasecoatTab(String tabText, Content tabContent, Map<?, ?> tabAttrs, Content panel, Map<?, ?> panelAttrs) {
 
@@ -84,7 +85,7 @@ public record BasecoatTab(String tabText, Content tabContent, Map<?, ?> tabAttrs
     /**
      * Returns a copy of this tab with the given panel.
      *
-     * @param panel the panel content, or {@code null} for no panel
+     * @param panel the panel content, or {@code null} for an empty panel
      * @return the new tab
      */
     public BasecoatTab withPanel(final Content panel) {
@@ -119,18 +120,15 @@ public record BasecoatTab(String tabText, Content tabContent, Map<?, ?> tabAttrs
     }
 
     /**
-     * Checks if the tab is disabled based on the presence of "disabled" or "aria-disabled" attributes in the tabAttrs
-     * map.
+     * Checks if the tab is disabled by its {@code disabled} or {@code aria-disabled} attribute. A {@code disabled}
+     * attribute disables the button whatever its value, unless {@link JteHelper#attrs(Map)} omits it for a
+     * {@code null} or {@code false} value.
      *
-     * @return {@code true} if the tab is disabled, {@code false} otherwise.
+     * @return {@code true} if the tab button renders a {@code disabled} attribute or {@code aria-disabled="true"}
      */
     public boolean isDisabled() {
 
-        if (tabAttrs != null) {
-            final Object disabled = tabAttrs.get("disabled");
-            final Object ariaDisabled = tabAttrs.get("aria-disabled");
-            return Boolean.TRUE.equals(disabled) || "true".equals(disabled) || "true".equals(ariaDisabled);
-        }
-        return false;
+        return JteHelper.hasAttr(tabAttrs, "disabled")
+                || (tabAttrs != null && "true".equals(String.valueOf(tabAttrs.get("aria-disabled"))));
     }
 }

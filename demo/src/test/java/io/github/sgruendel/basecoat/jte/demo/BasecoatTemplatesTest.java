@@ -8,11 +8,14 @@ import gg.jte.ContentType;
 import gg.jte.TemplateEngine;
 import gg.jte.output.StringOutput;
 import io.github.sgruendel.basecoat.jte.BasecoatItem;
+import io.github.sgruendel.basecoat.jte.BasecoatItem.CheckboxMenuItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Group;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.MenuItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.NavItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Option;
+import io.github.sgruendel.basecoat.jte.BasecoatItem.RadioMenuItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Submenu;
+import io.github.sgruendel.basecoat.jte.BasecoatMenu;
 import io.github.sgruendel.basecoat.jte.BasecoatTab;
 import io.github.sgruendel.basecoat.jte.BasecoatToast;
 import io.github.sgruendel.basecoat.jte.BasecoatToast.Button;
@@ -60,9 +63,9 @@ class BasecoatTemplatesTest {
                                 Option.of("<i>escaped</i>", "escaped"))));
 
         assertThat(html)
-                .contains("<span class=\"truncate\">Banana</span>")
+                .contains("<span>Banana</span>")
                 .contains("role=\"group\" aria-labelledby=\"group-label-fruit-items-0\"")
-                .contains("<div role=\"heading\" id=\"group-label-fruit-items-0\">Fruits</div>")
+                .contains("<div data-group-label aria-hidden=\"true\" id=\"group-label-fruit-items-0\">Fruits</div>")
                 .contains("id=\"fruit-items-0-1\" role=\"option\" data-value=\"banana\" aria-selected=\"true\"")
                 .contains("<hr role=\"separator\" />")
                 .contains("data-value=\"other\" data-label=\"Other\" > <b>Other</b> </div>")
@@ -77,7 +80,7 @@ class BasecoatTemplatesTest {
                 "basecoat/select.jte",
                 Map.of("id", "rich", "selected", "1", "items", List.of(Option.of(html("<b>One</b>"), "1"))));
 
-        assertThat(html).contains("<span class=\"truncate\"><b>One</b></span>").doesNotContain("data-label");
+        assertThat(html).contains("<span><b>One</b></span>").doesNotContain("data-label");
     }
 
     @Test
@@ -98,19 +101,19 @@ class BasecoatTemplatesTest {
         final List<Option> items = List.of(Option.of("Apple", "apple"), Option.of("Banana", "banana"));
 
         assertThat(render("basecoat/select.jte", Map.of("id", "fruit", "items", items)))
-                .contains("<span class=\"truncate\">Apple</span>")
+                .contains("<span>Apple</span>")
                 .contains("name=\"fruit-value\" value=\"apple\"")
                 .doesNotContain("aria-selected");
 
         assertThat(render("basecoat/select.jte", Map.of("id", "fruit", "placeholder", "Pick a fruit", "items", items)))
                 .contains("data-placeholder=\"Pick a fruit\"")
-                .contains("<span class=\"truncate\">Pick a fruit</span>")
+                .contains("<span>Pick a fruit</span>")
                 .contains("name=\"fruit-value\" value=\"\"");
 
         assertThat(render(
                         "basecoat/select.jte",
                         Map.of("id", "fruit", "placeholder", "Pick a fruit", "selected", "banana", "items", items)))
-                .contains("<span class=\"truncate\">Banana</span>")
+                .contains("<span>Banana</span>")
                 .contains("name=\"fruit-value\" value=\"banana\"");
     }
 
@@ -122,13 +125,13 @@ class BasecoatTemplatesTest {
                 Option.of("Banana", "banana"));
 
         assertThat(render("basecoat/select.jte", Map.of("id", "food", "selected", "apple", "items", items)))
-                .contains("<span class=\"truncate\">Apple</span>")
+                .contains("<span>Apple</span>")
                 .contains("name=\"food-value\" value=\"apple\"")
                 .contains("id=\"food-items-0-0-0\" role=\"option\" data-value=\"apple\" aria-selected=\"true\"");
 
         // without selection, the first option in document order is the nested one
         assertThat(render("basecoat/select.jte", Map.of("id", "food", "items", items)))
-                .contains("<span class=\"truncate\">Apple</span>")
+                .contains("<span>Apple</span>")
                 .contains("name=\"food-value\" value=\"apple\"");
     }
 
@@ -141,7 +144,7 @@ class BasecoatTemplatesTest {
                 Map.of("id", "fruit", "multiple", true, "selectedList", List.of("apple", "cherry"), "items", items);
 
         assertThat(render("basecoat/select.jte", params))
-                .contains("<span class=\"truncate\">Apple, Cherry</span>")
+                .contains("<span>Apple, Cherry</span>")
                 .contains("value=\"[&#34;apple&#34;,&#34;cherry&#34;]\"");
         assertThat(render("basecoat/combobox.jte", params)).contains("value=\"[&#34;apple&#34;,&#34;cherry&#34;]\"");
         assertThat(render("basecoat/select.jte", Map.of("id", "fruit", "multiple", true, "items", items)))
@@ -161,7 +164,7 @@ class BasecoatTemplatesTest {
                 .contains("data-value=\"1\" aria-selected=\"true\"");
         assertThat(render(
                         "basecoat/select.jte", Map.of("id", "category", "selected", Category.INFO, "items", enumItems)))
-                .contains("<span class=\"truncate\">info</span>")
+                .contains("<span>info</span>")
                 .contains("data-value=\"INFO\" aria-selected=\"true\"");
         assertThat(render(
                         "basecoat/select.jte",
@@ -185,15 +188,15 @@ class BasecoatTemplatesTest {
                 Group.of("Vegetables", List.of(Option.of("Carrot", "carrot"))).withId("veggies"));
 
         assertThat(render("basecoat/select.jte", Map.of("id", "food", "items", items)))
-                .contains("<div role=\"heading\" id=\"group-label-food-items-0\">Fruits</div>")
-                .contains("<div role=\"heading\" id=\"group-label-food-items-0-0\">Berries</div>")
+                .contains("<div data-group-label aria-hidden=\"true\" id=\"group-label-food-items-0\">Fruits</div>")
+                .contains("<div data-group-label aria-hidden=\"true\" id=\"group-label-food-items-0-0\">Berries</div>")
                 .contains("aria-labelledby=\"veggies\"")
-                .contains("<div role=\"heading\" id=\"veggies\">Vegetables</div>");
+                .contains("<div data-group-label aria-hidden=\"true\" id=\"veggies\">Vegetables</div>");
 
         assertThat(render(
                         "basecoat/dropdownMenu.jte",
                         Map.of("id", "menu", "items", List.of(Group.of("Account", List.of(MenuItem.of("Profile")))))))
-                .contains("<div role=\"heading\" id=\"group-label-menu-items-0\">Account</div>");
+                .contains("<div data-group-label aria-hidden=\"true\" id=\"group-label-menu-items-0\">Account</div>");
     }
 
     @Test
@@ -220,7 +223,7 @@ class BasecoatTemplatesTest {
                                 MenuItem.of(html("<b>Log out</b>")))));
 
         assertThat(html)
-                .contains("<a id=\"menu-items-0-0\" role=\"menuitem\" href=\"/profile\" > "
+                .contains("<a id=\"menu-items-0-0\" role=\"menuitem\" tabindex=\"-1\" href=\"/profile\" > "
                         + "<svg class=\"icon\"></svg> Profile </a>")
                 .contains("<div id=\"menu-items-0-1\" role=\"menuitem\" aria-disabled=\"true\" > Billing </div>")
                 .contains("<div id=\"menu-items-2\" role=\"menuitem\" > <b>Log out</b> </div>")
@@ -243,9 +246,11 @@ class BasecoatTemplatesTest {
                                         MenuItem.of("Search", "/search").withDisabled(true))))));
 
         assertThat(html)
-                .contains("<span role=\"heading\" id=\"group-label-cmd-items-0\">Suggestions</span>")
-                .contains("id=\"cmd-items-0-0\" role=\"menuitem\" data-keywords=\"events schedule\" > Calendar")
-                .contains("role=\"menuitem\" href=\"/search\" aria-disabled=\"true\"");
+                .contains(
+                        "<span data-group-label aria-hidden=\"true\" id=\"group-label-cmd-items-0\">Suggestions</span>")
+                .contains("id=\"cmd-items-0-0\" role=\"option\" data-keywords=\"events schedule\" > Calendar")
+                .contains("<a id=\"cmd-items-0-1\" tabindex=\"-1\" role=\"option\" aria-disabled=\"true\" >")
+                .doesNotContain("href");
     }
 
     @Test
@@ -322,35 +327,24 @@ class BasecoatTemplatesTest {
     }
 
     @Test
-    void templatesExceptSidebarRejectGroupsWithoutLabel() {
+    void groupsWithoutLabelRenderWithoutHeading() {
 
-        assertThatThrownBy(() -> render(
-                        "basecoat/select.jte",
-                        Map.of("id", "x", "items", List.of(Group.of(List.of(Option.of("Apple", "apple")))))))
-                .rootCause()
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageStartingWith("Unsupported select group without label: Group");
+        final var selectHtml = render(
+                "basecoat/select.jte",
+                Map.of("id", "x", "items", List.of(Group.of(List.of(Option.of("Apple", "apple"))))));
+        final var dropdownHtml = render(
+                "basecoat/dropdownMenu.jte",
+                Map.of("id", "x", "items", List.of(Group.of(List.of(MenuItem.of("Profile"))))));
+        final var commandHtml = render(
+                "basecoat/command.jte",
+                Map.of("id", "x", "items", List.of(Group.of(List.of(MenuItem.of("Calendar"))))));
 
-        assertThatThrownBy(() -> render(
-                        "basecoat/combobox.jte",
-                        Map.of("id", "x", "items", List.of(Group.of(List.of(Option.of("Apple", "apple")))))))
-                .rootCause()
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageStartingWith("Unsupported select group without label: Group");
-
-        assertThatThrownBy(() -> render(
-                        "basecoat/dropdownMenu.jte",
-                        Map.of("id", "x", "items", List.of(Group.of(List.of(MenuItem.of("Profile")))))))
-                .rootCause()
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageStartingWith("Unsupported dropdown menu group without label: Group");
-
-        assertThatThrownBy(() -> render(
-                        "basecoat/command.jte",
-                        Map.of("id", "x", "items", List.of(Group.of(List.of(MenuItem.of("Calendar")))))))
-                .rootCause()
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageStartingWith("Unsupported command group without label: Group");
+        for (final var html : List.of(selectHtml, dropdownHtml, commandHtml)) {
+            assertThat(html)
+                    .contains("<div role=\"group\" >")
+                    .doesNotContain("data-group-label")
+                    .doesNotContain("group-label-");
+        }
     }
 
     @Test
@@ -491,5 +485,353 @@ class BasecoatTemplatesTest {
 
         assertThat(html).contains("role=\"tabpanel\"").contains(" hidden");
         assertThat(html.split("aria-selected", -1)).hasSize(3);
+    }
+
+    @Test
+    void dropdownMenuRendersCheckboxAndRadioItemsAndShortcuts() {
+
+        final var html = render(
+                "basecoat/dropdownMenu.jte",
+                Map.of(
+                        "id",
+                        "view",
+                        "items",
+                        List.of(
+                                MenuItem.of("Profile").withShortcut("⇧⌘P"),
+                                CheckboxMenuItem.of("Status Bar", true).withShortcut("⌘B"),
+                                CheckboxMenuItem.of("Activity Bar", false)
+                                        .withDisabled(true)
+                                        .withAttrs(Map.of("role", "x", "aria-checked", "x", "data-x", "1")),
+                                Group.of(
+                                        "Position",
+                                        List.of(
+                                                RadioMenuItem.of("Top", false),
+                                                RadioMenuItem.of(html("<b>Bottom</b>"), true))))));
+
+        assertThat(html)
+                .contains("<div id=\"view-items-0\" role=\"menuitem\" > Profile <kbd>⇧⌘P</kbd> </div>")
+                .contains("<div id=\"view-items-1\" role=\"menuitemcheckbox\" aria-checked=\"true\" >"
+                        + " <span data-indicator aria-hidden=\"true\"> <svg")
+                .contains("<span>Status Bar</span> <kbd>⌘B</kbd> </div>")
+                .contains("<div id=\"view-items-2\" role=\"menuitemcheckbox\" aria-checked=\"false\""
+                        + " aria-disabled=\"true\" data-x=\"1\" >")
+                .contains("<div id=\"view-items-3-0\" role=\"menuitemradio\" aria-checked=\"false\" >")
+                .contains("<div id=\"view-items-3-1\" role=\"menuitemradio\" aria-checked=\"true\" >")
+                .contains("<span><b>Bottom</b></span>")
+                .doesNotContain("role=\"x\"");
+    }
+
+    @Test
+    void dropdownMenuLinksKeepTabindexSetByCaller() {
+
+        assertThat(render(
+                        "basecoat/dropdownMenu.jte",
+                        Map.of(
+                                "id",
+                                "m",
+                                "items",
+                                List.of(MenuItem.of("Home", "/").withAttr("tabindex", "0")))))
+                .contains("<a id=\"m-items-0\" role=\"menuitem\" href=\"/\" tabindex=\"0\" >");
+    }
+
+    @Test
+    void commandAndItsListboxHaveDefaultAccessibleNamesUnlessSetByCaller() {
+
+        assertThat(render("basecoat/command.jte", Map.of("id", "cmd")))
+                .contains("<div id=\"cmd\" class=\"command\" >")
+                .contains("role=\"combobox\" aria-label=\"Search commands\"")
+                .contains("role=\"listbox\" aria-label=\"Commands\" id=\"cmd-menu\"");
+        assertThat(render("basecoat/commandDialog.jte", Map.of("id", "cmd")))
+                .contains("aria-label=\"Command menu\"")
+                .contains("aria-label=\"Search commands\"")
+                .contains("aria-label=\"Commands\"");
+
+        final var labelled = render(
+                "basecoat/commandDialog.jte",
+                Map.of(
+                        "id",
+                        "cmd",
+                        "dialogAttrs",
+                        Map.of("aria-labelledby", "heading"),
+                        "inputAttrs",
+                        Map.of("aria-label", "Search"),
+                        "menuAttrs",
+                        Map.of("aria-labelledby", "heading")));
+        assertThat(labelled)
+                .doesNotContain("Command menu")
+                .doesNotContain("Search commands")
+                .doesNotContain("\"Commands\"")
+                .contains("aria-label=\"Search\"");
+    }
+
+    @Test
+    void multipleSelectWithoutSelectionShowsPlaceholderInsteadOfFirstOption() {
+
+        final List<Option> items = List.of(Option.of("Apple", "apple"), Option.of("Banana", "banana"));
+
+        assertThat(render("basecoat/select.jte", Map.of("id", "fruit", "multiple", true, "items", items)))
+                .contains("<span></span>")
+                .contains("value=\"[]\"");
+        assertThat(render(
+                        "basecoat/select.jte",
+                        Map.of("id", "fruit", "multiple", true, "placeholder", "Pick fruits", "items", items)))
+                .contains("<span>Pick fruits</span>");
+    }
+
+    @Test
+    void selectOptionsWithoutValueSubmitTheirLabel() {
+
+        final List<Option> items =
+                List.of(new Option(" Apple ", null, null, null), new Option("Banana", null, null, null));
+
+        assertThat(render("basecoat/select.jte", Map.of("id", "fruit", "items", items)))
+                .contains("id=\"fruit-items-0\" role=\"option\" data-value=\"Apple\"")
+                .contains("name=\"fruit-value\" value=\"Apple\"");
+        assertThat(render("basecoat/select.jte", Map.of("id", "fruit", "selected", "Banana", "items", items)))
+                .contains("<span>Banana</span>")
+                .contains("id=\"fruit-items-1\" role=\"option\" data-value=\"Banana\" aria-selected=\"true\"")
+                .contains("name=\"fruit-value\" value=\"Banana\"");
+    }
+
+    @Test
+    void richOptionsWithoutValueRenderTheirLabelAsValue() {
+
+        // Basecoat's scripts read data-value, or else the rendered text, which would be "Banana" here
+        final List<Option> items = List.of(
+                new Option("Apple label", html("<b>Apple</b>"), null, null),
+                new Option("Banana label", html("<b>Banana</b>"), null, null));
+        final String banana = "data-value=\"Banana label\" data-label=\"Banana label\" aria-selected=\"true\"";
+
+        assertThat(render("basecoat/select.jte", Map.of("id", "fruit", "selected", "Banana label", "items", items)))
+                .contains(banana)
+                .contains("name=\"fruit-value\" value=\"Banana label\"");
+        assertThat(render(
+                        "basecoat/select.jte",
+                        Map.of(
+                                "id",
+                                "fruit",
+                                "multiple",
+                                true,
+                                "selectedList",
+                                List.of("Banana label"),
+                                "items",
+                                items)))
+                .contains(banana)
+                .contains("name=\"fruit-value\" value=\"[&#34;Banana label&#34;]\"");
+        assertThat(render("basecoat/combobox.jte", Map.of("id", "fruit", "selected", "Banana label", "items", items)))
+                .contains(banana)
+                .contains("value=\"Banana label\"");
+    }
+
+    @Test
+    void comboboxTreatsEmptySelectionAsNoSelection() {
+
+        final var html = render(
+                "basecoat/combobox.jte",
+                Map.of("id", "fruit", "selected", "", "items", List.of(Option.of("None", ""), Option.of("A", "a"))));
+
+        assertThat(html).doesNotContain("aria-selected").contains("name=\"fruit-value\" value=\"\"");
+    }
+
+    @Test
+    void dialogFamilyRendersComponentClassesRolesAndCloseButtons() {
+
+        final var dialog = render("basecoat/dialog.jte", Map.of("id", "dlg", "title", "Title"));
+        assertThat(dialog)
+                .contains("<dialog id=\"dlg\" class=\"dialog\" aria-labelledby=\"dlg-title\"")
+                .contains("aria-label=\"Close dialog\"")
+                .doesNotContain("role=")
+                .doesNotContain("data-side");
+
+        final var alertDialog = render(
+                "basecoat/alertDialog.jte",
+                Map.of(
+                        "id",
+                        "alert",
+                        "trigger",
+                        "Delete",
+                        "title",
+                        "Sure?",
+                        "media",
+                        ICON,
+                        "footer",
+                        html("<b>ok</b>")));
+        assertThat(alertDialog)
+                .contains("<dialog role=\"alertdialog\" id=\"alert\" class=\"alert-dialog\"")
+                .contains("<header > <figure><svg class=\"icon\"></svg></figure> <h2 id=\"alert-title\">Sure?</h2>")
+                .contains("<footer ><b>ok</b></footer>")
+                .doesNotContain("backdropPress")
+                .doesNotContain("Close");
+        assertThat(render("basecoat/alertDialog.jte", Map.of("id", "alert", "dialogAttrs", Map.of("role", "dialog"))))
+                .contains("<dialog id=\"alert\" class=\"alert-dialog\"")
+                .contains("role=\"dialog\"")
+                .doesNotContain("alertdialog");
+
+        assertThat(render("basecoat/sheet.jte", Map.of("id", "sheet")))
+                .contains("<dialog id=\"sheet\" class=\"sheet\" data-side=\"right\" >")
+                .contains("aria-label=\"Close sheet\"");
+        assertThat(render(
+                        "basecoat/sheet.jte",
+                        Map.of("id", "sheet", "side", "left", "dialogAttrs", Map.of("data-side", "top"))))
+                .contains("data-side=\"left\"")
+                .doesNotContain("top");
+
+        assertThat(render("basecoat/drawer.jte", Map.of("id", "drawer")))
+                .contains("<dialog id=\"drawer\" class=\"drawer\" >")
+                .doesNotContain("<button");
+        assertThat(render(
+                        "basecoat/drawer.jte",
+                        Map.of("id", "drawer", "dialogAttrs", Map.of("data-side", "top"), "closeButton", true)))
+                .contains("data-side=\"top\"")
+                .contains("aria-label=\"Close drawer\"");
+    }
+
+    @Test
+    void contextMenuRendersTargetAndMenu() {
+
+        final var html = render(
+                "basecoat/contextMenu.jte",
+                Map.of(
+                        "id",
+                        "ctx",
+                        "targetText",
+                        "Right click here",
+                        "targetAttrs",
+                        Map.of("class", "border"),
+                        "items",
+                        List.of(MenuItem.of("Back").withShortcut("⌘["))));
+
+        assertThat(html)
+                .contains("<div id=\"ctx\" class=\"context-menu\" >")
+                .contains("<div id=\"ctx-target\" tabindex=\"0\" aria-controls=\"ctx-menu\" class=\"border\" >"
+                        + " Right click here </div>")
+                .contains(
+                        "<div id=\"ctx-menu\" role=\"menu\" aria-labelledby=\"ctx-target\" popover=\"manual\" hidden >")
+                .contains("<div id=\"ctx-items-0\" role=\"menuitem\" > Back <kbd>⌘[</kbd> </div>");
+
+        assertThat(render(
+                        "basecoat/contextMenu.jte",
+                        Map.of("id", "ctx", "targetContent", ICON, "targetAttrs", Map.of("tabindex", "-1"))))
+                .contains("<div id=\"ctx-target\" aria-controls=\"ctx-menu\" tabindex=\"-1\" > <svg");
+        assertThatThrownBy(() -> render(
+                        "basecoat/contextMenu.jte", Map.of("id", "ctx", "targetText", "x", "targetContent", ICON)))
+                .rootCause()
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("targetText and targetContent are exclusive");
+    }
+
+    @Test
+    void menubarRendersMenusWithOnlyTheFirstButtonInTabOrder() {
+
+        final var html = render(
+                "basecoat/menubar.jte",
+                Map.of(
+                        "id",
+                        "app",
+                        "menus",
+                        List.of(
+                                BasecoatMenu.of("File", List.of(MenuItem.of("New Tab"))),
+                                BasecoatMenu.of("View", List.of(CheckboxMenuItem.of("Status Bar", true)))
+                                        .withAlign("end"))));
+
+        assertThat(html)
+                .contains("<div id=\"app\" class=\"menubar\" role=\"menubar\" aria-label=\"Application menu\" >")
+                .contains("<button type=\"button\" role=\"menuitem\" id=\"app-0-trigger\" aria-haspopup=\"menu\""
+                        + " aria-expanded=\"false\" aria-controls=\"app-0-menu\" > File </button>")
+                .contains("<div id=\"app-0-menu\" role=\"menu\" aria-labelledby=\"app-0-trigger\" data-popover"
+                        + " aria-hidden=\"true\" inert >")
+                .contains("<div id=\"app-0-items-0\" role=\"menuitem\" > New Tab </div>")
+                .contains("aria-controls=\"app-1-menu\" tabindex=\"-1\" > View </button>")
+                .contains("data-popover data-align=\"end\" aria-hidden=\"true\" inert >")
+                .contains("<div id=\"app-1-items-0\" role=\"menuitemcheckbox\" aria-checked=\"true\" >");
+    }
+
+    @Test
+    void navigationMenuRendersLinksAndPanels() {
+
+        final var html = render(
+                "basecoat/navigationMenu.jte",
+                Map.of(
+                        "id",
+                        "nav",
+                        "items",
+                        List.of(
+                                Submenu.of(
+                                        "Getting started",
+                                        List.of(NavItem.of("Introduction", "/docs")
+                                                .withDescription("Re-usable components.")
+                                                .withIcon(ICON))),
+                                Submenu.of("Components", List.of(NavItem.of("Alert", "/alert")))
+                                        .withAttrs(Map.of("id", "components", "class", "grid-cols-2")),
+                                NavItem.of("Docs", "/docs").withCurrent(true)),
+                        "align",
+                        "center"));
+
+        assertThat(html)
+                .contains("<nav id=\"nav\" class=\"navigation-menu\" aria-label=\"Main navigation\" >")
+                .contains("<li> <button type=\"button\" aria-controls=\"nav-0\" aria-expanded=\"false\">"
+                        + " Getting started <svg")
+                .contains("<button type=\"button\" aria-controls=\"components\" aria-expanded=\"false\">")
+                .contains("<li> <a href=\"/docs\" aria-current=\"page\" > Docs </a> </li>")
+                .contains("<div data-popover data-align=\"center\" aria-hidden=\"true\">")
+                .contains("<ul id=\"nav-0\" aria-hidden=\"true\" > <li> <a href=\"/docs\" >"
+                        + " <svg class=\"icon\"></svg> Introduction <p>Re-usable components.</p> </a> </li> </ul>")
+                .contains("<ul id=\"components\" aria-hidden=\"true\" class=\"grid-cols-2\" >");
+        assertThat(html.split("<ul id=", -1)).hasSize(3);
+    }
+
+    @Test
+    void navigationMenuRejectsGroupsAndSeparators() {
+
+        assertThatThrownBy(() -> render(
+                        "basecoat/navigationMenu.jte",
+                        Map.of("id", "nav", "items", List.of(Group.of(List.of(NavItem.of("Home", "/")))))))
+                .rootCause()
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageStartingWith("Unsupported navigation menu item: Group");
+        assertThatThrownBy(() -> render(
+                        "basecoat/navigationMenu.jte",
+                        Map.of("id", "nav", "items", List.of(Submenu.of("Docs", List.of(BasecoatItem.SEPARATOR))))))
+                .rootCause()
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageStartingWith("Unsupported navigation menu link: Separator");
+    }
+
+    @Test
+    void tabsRenderEveryPanelFocusableUnlessTabindexIsSet() {
+
+        final var html = render(
+                "basecoat/tabs.jte",
+                Map.of(
+                        "id",
+                        "t",
+                        "tabs",
+                        List.of(
+                                BasecoatTab.of("A").withPanel(html("<p>a</p>")),
+                                BasecoatTab.of("B"),
+                                BasecoatTab.of("C").withPanelAttr("tabindex", "-1"))));
+
+        assertThat(html)
+                .contains("<div role=\"tabpanel\" id=\"t-panel-0\" aria-labelledby=\"t-tab-0\" tabindex=\"0\" >")
+                .contains("<div role=\"tabpanel\" id=\"t-panel-1\" aria-labelledby=\"t-tab-1\" tabindex=\"0\" hidden >"
+                        + " </div>")
+                .contains(
+                        "<div role=\"tabpanel\" id=\"t-panel-2\" aria-labelledby=\"t-tab-2\" hidden tabindex=\"-1\" >");
+    }
+
+    @Test
+    void sidebarLinksWithoutUrlPointToHashAndMainAttrsCannotOverrideId() {
+
+        final var html = render(
+                "basecoat/sidebar.jte",
+                Map.of(
+                        "id",
+                        "nav",
+                        "mainAttrs",
+                        Map.of("id", "other", "data-x", "1"),
+                        "menu",
+                        List.of(Group.of(List.of(NavItem.of("Home", null))))));
+
+        assertThat(html).contains("<a href=\"#\" >").contains("data-x=\"1\"").doesNotContain("other");
     }
 }

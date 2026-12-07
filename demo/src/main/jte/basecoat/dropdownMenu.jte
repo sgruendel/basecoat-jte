@@ -1,10 +1,11 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/dropdown-menu.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/dropdown-menu.njk --%>
 <%--
   Renders a dropdown menu component.
 
   @param id {string} [optional] - Unique identifier for the dropdown component.
   @param trigger {string} [optional] - HTML content for the button that triggers the dropdown.
-  @param items {array} [optional] - Array of menu items for the dropdown.
+  @param items {array} [optional] - Array of menu items for the dropdown: menu items with optional shortcut, checkbox
+    and radio menu items, groups with optional label, and separators.
   @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
   @param trigger_attrs {object} [optional] - Additional HTML attributes for the trigger button.
   @param popover_attrs {object} [optional] - Additional HTML attributes for the dropdown content div.

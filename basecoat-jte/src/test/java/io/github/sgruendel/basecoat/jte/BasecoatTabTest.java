@@ -41,7 +41,7 @@ class BasecoatTabTest {
     }
 
     @Test
-    void isDisabledReturnsTrueForDisabledAttribute() {
+    void isDisabledReturnsTrueForRenderedDisabledAttributes() {
 
         assertTrue(
                 BasecoatTab.of("Tab 1").withTabAttrs(Map.of("disabled", true)).isDisabled());
@@ -52,8 +52,12 @@ class BasecoatTabTest {
                 .isDisabled());
         assertFalse(
                 BasecoatTab.of("Tab 4").withTabAttrs(Map.of("disabled", false)).isDisabled());
-        assertFalse(BasecoatTab.of("Tab 5")
+        // like any boolean HTML attribute, disabled="false" still disables the button
+        assertTrue(BasecoatTab.of("Tab 5")
                 .withTabAttrs(Map.of("disabled", "false"))
+                .isDisabled());
+        assertTrue(BasecoatTab.of("Tab 5b")
+                .withTabAttrs(Map.of("aria-disabled", true))
                 .isDisabled());
         assertFalse(BasecoatTab.of("Tab 6")
                 .withTabAttrs(Map.of("aria-disabled", "false"))

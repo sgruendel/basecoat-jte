@@ -1,7 +1,7 @@
 # basecoat-jte
 
 [![Maven Central][maven-badge]][maven-central] [![Build status][build-badge]][build-status]
-[![Java 21+][java-badge]](#installation) [![Basecoat 1.3.0][basecoat-badge]](https://basecoatui.com/)
+[![Java 21+][java-badge]](#installation) [![Basecoat 1.4.1][basecoat-badge]](https://basecoatui.com/)
 [![License: MIT][license-badge]](LICENSE)
 
 [maven-badge]: https://img.shields.io/maven-central/v/io.github.sgruendel/basecoat-jte.svg
@@ -9,14 +9,14 @@
 [build-badge]: https://github.com/sgruendel/basecoat-jte/actions/workflows/verify.yml/badge.svg?branch=main
 [build-status]: https://github.com/sgruendel/basecoat-jte/actions/workflows/verify.yml
 [java-badge]: https://img.shields.io/badge/Java-21%2B-blue.svg
-[basecoat-badge]: https://img.shields.io/badge/Basecoat-1.3.0-18181b.svg
+[basecoat-badge]: https://img.shields.io/badge/Basecoat-1.4.1-18181b.svg
 [license-badge]: https://img.shields.io/badge/License-MIT-green.svg
 
 JTE templates for [Basecoat](https://basecoatui.com/) components, using
 [Lucide for JTE](https://github.com/sgruendel/lucide-jte) for icons.
 
-Compatible with [Basecoat 1.3.0](https://github.com/hunvreus/basecoat/releases/tag/1.3.0) and
-[Lucide for JTE 1.77.0](https://github.com/sgruendel/lucide-jte/releases/tag/v1.77.0).
+Compatible with [Basecoat 1.4.1](https://github.com/hunvreus/basecoat/releases/tag/1.4.1) and
+[Lucide for JTE 1.88.0](https://github.com/sgruendel/lucide-jte/releases/tag/v1.88.0).
 
 ## What This Repo Contains
 
@@ -30,8 +30,8 @@ Compatible with [Basecoat 1.3.0](https://github.com/hunvreus/basecoat/releases/t
   - `demo/src/main/jte/kitchenSink` Example pages showing how to use the components and icons.
   - `demo/src/main/jte/examples/adminDashboard` A port of the shadcn admin dashboard example.
 
-The kitchen sink examples are still based on the previous Basecoat version 0.3.11 and might look a bit off compared to
-the current Basecoat version 1.3.0, but they are the best reference for how the JTE templates are meant to be used.
+The kitchen sink examples use the markup of the current Basecoat version 1.4.1, and they are the best reference for how
+the JTE templates are meant to be used.
 
 For icon imports, styling, attributes, naming, and accessibility, see the
 [Lucide for JTE documentation](https://github.com/sgruendel/lucide-jte#use-icons-in-a-jte-template).
@@ -54,20 +54,20 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    <dependency>
        <groupId>io.github.sgruendel</groupId>
        <artifactId>basecoat-jte</artifactId>
-       <version>1.3.0</version>
+       <version>1.4.1</version>
    </dependency>
    <dependency>
        <groupId>io.github.sgruendel</groupId>
        <artifactId>lucide-jte</artifactId>
-       <version>1.77.0</version>
+       <version>1.88.0</version>
    </dependency>
    ```
 
    Gradle:
 
    ```kotlin
-   implementation("io.github.sgruendel:basecoat-jte:1.3.0")
-   implementation("io.github.sgruendel:lucide-jte:1.77.0")
+   implementation("io.github.sgruendel:basecoat-jte:1.4.1")
+   implementation("io.github.sgruendel:lucide-jte:1.88.0")
    ```
 
 2. Copy `demo/src/main/jte/basecoat/` from the matching `vX.Y.Z` tag into your project's `src/main/jte/basecoat/`. The
@@ -84,23 +84,30 @@ Reusable component templates live in `demo/src/main/jte/basecoat`.
 
 Current component templates include:
 
+- `alertDialog.jte`
 - `combobox.jte`
 - `command.jte`
 - `commandDialog.jte`
 - `commandInput.jte`
+- `contextMenu.jte`
 - `dialog.jte`
+- `drawer.jte`
 - `dropdownMenu.jte`
+- `menubar.jte`
+- `navigationMenu.jte`
 - `popover.jte`
 - `select.jte`
+- `sheet.jte`
 - `sidebar.jte`
 - `tabs.jte`
 - `toast.jte`
 - `toaster.jte`
 
-Supporting render helpers are also present for nested item structures:
+Supporting render helpers are also present for nested item structures and the dialog family:
 
 - `commandRenderItems.jte`
-- `dropdownRenderItems.jte`
+- `dialogRender.jte`, shared by `dialog.jte`, `alertDialog.jte`, `sheet.jte`, and `drawer.jte`
+- `dropdownRenderItems.jte`, also used by `contextMenu.jte` and `menubar.jte`
 - `selectRenderItems.jte`
 - `sidebarRenderItems.jte`
 
@@ -108,8 +115,10 @@ Most of these templates support an `attrs`-style API through `Map<?, ?>` paramet
 to the rendered elements.
 
 Triggers take either plain text, which is HTML-escaped, or rich content: `triggerText` or `triggerContent` for the
-dropdown menu and popover, `trigger` or `triggerContent` for the dialog. Passing both throws an
-`IllegalArgumentException`.
+dropdown menu and popover, `trigger` or `triggerContent` for the dialog family, `targetText` or `targetContent` for the
+context menu's target. Passing both throws an `IllegalArgumentException`.
+
+The sheet and drawer need Basecoat's drawer script, which `basecoat-css/all` includes.
 
 Example dialog usage:
 
@@ -119,19 +128,19 @@ Example dialog usage:
 @template.basecoat.dialog(
   id = "demo-dialog",
   trigger = "Open dialog",
-  triggerAttrs = Map.of("class", "btn-outline"),
+  triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
   title = "Edit profile",
   description = "Make changes to your profile here.",
   content = @`
-    <form class="form grid gap-4">
-      <div class="grid gap-3">
+    <form class="grid gap-4">
+      <div role="group" class="field">
         <label for="name">Name</label>
         <input id="name" type="text" value="Pedro Duarte" />
       </div>
     </form>
   `,
   footer = @`
-    <button type="button" class="btn-outline">Cancel</button>
+    <button type="button" class="btn" data-variant="outline">Cancel</button>
     <button type="button" class="btn">Save</button>
   `
 )
@@ -145,7 +154,7 @@ Example dropdown usage:
 @template.basecoat.dropdownMenu(
   id = "demo-dropdown",
   triggerText = "Open",
-  triggerAttrs = Map.of("class", "btn-outline"),
+  triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
   popoverAttrs = Map.of("class", "min-w-56"),
   content = @`
     <div role="menuitem">Profile</div>
@@ -182,21 +191,78 @@ Example select usage:
 )
 ```
 
+Example menubar usage, with shortcuts and checkbox and radio menu items, which the dropdown and context menus also
+render:
+
+```jte
+@import io.github.sgruendel.basecoat.jte.BasecoatItem
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.CheckboxMenuItem
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.Group
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.MenuItem
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.RadioMenuItem
+@import io.github.sgruendel.basecoat.jte.BasecoatMenu
+
+@import java.util.List
+
+@template.basecoat.menubar(
+  id = "app-menubar",
+  menus = List.of(
+    BasecoatMenu.of(
+      "File",
+      List.of(MenuItem.of("New Tab").withShortcut("⌘T"), MenuItem.of("Print...").withShortcut("⌘P"))
+    ),
+    BasecoatMenu.of(
+      "View",
+      List.of(
+        CheckboxMenuItem.of("Always Show Full URLs", true),
+        BasecoatItem.SEPARATOR,
+        Group.of("Zoom", List.of(RadioMenuItem.of("100%", true), RadioMenuItem.of("150%", false)))
+      )
+    ).withAlign("end")
+  )
+)
+```
+
+Example navigation menu usage:
+
+```jte
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.NavItem
+@import io.github.sgruendel.basecoat.jte.BasecoatItem.Submenu
+
+@import java.util.List
+@import java.util.Map
+
+@template.basecoat.navigationMenu(
+  id = "main-nav",
+  items = List.of(
+    Submenu.of(
+      "Getting started",
+      List.of(NavItem.of("Introduction", "/docs").withDescription("Re-usable components built with Tailwind CSS."))
+    ).withAttrs(Map.of("class", "grid w-80 gap-1")),
+    NavItem.of("Docs", "/docs").withCurrent(true)
+  )
+)
+```
+
 ### Items
 
-The select, combobox, dropdown menu, command, and sidebar templates take their items as a
-`List<? extends BasecoatItem>`. `BasecoatItem` is a sealed interface: `Group` and `Separator` (via
-`BasecoatItem.SEPARATOR`) work in every component, and each component has its own leaf types.
+The select, combobox, dropdown menu, context menu, menubar, command, sidebar, and navigation menu templates take their
+items as a `List<? extends BasecoatItem>`. `BasecoatItem` is a sealed interface: `Group`, with or without label, and
+`Separator` (via `BasecoatItem.SEPARATOR`) work in every component except the navigation menu, and each component has
+its own leaf types.
 
-| Component                                  | Leaf types           |
-| ------------------------------------------ | -------------------- |
-| `select`, `combobox`                       | `Option`             |
-| `dropdownMenu`, `command`, `commandDialog` | `MenuItem`           |
-| `sidebar`                                  | `NavItem`, `Submenu` |
+| Component                                | Leaf types                                      |
+| ---------------------------------------- | ----------------------------------------------- |
+| `select`, `combobox`                     | `Option`                                        |
+| `command`, `commandDialog`               | `MenuItem`                                      |
+| `dropdownMenu`, `contextMenu`, `menubar` | `MenuItem`, `CheckboxMenuItem`, `RadioMenuItem` |
+| `sidebar`                                | `NavItem`, `Submenu`                            |
+| `navigationMenu`                         | `NavItem`, `Submenu` of `NavItem` links         |
 
-A template throws an `IllegalArgumentException` for leaf types it doesn't render. Labels are plain text and
-HTML-escaped. Each leaf also has a factory taking JTE `Content` for rich labels, which is rendered instead of the text
-label. Optional fields are set with `with*` methods, for example
+The menubar takes its menus as `List<BasecoatMenu>`, each with a label, its items, and an optional alignment. A template
+throws an `IllegalArgumentException` for leaf types it doesn't render. Labels are plain text and HTML-escaped. Each leaf
+also has a factory taking JTE `Content` for rich labels, which is rendered instead of the text label. Optional fields
+are set with `with*` methods, for example
 `MenuItem.of("Profile", "/profile").withIcon(lucideUser()).withDisabled(true)`.
 
 `Option.listOf` creates the options of a select or combobox from common data structures:

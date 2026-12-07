@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/sidebar.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/sidebar.njk --%>
 <%--
   Renders sidebar content recursively (groups, items, submenus, separators).
 
@@ -62,7 +62,7 @@
     @elseif(entry.get() instanceof NavItem navItem)
         <li>
             <a
-                href="${navItem.url()}"
+                href="${navItem.url() != null ? navItem.url() : "#"}"
                 aria-current="${navItem.current() ? "page" : null}"
                 $unsafe{JteHelper.attrs(navItem.attrs(), List.of("href", "aria-current"))}
             >

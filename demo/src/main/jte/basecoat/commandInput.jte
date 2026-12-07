@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/command.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/command.njk --%>
 
 @import io.github.sgruendel.basecoat.jte.JteHelper
 
@@ -20,6 +20,7 @@
         spellcheck="false"
         aria-autocomplete="list"
         role="combobox"
+        aria-label="${JteHelper.hasAttr(inputAttrs, "aria-label") || JteHelper.hasAttr(inputAttrs, "aria-labelledby") ? null : "Search commands"}"
         aria-expanded="true"
         aria-controls="${id}-menu"
         $unsafe{JteHelper.attrs(inputAttrs)}

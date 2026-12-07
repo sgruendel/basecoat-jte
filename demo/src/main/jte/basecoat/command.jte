@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.3.0/src/templates/nunjucks/command.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/command.njk --%>
 <%--
   Renders a standalone command menu component with search and keyboard navigation.
 
@@ -7,8 +7,10 @@
   @param placeholder {string} [optional] [default="Type a command or search..."] - Placeholder text for the search input.
   @param empty_text {string} [optional] [default="No results found."] - Text displayed when no results match the search.
   @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
-  @param input_attrs {object} [optional] - Additional HTML attributes for the search input.
-  @param menu_attrs {object} [optional] - Additional HTML attributes for the menu div.
+  @param input_attrs {object} [optional] - Additional HTML attributes for the search input. Set aria-label or
+    aria-labelledby to replace the default aria-label "Search commands".
+  @param menu_attrs {object} [optional] - Additional HTML attributes for the listbox div. Set aria-label or
+    aria-labelledby to replace the default aria-label "Commands".
 --%>
 
 @import gg.jte.Content
@@ -27,19 +29,15 @@
 @param Map<?, ?> menuAttrs = null
 @param Content content = null
 
-<div
-    id="${id}"
-    class="${JteHelper.classAppend("command", mainAttrs)}"
-    aria-label="Command menu"
-    $unsafe{JteHelper.attrs(mainAttrs, "class")}
->
+<div id="${id}" class="${JteHelper.classAppend("command", mainAttrs)}" $unsafe{JteHelper.attrs(mainAttrs, "class")}>
     @template.basecoat.commandInput(
         id = id,
         placeholder = placeholder,
         inputAttrs = inputAttrs
     )
     <div
-        role="menu"
+        role="listbox"
+        aria-label="${JteHelper.hasAttr(menuAttrs, "aria-label") || JteHelper.hasAttr(menuAttrs, "aria-labelledby") ? null : "Commands"}"
         id="${id}-menu"
         aria-orientation="vertical"
         data-empty="${emptyText}"
