@@ -139,6 +139,9 @@ class BasecoatItemTest {
         final var submenu = Submenu.of("Settings", List.of(home)).withOpen(true).withIcon(CONTENT);
         assertTrue(submenu.open());
         assertEquals(List.of(home), submenu.items());
+        assertNull(submenu.align());
+        assertEquals("end", submenu.withAlign("end").align());
+        assertTrue(submenu.withAlign("end").open());
         assertSame(CONTENT, Submenu.of(CONTENT, List.of()).content());
     }
 
@@ -196,8 +199,8 @@ class BasecoatItemTest {
                 new NavItem("Home", CONTENT, "/", true, icon, "Start", merged),
                 new NavItem("Home", CONTENT, "/", true, icon, "Start", attrs).withAttr("data-y", "2"));
         assertEquals(
-                new Submenu("Settings", CONTENT, icon, true, merged, items),
-                new Submenu("Settings", CONTENT, icon, true, attrs, items).withAttr("data-y", "2"));
+                new Submenu("Settings", CONTENT, icon, true, "end", merged, items),
+                new Submenu("Settings", CONTENT, icon, true, "end", attrs, items).withAttr("data-y", "2"));
     }
 
     @Test

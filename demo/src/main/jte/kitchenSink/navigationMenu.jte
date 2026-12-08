@@ -22,30 +22,58 @@
     <div class="p-4">
         !{
             var gettingStarted = List.of(
+                NavItem.of(
+                    @`
+                        <div class="mb-2 text-lg font-medium">Basecoat</div>
+                        <p class="text-muted-foreground text-sm leading-tight">
+                            Beautifully designed components built with Tailwind CSS.
+                        </p>
+                    `,
+                    "#"
+                ).withAttrs(
+                    Map.of(
+                        "class",
+                        "flex h-full w-full flex-col items-start justify-end bg-linear-to-b from-muted/50 to-muted p-4 no-underline"
+                    )
+                ),
                 NavItem.of("Introduction", "#").withDescription("Re-usable components built with Tailwind CSS."),
                 NavItem.of("Installation", "#").withDescription("How to install dependencies and structure your app."),
                 NavItem.of("Typography", "#").withDescription("Styles for headings, paragraphs, lists...etc")
             );
             var components = List.of(
-                NavItem.of("Alert Dialog", "#")
-                    .withIcon(lucideTriangleExclamationPoint())
-                    .withDescription("A modal dialog that interrupts the user."),
-                NavItem.of("Hover Card", "#")
-                    .withIcon(lucideMousePointer())
-                    .withDescription("Preview content available behind a link."),
-                NavItem.of("Progress", "#")
-                    .withIcon(lucideLoader())
-                    .withDescription("Displays an indicator showing the completion progress."),
-                NavItem.of("Tabs", "#")
-                    .withIcon(lucidePanelTop())
-                    .withDescription("Layered sections of content, displayed one at a time.")
+                NavItem.of("Alert Dialog", "#").withDescription(
+                    "A modal dialog that interrupts the user with important content and expects a response."
+                ),
+                NavItem.of("Hover Card", "#").withDescription("For sighted users to preview content available behind a link."),
+                NavItem.of("Progress", "#").withDescription(
+                    "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar."
+                ),
+                NavItem.of("Scroll Area", "#").withDescription("Scroll through content within a fixed area."),
+                NavItem.of("Tabs", "#").withDescription(
+                    "A set of layered sections of content—known as tab panels—that are displayed one at a time."
+                ),
+                NavItem.of("Tooltip", "#").withDescription(
+                    "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it."
+                )
+            );
+            var withIcon = List.of(
+                NavItem.of("Backlog", "#").withIcon(lucideCircleExclamationPoint()),
+                NavItem.of("To Do", "#").withIcon(lucideCircleDashed()),
+                NavItem.of("Done", "#").withIcon(lucideCircleCheck())
             );
         }
         @template.basecoat.navigationMenu(
             id = "demo-navigation-menu",
             items = List.of(
-                Submenu.of("Getting started", gettingStarted).withAttrs(Map.of("class", "grid w-80 gap-1")),
-                Submenu.of("Components", components).withAttrs(Map.of("class", "grid w-[32rem] grid-cols-2 gap-1")),
+                Submenu.of("Getting started", gettingStarted).withAttrs(
+                    Map.of(
+                        "class", "grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr] [&>li:first-child]:row-span-3"
+                    )
+                ),
+                Submenu.of("Components", components).withAttrs(
+                    Map.of("class", "grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]")
+                ),
+                Submenu.of("With Icon", withIcon).withAttrs(Map.of("class", "w-[200px]")).withAlign("end"),
                 NavItem.of("Docs", "#").withCurrent(true)
             )
         )

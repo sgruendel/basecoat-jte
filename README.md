@@ -244,11 +244,14 @@ Example navigation menu usage, marking the link to the current page:
         NavItem.of("Introduction", "/docs/introduction")
           .withDescription("Re-usable components built with Tailwind CSS.")
       )
-    ).withAttrs(Map.of("class", "grid w-80 gap-1")),
+    ).withAttrs(Map.of("class", "grid w-80 gap-1")).withAlign("start"),
     NavItem.of("Docs", "/docs")
   )
 )
 ```
+
+Each submenu opens its own dropdown panel below its button. The attrs of a submenu are rendered on the panel's list of
+links, and `withAlign` overrides the navigation menu's `align` for its panel.
 
 The navigation menu and the sidebar render `aria-current="page"` on links marked with `withCurrent(true)` and on links
 whose URL the optional `isCurrent` predicate accepts, including links in submenus. The predicate leaves the matching

@@ -304,7 +304,8 @@ class BasecoatTemplatesTest {
         assertThat(render("basecoat/dropdownMenu.jte", Map.of("id", "menu", "triggerText", "<Open>")))
                 .contains("> &lt;Open&gt; </button>");
         assertThat(render("basecoat/popover.jte", Map.of("id", "pop", "triggerContent", ICON, "content", html("x"))))
-                .contains("> <svg class=\"icon\"></svg> </button>");
+                .contains("> <svg class=\"icon\"></svg> </button>")
+                .contains("<div id=\"pop-popover\" data-popover aria-hidden=\"true\" inert > x </div>");
         assertThat(render("basecoat/dialog.jte", Map.of("id", "dlg", "triggerContent", ICON)))
                 .contains("showModal()\" > <svg class=\"icon\"></svg> </button>");
         assertThat(render("basecoat/dialog.jte", Map.of("id", "dlg"))).doesNotContain("showModal()");
@@ -785,9 +786,14 @@ class BasecoatTemplatesTest {
                                         "Getting started",
                                         List.of(NavItem.of("Introduction", "/docs")
                                                 .withDescription("Re-usable components.")
-                                                .withIcon(ICON))),
-                                Submenu.of("Components", List.of(NavItem.of("Alert", "/alert")))
-                                        .withAttrs(Map.of("id", "components", "class", "grid-cols-2")),
+                                                .withIcon(ICON)
+                                                .withAttrs(Map.of("class", "p-4", "data-x", "1")))),
+                                Submenu.of(
+                                                "Components",
+                                                List.of(NavItem.of("Alert", "/alert")
+                                                        .withAttrs(Map.of("class", "font-bold"))))
+                                        .withAttrs(Map.of("id", "components", "class", "grid-cols-2"))
+                                        .withAlign("end"),
                                 NavItem.of("Docs", "/docs").withCurrent(true)),
                         "align",
                         "center"));
@@ -796,13 +802,19 @@ class BasecoatTemplatesTest {
                 .contains("<nav id=\"nav\" class=\"navigation-menu\" aria-label=\"Main navigation\" >")
                 .contains("<li> <button type=\"button\" aria-controls=\"nav-0\" aria-expanded=\"false\">"
                         + " Getting started <svg")
+                .contains("</button> <div id=\"nav-0\" data-popover data-align=\"center\" aria-hidden=\"true\" inert >"
+                        + " <ul > <li> <a href=\"/docs\" class=\"flex-col items-start gap-1 p-4\""
+                        + " data-x=\"1\" > <div class=\"flex items-center gap-1.5 leading-none"
+                        + " font-medium\"> <svg class=\"icon\"></svg> Introduction </div> <p"
+                        + " class=\"text-muted-foreground line-clamp-2 leading-snug\"> Re-usable components."
+                        + " </p> </a> </li> </ul> </div> </li>")
                 .contains("<button type=\"button\" aria-controls=\"components\" aria-expanded=\"false\">")
-                .contains("<li> <a href=\"/docs\" aria-current=\"page\" > Docs </a> </li>")
-                .contains("<div data-popover data-align=\"center\" aria-hidden=\"true\">")
-                .contains("<ul id=\"nav-0\" aria-hidden=\"true\" > <li> <a href=\"/docs\" >"
-                        + " <svg class=\"icon\"></svg> Introduction <p>Re-usable components.</p> </a> </li> </ul>")
-                .contains("<ul id=\"components\" aria-hidden=\"true\" class=\"grid-cols-2\" >");
-        assertThat(html.split("<ul id=", -1)).hasSize(3);
+                .contains(
+                        "</button> <div id=\"components\" data-popover data-align=\"end\" aria-hidden=\"true\" inert >"
+                                + " <ul class=\"grid-cols-2\"> <li> <a href=\"/alert\" class=\"font-bold\" > Alert"
+                                + " </a> </li> </ul> </div> </li>")
+                .contains("<li> <a href=\"/docs\" aria-current=\"page\" > Docs </a> </li> </ul> </nav>");
+        assertThat(html.split("data-popover", -1)).hasSize(3);
     }
 
     @Test
