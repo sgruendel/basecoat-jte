@@ -1,7 +1,7 @@
 # basecoat-jte
 
 [![Maven Central][maven-badge]][maven-central] [![Build status][build-badge]][build-status]
-[![Java 21+][java-badge]](#installation) [![Basecoat 1.4.1][basecoat-badge]](https://basecoatui.com/)
+[![Java 21+][java-badge]](#installation) [![Basecoat 1.4.3][basecoat-badge]](https://basecoatui.com/)
 [![License: MIT][license-badge]](LICENSE)
 
 [maven-badge]: https://img.shields.io/maven-central/v/io.github.sgruendel/basecoat-jte.svg
@@ -9,13 +9,13 @@
 [build-badge]: https://github.com/sgruendel/basecoat-jte/actions/workflows/verify.yml/badge.svg?branch=main
 [build-status]: https://github.com/sgruendel/basecoat-jte/actions/workflows/verify.yml
 [java-badge]: https://img.shields.io/badge/Java-21%2B-blue.svg
-[basecoat-badge]: https://img.shields.io/badge/Basecoat-1.4.1-18181b.svg
+[basecoat-badge]: https://img.shields.io/badge/Basecoat-1.4.3-18181b.svg
 [license-badge]: https://img.shields.io/badge/License-MIT-green.svg
 
 JTE templates for [Basecoat](https://basecoatui.com/) components, using
 [Lucide for JTE](https://github.com/sgruendel/lucide-jte) for icons.
 
-Compatible with [Basecoat 1.4.1](https://github.com/hunvreus/basecoat/releases/tag/1.4.1) and
+Compatible with [Basecoat 1.4.3](https://github.com/hunvreus/basecoat/releases/tag/1.4.3) and
 [Lucide for JTE 1.88.0](https://github.com/sgruendel/lucide-jte/releases/tag/v1.88.0).
 
 ## What This Repo Contains
@@ -30,7 +30,7 @@ Compatible with [Basecoat 1.4.1](https://github.com/hunvreus/basecoat/releases/t
   - `demo/src/main/jte/kitchenSink` Example pages showing how to use the components and icons.
   - `demo/src/main/jte/examples/adminDashboard` A port of the shadcn admin dashboard example.
 
-The kitchen sink examples use the markup of the current Basecoat version 1.4.1, and they are the best reference for how
+The kitchen sink examples use the markup of the current Basecoat version 1.4.3, and they are the best reference for how
 the JTE templates are meant to be used.
 
 For icon imports, styling, attributes, naming, and accessibility, see the
@@ -54,7 +54,7 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    <dependency>
        <groupId>io.github.sgruendel</groupId>
        <artifactId>basecoat-jte</artifactId>
-       <version>1.4.1</version>
+       <version>1.4.3</version>
    </dependency>
    <dependency>
        <groupId>io.github.sgruendel</groupId>
@@ -66,7 +66,7 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    Gradle:
 
    ```kotlin
-   implementation("io.github.sgruendel:basecoat-jte:1.4.1")
+   implementation("io.github.sgruendel:basecoat-jte:1.4.3")
    implementation("io.github.sgruendel:lucide-jte:1.88.0")
    ```
 

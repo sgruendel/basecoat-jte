@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/dialog.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.3/src/templates/nunjucks/dialog.njk --%>
 <%--
   Renders a dialog: an optional trigger button and a native <dialog> with an optional header, body, and footer. See
   alertDialog, sheet and drawer for the other dialog-family templates.

@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/dropdown-menu.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.3/src/templates/nunjucks/dropdown-menu.njk --%>
 <%--
   Renders dropdown menu items recursively. Also used by the context menu and the menubar.
 
