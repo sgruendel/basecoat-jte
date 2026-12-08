@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/dialog.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.3/src/templates/nunjucks/dialog.njk --%>
 <%--
   Internal renderer shared by the dialog-family templates dialog, alertDialog, sheet and drawer. Not part of the public
   API: use those templates instead.

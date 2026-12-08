@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/dialog.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.3/src/templates/nunjucks/dialog.njk --%>
 <%--
   Renders an alert dialog: an optional trigger button and a native <dialog role="alertdialog"> with an optional header,
   body, and footer. It has no close button and ignores overlay clicks, so the user must choose an action in the footer.

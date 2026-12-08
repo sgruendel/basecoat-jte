@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/popover.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.3/src/templates/nunjucks/popover.njk --%>
 <%--
   Renders a generic popover component, often used internally by other components like dropdowns or selects.
 
@@ -42,5 +42,7 @@
             ${triggerText}
         @endif
     </button>
-    <div id="${id}-popover" data-popover aria-hidden="true" $unsafe{JteHelper.attrs(popoverAttrs)}>${content}</div>
+    <div id="${id}-popover" data-popover aria-hidden="true" inert $unsafe{JteHelper.attrs(popoverAttrs)}>
+        ${content}
+    </div>
 </div>

@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.1/src/templates/nunjucks/tabs.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.4.3/src/templates/nunjucks/tabs.njk --%>
 <%--
   Renders a tabs component.
 

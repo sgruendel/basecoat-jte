@@ -738,13 +738,16 @@ public sealed interface BasecoatItem {
     }
 
     /**
-     * A collapsible sidebar submenu.
+     * A collapsible sidebar submenu, or a navigation menu dropdown.
      *
-     * @param label the summary text
-     * @param content rich summary content, rendered instead of {@code label}
+     * @param label the summary or button text
+     * @param content rich summary or button content, rendered instead of {@code label}
      * @param icon an icon rendered before the label
-     * @param open whether the submenu is initially expanded
-     * @param attrs additional HTML attributes for the {@code details} element
+     * @param open whether the sidebar submenu is initially expanded; ignored by the navigation menu
+     * @param align the alignment of the navigation menu dropdown relative to its button, rendered as
+     *     {@code data-align}, e.g. {@code end}; {@code null} for the navigation menu's default; ignored by the sidebar
+     * @param attrs additional HTML attributes for the sidebar's {@code details} element, or for the navigation menu
+     *     dropdown's list of links
      * @param items the submenu items
      */
     record Submenu(
@@ -752,6 +755,7 @@ public sealed interface BasecoatItem {
             Content content,
             Content icon,
             boolean open,
+            String align,
             Map<?, ?> attrs,
             List<? extends BasecoatItem> items)
             implements BasecoatItem {
@@ -771,7 +775,7 @@ public sealed interface BasecoatItem {
          */
         public static Submenu of(final String label, final List<? extends BasecoatItem> items) {
 
-            return new Submenu(label, null, null, false, null, items);
+            return new Submenu(label, null, null, false, null, null, items);
         }
 
         /**
@@ -784,7 +788,7 @@ public sealed interface BasecoatItem {
          */
         public static Submenu of(final Content content, final List<? extends BasecoatItem> items) {
 
-            return new Submenu(null, content, null, false, null, items);
+            return new Submenu(null, content, null, false, null, null, items);
         }
 
         /**
@@ -795,7 +799,7 @@ public sealed interface BasecoatItem {
          */
         public Submenu withIcon(final Content icon) {
 
-            return new Submenu(label, content, icon, open, attrs, items);
+            return new Submenu(label, content, icon, open, align, attrs, items);
         }
 
         /**
@@ -806,18 +810,31 @@ public sealed interface BasecoatItem {
          */
         public Submenu withOpen(final boolean open) {
 
-            return new Submenu(label, content, icon, open, attrs, items);
+            return new Submenu(label, content, icon, open, align, attrs, items);
+        }
+
+        /**
+         * Returns a copy of this submenu with the given alignment of its navigation menu dropdown.
+         *
+         * @param align the alignment of the dropdown relative to its button, e.g. {@code end}, or {@code null} for the
+         *     navigation menu's default
+         * @return the new submenu
+         */
+        public Submenu withAlign(final String align) {
+
+            return new Submenu(label, content, icon, open, align, attrs, items);
         }
 
         /**
          * Returns a copy of this submenu with the given additional HTML attributes, replacing any set before.
          *
-         * @param attrs the attributes for the {@code details} element, rendered by {@link JteHelper#attrs(Map)}
+         * @param attrs the attributes for the sidebar's {@code details} element or the navigation menu dropdown's list of
+         *     links, rendered by {@link JteHelper#attrs(Map)}
          * @return the new submenu
          */
         public Submenu withAttrs(final Map<?, ?> attrs) {
 
-            return new Submenu(label, content, icon, open, attrs, items);
+            return new Submenu(label, content, icon, open, align, attrs, items);
         }
 
         /**
@@ -831,7 +848,8 @@ public sealed interface BasecoatItem {
          */
         public Submenu withAttr(final String attrName, final Object attrValue) {
 
-            return new Submenu(label, content, icon, open, JteHelper.withAttr(attrs, attrName, attrValue), items);
+            return new Submenu(
+                    label, content, icon, open, align, JteHelper.withAttr(attrs, attrName, attrValue), items);
         }
     }
 
