@@ -76,6 +76,22 @@ class BasecoatTemplatesTest {
     }
 
     @Test
+    void selectUsesCustomOptionsWhenItemsAreEmpty() {
+
+        final var options = html("<div role=\"option\">Custom</div>");
+        final var params = new HashMap<String, Object>();
+        params.put("id", "fruit");
+        params.put("options", options);
+        assertThat(render("basecoat/select.jte", params)).contains("Custom");
+
+        params.put("items", List.of());
+        assertThat(render("basecoat/select.jte", params)).contains("Custom");
+
+        params.put("items", List.of(Option.of("Apple", "apple")));
+        assertThat(render("basecoat/select.jte", params)).contains("Apple").doesNotContain("Custom");
+    }
+
+    @Test
     void selectTriggerShowsContentOfOptionWithoutTextLabel() {
 
         final var html = render(

@@ -8,8 +8,8 @@
   @param multiple {boolean} [optional] [default=false] - Enables multiple selection mode.
   @param placeholder {string} [optional] - Placeholder text shown when no option is selected. Without placeholder, a
     single select without selection selects its first option.
-  @param items {array} [optional] - Array of options, groups and separators (alternative to options). An option without
-    value submits its trimmed text label, rendered as data-value.
+  @param items {array} [optional] - Array of options, groups and separators. If omitted or empty, renders options instead.
+    An option without value submits its trimmed text label, rendered as data-value.
   @param close_on_select {boolean} [optional] [default=false] - Closes the popover when selecting an option in multiple mode.
   @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
   @param trigger_attrs {object} [optional] - Additional HTML attributes for the trigger button.
@@ -158,7 +158,7 @@
             aria-multiselectable="${multiple ? "true" : null}"
             $unsafe{JteHelper.attrs(listboxAttrs)}
         >
-            @if(items != null)
+            @if(items != null && !items.isEmpty())
                 @template.basecoat.selectRenderItems(
                     items = items,
                     selectedArray = selectedArray,
