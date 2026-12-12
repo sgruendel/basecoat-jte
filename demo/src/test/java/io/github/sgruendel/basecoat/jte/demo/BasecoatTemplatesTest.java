@@ -656,7 +656,17 @@ class BasecoatTemplatesTest {
                 "basecoat/combobox.jte",
                 Map.of("id", "fruit", "selected", "", "items", List.of(Option.of("None", ""), Option.of("A", "a"))));
 
-        assertThat(html).doesNotContain("aria-selected").contains("name=\"fruit-value\" value=\"\"");
+        assertThat(html).doesNotContain("aria-selected").contains("value=\"\"");
+    }
+
+    @Test
+    void comboboxOnlyNamesItsHiddenInputWhenRequested() {
+
+        assertThat(render("basecoat/combobox.jte", Map.of("id", "fruit", "selected", "apple")))
+                .contains("<input type=\"hidden\" value=\"apple\"")
+                .doesNotContain("name=");
+        assertThat(render("basecoat/combobox.jte", Map.of("id", "fruit", "name", "choice", "selected", "apple")))
+                .contains("<input type=\"hidden\" name=\"choice\" value=\"apple\"");
     }
 
     @Test

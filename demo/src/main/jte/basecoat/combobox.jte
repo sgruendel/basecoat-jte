@@ -5,7 +5,7 @@
   @param id {string} [optional] - Unique identifier for the combobox component.
   @param selected {string|array} [optional] - The initially selected value(s), converted with JteHelper.value. An empty
     string selects nothing.
-  @param name {string} [optional] - The name attribute for the hidden input storing the selected value.
+  @param name {string} [optional] - Omit to keep the hidden input out of form submissions.
   @param multiple {boolean} [optional] [default=false] - Enables multiple selection mode with chips.
   @param placeholder {string} [optional] - Placeholder text for the visible input.
   @param close_on_select {boolean} [optional] [default=false] - Closes the popover when selecting an option in multiple mode.
@@ -200,7 +200,7 @@
     </div>
     <input
         type="hidden"
-        name="${name != null ? name : (id + "-value")}"
+        name="${name != null && !name.isEmpty() ? name : null}"
         value="${hiddenValue}"
         $unsafe{JteHelper.attrs(hiddenInputAttrs, List.of("name", "value"))}
     />
