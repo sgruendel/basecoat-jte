@@ -27,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /** Renders the precompiled Basecoat component templates with {@link BasecoatItem} lists. */
 class BasecoatTemplatesTest {
@@ -73,6 +75,23 @@ class BasecoatTemplatesTest {
                 .contains("data-value=\"other\" data-label=\"Other\" > <b>Other</b> </div>")
                 .contains("&lt;i&gt;escaped&lt;/i&gt;")
                 .contains("<input type=\"hidden\" name=\"fruit-value\" value=\"banana\"");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"basecoat/select.jte", "basecoat/combobox.jte"})
+    void selectAndComboboxUseCustomOptionsWhenItemsAreEmpty(String template) {
+
+        final var options = html("<div role=\"option\">Custom</div>");
+        final var params = new HashMap<String, Object>();
+        params.put("id", "fruit");
+        params.put("options", options);
+        assertThat(render(template, params)).contains("Custom");
+
+        params.put("items", List.of());
+        assertThat(render(template, params)).contains("Custom");
+
+        params.put("items", List.of(Option.of("Apple", "apple")));
+        assertThat(render(template, params)).contains("Apple").doesNotContain("Custom");
     }
 
     @Test

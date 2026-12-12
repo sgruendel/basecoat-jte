@@ -11,6 +11,7 @@
   @param close_on_select {boolean} [optional] [default=false] - Closes the popover when selecting an option in multiple mode.
   @param clear {boolean} [optional] [default=false] - Shows a clear button in single-select mode.
   @param auto_highlight {boolean} [optional] [default=false] - Highlights the first matching option while filtering.
+  @param items {array} [optional] - Array of options, groups and separators. If omitted or empty, renders options instead.
   @param main_attrs {object} [optional] - Additional HTML attributes for the root div.
   @param input_attrs {object} [optional] - Additional HTML attributes for the visible input.
   @param popover_attrs {object} [optional] - Additional HTML attributes for the popover div.
@@ -187,7 +188,7 @@
             aria-multiselectable="${multiple ? "true" : null}"
             $unsafe{JteHelper.attrs(listboxAttrs)}
         >
-            @if(items != null)
+            @if(items != null && !items.isEmpty())
                 @template.basecoat.selectRenderItems(
                     items = items,
                     selectedArray = selectedArray,
