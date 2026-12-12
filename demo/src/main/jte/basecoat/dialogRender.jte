@@ -65,11 +65,12 @@
     final var dialogDescriptionId = description != null ? id + "-description" : null;
     // an alert dialog keeps a role set by the caller, e.g. dialog for a non-urgent confirmation
     final var role = "alert-dialog".equals(component) && !JteHelper.hasAttr(dialogAttrs, "role") ? "alertdialog" : null;
-    // only close if the press also started on the backdrop, not when dragging out of the dialog; written with $unsafe,
-    // since JTE escapes dynamic values in event handler attributes for use inside JavaScript strings
+    // Only close if the press also started on the backdrop.
     final var overlayClickHandlers = closeOnOverlayClick
-      ? "onpointerdown=\"this.dataset.backdropPress = event.target === this\" "
-        + "onclick=\"if (event.target === this && this.dataset.backdropPress === 'true') this.close()\""
+      ? Map.of(
+          "onpointerdown", "this.dataset.backdropPress = event.target === this",
+          "onclick", "if (event.target === this && this.dataset.backdropPress === 'true') this.close()"
+        )
       : null;
 }
 
@@ -90,7 +91,7 @@
     aria-labelledby="${dialogTitleId}"
     aria-describedby="${dialogDescriptionId}"
     open="${open}"
-    $unsafe{overlayClickHandlers}
+    $unsafe{JteHelper.attrs(overlayClickHandlers)}
     $unsafe{JteHelper.attrs(dialogAttrs, side != null ? List.of("class", "data-side") : List.of("class"))}
 >
     <div>

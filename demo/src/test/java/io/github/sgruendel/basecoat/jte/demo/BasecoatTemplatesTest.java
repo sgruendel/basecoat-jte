@@ -373,17 +373,17 @@ class BasecoatTemplatesTest {
     void dialogsOnlyCloseOnClicksThatStartedOnTheBackdrop() {
 
         final var onPointerDown = "onpointerdown=\"this.dataset.backdropPress = event.target === this\"";
-        final var onClick =
-                "onclick=\"if (event.target === this && this.dataset.backdropPress === 'true') this.close()\"";
 
         assertThat(render("basecoat/dialog.jte", Map.of("id", "dlg")))
                 .contains(onPointerDown)
-                .contains(onClick);
+                .contains("onclick=\"if (event.target === this &amp;&amp; "
+                        + "this.dataset.backdropPress === &#39;true&#39;) this.close()\"");
         assertThat(render("basecoat/dialog.jte", Map.of("id", "dlg", "closeOnOverlayClick", false)))
                 .doesNotContain("backdropPress");
         assertThat(render("basecoat/commandDialog.jte", Map.of("id", "cmd")))
                 .contains(onPointerDown)
-                .contains(onClick);
+                .contains(
+                        "onclick=\"if (event.target === this && this.dataset.backdropPress === 'true') this.close()\"");
     }
 
     @Test
