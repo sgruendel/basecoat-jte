@@ -78,6 +78,35 @@ shadcn/ui components. The library provides the Java classes they need, so you do
 
 To update, diff `demo/src/main/jte/basecoat/` between the old and new release tags and apply the changes to your copies.
 
+## Differences from the Nunjucks Templates
+
+Use the [Basecoat macro reference](https://basecoatui.com/templates/) alongside the JTE examples below. When
+translating a Nunjucks example, these are the main changes to make.
+
+| In Nunjucks                        | In JTE                                                                                                          |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `dropdown_menu`, `trigger_attrs`   | Use camel case, e.g. `@template.basecoat.dropdownMenu` and `triggerAttrs`.                                      |
+| Generated component IDs            | Pass a unique `id` for each instance. `toaster` defaults to `"toaster"`.                                        |
+| `caller()` blocks                  | Pass JTE `Content` as `content`, or `options` for select and combobox.                                          |
+| HTML in labels and triggers        | Strings are escaped. Use `Content` for rich labels and triggers. Dialog titles and descriptions are plain text. |
+| Item dictionaries                  | Use [typed items](#items). Both select and combobox accept `List<Option>`.                                      |
+| `selected` array                   | Use `selectedList` with `multiple = true`. Use `selected` for a single value.                                   |
+| `tabsets`, `default_tab_index = 1` | Pass `tabs` as a `List<BasecoatTab>`. The first tab has `defaultTabIndex = 0`.                                  |
+| `menu_template`                    | Context menu and menubar call `dropdownRenderItems.jte` directly.                                               |
+| Sidebar `current`                  | Use `withCurrent(true)` or an `isCurrent` predicate in both sidebar and navigation menu.                        |
+| Toast `duration` in milliseconds   | Pass a `Duration`, or `BasecoatToast.PERSISTENT` to keep the toast open.                                        |
+
+### Select and combobox values
+
+Select and combobox use Basecoat's `format="value"`. They do not support `format="object"`.
+For example, given `Option.of("Berlin", "de-ber")`, use `selected = "de-ber"`. The control displays Berlin and submits
+`de-ber`. With `multiple = true` and `selectedList = List.of("de-ber", "at-vie")`, the hidden input holds the JSON
+array `["de-ber","at-vie"]`.
+
+For a Java domain object, pass its ID to `selected` and build an option from its display label and ID. The templates
+convert enum constants with `name()` and other objects with `toString()`. They do not extract `label` and `value`
+properties. See [Items](#items) for enum and map examples.
+
 ## Using Basecoat Component Templates
 
 Reusable component templates live in `demo/src/main/jte/basecoat`.
