@@ -15,8 +15,10 @@ import java.util.regex.Pattern;
  *
  * <p>Attribute maps render each entry as an HTML attribute, with the key's string representation as name: a
  * {@code null} or {@code false} value omits the attribute, {@code true} renders it without value, e.g.
- * {@code disabled}, and any other value is rendered as escaped string, e.g. {@code data-x="1"}. Values of event handler
- * attributes ({@code on*}) are escaped for JavaScript.
+ * {@code disabled}, and any other value is rendered as escaped string, e.g. {@code data-x="1"}.
+ *
+ * <p>Event handler attributes ({@code on*}) take complete, trusted JavaScript handlers. HTML escaping preserves the
+ * code when the browser reads the attribute. Never include user input in a handler.
  */
 public final class JteHelper {
 
@@ -224,21 +226,15 @@ public final class JteHelper {
         if (value instanceof Boolean && !isAriaAttr(name)) {
             return " " + name;
         }
-        return " %s=\"%s\"".formatted(name, escapeHtmlAttributeValue(name, value.toString()));
+        return " %s=\"%s\"".formatted(name, escapeHtmlAttributeValue(value.toString()));
     }
 
-    private static String escapeHtmlAttributeValue(final String name, final String value) {
+    private static String escapeHtmlAttributeValue(final String value) {
 
         final StringBuilder sb = new StringBuilder();
         final TemplateOutput to = new StringBuilderTemplateOutput(sb);
 
-        // see
-        // https://github.com/casid/jte/blob/main/jte-runtime/src/main/java/gg/jte/html/OwaspHtmlTemplateOutput.java#L70
-        if (name.startsWith("on")) {
-            Escape.javaScriptAttribute(value, to);
-        } else {
-            Escape.htmlAttribute(value, to);
-        }
+        Escape.htmlAttribute(value, to);
         return sb.toString();
     }
 

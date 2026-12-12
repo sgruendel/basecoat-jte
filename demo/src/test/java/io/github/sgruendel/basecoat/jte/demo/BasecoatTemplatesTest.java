@@ -401,6 +401,18 @@ class BasecoatTemplatesTest {
     }
 
     @Test
+    void toastPreservesQuotedActionAndCancelHandlers() {
+
+        final var html = render(
+                "basecoat/toast.jte",
+                Map.of("action", Button.of("View", "view('item')"), "cancel", Button.of("Undo", "undo(\"item\")")));
+
+        assertThat(html).contains("onclick=\"view(&#39;item&#39;)\"", "onclick=\"undo(&#34;item&#34;)\"");
+        assertThat(render("basecoat/toast.jte", Map.of("action", Button.of("Dismiss"))))
+                .doesNotContain("onclick");
+    }
+
+    @Test
     void toasterKeepsItsRoleAndUsesCustomAriaLabel() {
 
         final var html = render(

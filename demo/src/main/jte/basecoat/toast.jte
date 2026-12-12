@@ -26,6 +26,7 @@
 @import io.github.sgruendel.basecoat.jte.JteHelper
 
 @import java.time.Duration
+@import java.util.Collections
 @import java.util.Locale
 @import java.util.Map
 
@@ -85,7 +86,7 @@
                             data-variant="outline"
                             data-size="sm"
                             data-toast-action
-                            onclick="${action.onclick()}"
+                            $unsafe{JteHelper.attrs(Collections.singletonMap("onclick", action.onclick()))}
                         >
                             ${action.label()}
                         </button>
@@ -105,7 +106,7 @@
                             data-variant="outline"
                             data-size="sm"
                             data-toast-cancel
-                            onclick="${cancel.onclick()}"
+                            $unsafe{JteHelper.attrs(Collections.singletonMap("onclick", cancel.onclick()))}
                         >
                             ${cancel.label()}
                         </button>
