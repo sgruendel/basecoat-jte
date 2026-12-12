@@ -97,9 +97,11 @@ class JteHelperTest {
     }
 
     @Test
-    void attrsEscapesJavaScriptEventHandlerAttributeValues() {
+    void attrsEscapesCompleteEventHandlersAsHtmlAttributes() {
 
-        assertEquals(" onclick=\"alert(\\x27x\\x27)\"", JteHelper.attrs(Map.of("onclick", "alert('x')")));
+        assertEquals(
+                " onclick=\"if (a &lt; b &amp;&amp; ready) save(&#39;x&#39;, &#34;y&#34;)\"",
+                JteHelper.attrs(Map.of("onclick", "if (a < b && ready) save('x', \"y\")")));
     }
 
     @Test
