@@ -486,6 +486,14 @@ class BasecoatTemplatesTest {
     }
 
     @Test
+    void tabsWithoutEntriesRenderAnEmptyTablist() {
+
+        assertThat(render("basecoat/tabs.jte", Map.of("id", "empty")))
+                .contains("role=\"tablist\"")
+                .doesNotContain("role=\"tab\"", "role=\"tabpanel\"");
+    }
+
+    @Test
     void tabPanelsDoNotCarryAriaSelected() {
 
         final var html = render(

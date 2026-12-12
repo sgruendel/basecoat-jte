@@ -25,7 +25,7 @@
 @import java.util.Map
 
 @param String id
-@param List<BasecoatTab> tabs = null
+@param List<BasecoatTab> tabs = List.of()
 @param Map<?, ?> mainAttrs = null
 @param Map<?, ?> tablistAttrs = null
 @param int defaultTabIndex = 0
