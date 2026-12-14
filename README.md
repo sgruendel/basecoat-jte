@@ -425,7 +425,8 @@ The demo depends on the library module. Install it into your local Maven reposit
 ./mvnw install -pl basecoat-jte
 ```
 
-For local development, run Spring Boot and the Vite dev server in two terminals.
+For local development, open two terminals in the repository root. Start Spring Boot in one and the Vite dev server in
+the other.
 
 1. Start the Spring Boot app on port `8080`:
 
