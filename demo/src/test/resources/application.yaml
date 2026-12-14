@@ -3,4 +3,4 @@ spring:
     name: basecoat-jte
 gg:
   jte:
-    development-mode: true
+    developmentMode: true
