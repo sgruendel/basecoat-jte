@@ -1,4 +1,4 @@
 gg:
   jte:
-    usePrecompiledTemplates: false
     developmentMode: true
+    usePrecompiledTemplates: false

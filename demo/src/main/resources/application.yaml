@@ -3,5 +3,5 @@ spring:
     name: basecoat-jte
 gg:
   jte:
-    development-mode: false
+    developmentMode: false
     usePrecompiledTemplates: true
