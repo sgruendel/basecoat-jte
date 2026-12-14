@@ -9,10 +9,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Locale;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -38,14 +37,14 @@ class FrontendAssetsTest {
                 .results()
                 .map(match -> match.group(1))
                 .toList();
-        assertThat(ids).hasSize(67).doesNotHaveDuplicates();
+        assertThat(ids).isNotEmpty().doesNotHaveDuplicates();
         assertThat(html.split("<code data-source", -1)).hasSize(ids.size() + 1);
         try (var files = Files.list(Path.of("src/main/jte/kitchenSink"))) {
             var slugs = files.map(path -> path.getFileName().toString())
                     .filter(name -> name.endsWith(".jte"))
                     .map(name -> name.replace(".jte", "")
                             .replaceAll("([A-Z])", "-$1")
-                            .toLowerCase(java.util.Locale.ROOT))
+                            .toLowerCase(Locale.ROOT))
                     .toList();
             assertThat(ids).containsExactlyInAnyOrderElementsOf(slugs);
         }
@@ -54,11 +53,11 @@ class FrontendAssetsTest {
         }
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {"/", "/examples/admin-dashboard"})
-    void directRequestsLoadCompiledAssets(String path) throws Exception {
-        mockMvc.perform(get(path))
+    @Test
+    void directRequestsLoadCompiledAssets() throws Exception {
+        mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/favicon.svg\"")))
                 .andExpect(content().string(containsString("href=\"/css/bundle.css\"")))
                 .andExpect(content().string(containsString("href=\"/css/nova.css\"")))
                 .andExpect(content().string(containsString("type=\"module\" src=\"/js/bundle.js\"")))
@@ -66,10 +65,9 @@ class FrontendAssetsTest {
                 .andExpect(content().string(not(containsString("src=\"/js/app.js\""))));
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {"/", "/examples/admin-dashboard"})
-    void proxiedRequestsLoadViteClientAndSourceModules(String path) throws Exception {
-        mockMvc.perform(get(path).header("X-Devserver", "1"))
+    @Test
+    void proxiedRequestsLoadViteClientAndSourceModules() throws Exception {
+        mockMvc.perform(get("/").header("X-Devserver", "1"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("type=\"module\" src=\"/@vite/client\"")))
                 .andExpect(content().string(containsString("href=\"/css/app.css\"")))

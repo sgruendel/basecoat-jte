@@ -28,7 +28,6 @@ Compatible with [Basecoat 1.4.6](https://github.com/hunvreus/basecoat/releases/t
 - `demo` A Spring Boot app with the component templates and examples. It is not published.
   - `demo/src/main/jte/basecoat` JTE templates that mirror the original Basecoat Nunjucks macros.
   - `demo/src/main/jte/kitchenSink` Live examples showing how to use the components and icons.
-  - `demo/src/main/jte/examples/adminDashboard` A port of the shadcn admin dashboard example.
 
 The kitchen sink examples use the markup of the current Basecoat version 1.4.6, and they are the best reference for how
 the JTE templates are meant to be used.
@@ -81,8 +80,8 @@ To update, diff `demo/src/main/jte/basecoat/` between the old and new release ta
 
 ## Differences from the Nunjucks Templates
 
-Use the [Basecoat macro reference](https://basecoatui.com/templates/) alongside the JTE examples below. When
-translating a Nunjucks example, these are the main changes to make.
+Use the [Basecoat macro reference](https://basecoatui.com/templates/) alongside the JTE examples below. When translating
+a Nunjucks example, these are the main changes to make.
 
 | In Nunjucks                        | In JTE                                                                                                          |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -99,10 +98,10 @@ translating a Nunjucks example, these are the main changes to make.
 
 ### Select and combobox values
 
-Select and combobox use Basecoat's `format="value"`. They do not support `format="object"`.
-For example, given `Option.of("Berlin", "de-ber")`, use `selected = "de-ber"`. The control displays Berlin and submits
-`de-ber`. With `multiple = true` and `selectedList = List.of("de-ber", "at-vie")`, the hidden input holds the JSON
-array `["de-ber","at-vie"]`.
+Select and combobox use Basecoat's `format="value"`. They do not support `format="object"`. For example, given
+`Option.of("Berlin", "de-ber")`, use `selected = "de-ber"`. The control displays Berlin and submits `de-ber`. With
+`multiple = true` and `selectedList = List.of("de-ber", "at-vie")`, the hidden input holds the JSON array
+`["de-ber","at-vie"]`.
 
 For a Java domain object, pass its ID to `selected` and build an option from its display label and ID. The templates
 convert enum constants with `name()` and other objects with `toString()`. They do not extract `label` and `value`
@@ -372,16 +371,17 @@ templates in `demo/src/main/jte/kitchenSink/toast`, served by `ToastController`.
 ## Kitchen Sink
 
 The demo follows the [Basecoat Kitchen Sink](https://basecoatui.com/kitchen-sink/). Use the sidebar to find a component,
-then switch between **Preview** and **Code** to try the example or copy its JTE source. The header lets you select any of
-the eight Basecoat styles and toggle dark mode.
+then switch between **Preview** and **Code** to try the example or copy its JTE source. The header lets you select any
+of the eight Basecoat styles and toggle dark mode.
 
 Each example lives in `demo/src/main/jte/kitchenSink`. Register it in `kitchenSink.jte` using a kebab-case ID matching
 the camel-case file name, e.g. `date-picker` for `datePicker.jte`. Vite reads the same files for the Code tabs.
-Calendar and Date Picker use flatpickr. Chart uses the same Chart.js adapter as the admin dashboard. Toast buttons
-request JTE fragments from `ToastController` with htmx.
 
-The examples and chat avatars are adapted from [Basecoat](https://github.com/hunvreus/basecoat)
-under its [MIT license](demo/BASECOAT-LICENSE.md).
+Calendar and Date Picker use flatpickr. The Chart example uses Basecoat's Chart.js adapter (`basecoat-css/chart`).
+Toast buttons request JTE fragments from `ToastController` with htmx.
+
+The examples and chat avatars are adapted from [Basecoat](https://github.com/hunvreus/basecoat) under its
+[MIT license](demo/BASECOAT-LICENSE.md).
 
 ## Run The Demo
 
@@ -456,20 +456,3 @@ Only the `basecoat-jte` library is published to Maven Central. See [RELEASING.md
 - Lucide icons come from the Maven dependency and need no local template generation
 - only canonical Lucide icons have helpers, not duplicate alias exports
 - icon helper names use the `lucide` prefix followed by the camel case icon name
-
-## Prompt to convert from shadcn-examples
-
-This repository is a conversion of the React based shadcn-examples which are linked here under shadcn-examples/ and
-running locally on <http://localhost:3000>.
-
-It's a JTE base Spring Boot app using <https://basecoatui.com/llms.txt> and some JTE templates instead of the optional
-Nunjucks or Jinja macros in demo/src/main/jte/basecoat/
-
-So far, the Admin Dashboard example has been ported with some TODOs still open, except for the Data Table on the Outline
-tab. Currently, there is outlinePanel.jte with some generated, non-functional Javascript code to replicate React
-behavior.
-
-Ignore the JavaScript and create a proper server-side solution using pagination, sorting etc. endpoints in
-ExampleController using htmx where it makes sense. The backend should use the same fake data as the React clientside
-Javascript has, but the implementation should allow for later proper db service layer to be added without refactoring of
-APIs.

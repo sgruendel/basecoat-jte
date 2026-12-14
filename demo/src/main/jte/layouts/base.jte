@@ -1,6 +1,7 @@
 @param String title
 @param String description
 @param gg.jte.Content content
+@param gg.jte.Content head = null
 
 <!DOCTYPE html>
 <html lang="en">
@@ -19,6 +20,7 @@
             } catch (_) {}
         </script>
         @template.layouts.assets()
+        ${head}
     </head>
     <body>
         ${content} @template.basecoat.toaster()

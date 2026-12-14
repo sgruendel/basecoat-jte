@@ -1,5 +1,6 @@
 @import static io.github.sgruendel.basecoat.jte.demo.util.JteContext.isDevserver
 
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 @if(isDevserver())
     <link href="/css/app.css" rel="stylesheet" />
     <link id="style-pack" href="/css/styles/nova.css" rel="stylesheet" />

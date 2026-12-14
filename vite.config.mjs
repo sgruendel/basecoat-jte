@@ -33,7 +33,7 @@ export default defineConfig({
         strictPort: true,
         proxy: {
             // Vite handles source modules and its client; Spring Boot handles pages and endpoints.
-            '^/(?!@|js/|css/|static/js/|node_modules/)': {
+            '^/(?!@|js/|css/|node_modules/)': {
                 target: 'http://localhost:8080',
                 headers: { 'X-Devserver': '1' },
             },
@@ -48,7 +48,6 @@ export default defineConfig({
                 bundle: resolve(resourcesDir, 'js/app.js'),
                 app: resolve(resourcesDir, 'css/app.css'),
                 'kitchen-sink': resolve(resourcesDir, 'js/kitchen-sink.js'),
-                'admin-dashboard': resolve(resourcesDir, 'js/admin-dashboard.js'),
                 ...Object.fromEntries(
                     ['nova', 'vega', 'maia', 'lyra', 'mira', 'luma', 'sera', 'rhea'].map((style) => [
                         style,

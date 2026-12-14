@@ -1,12 +1,14 @@
 @import gg.jte.Content
 
 @import java.util.List
+@import java.util.Locale
 @import java.util.Map
 
 @import static io.github.sgruendel.lucide.jte.LucideIcons.*
 
 <%-- https://github.com/hunvreus/basecoat/blob/1.4.6/site/src/docs/kitchen-sink.mdx --%>
 !{
+    var styles = List.of("Nova", "Vega", "Maia", "Lyra", "Mira", "Luma", "Sera", "Rhea");
     record Example(String id, String title, String classes, Content preview) {}
     var examples = List.of(
         new Example("accordion", "Accordion", "w-full max-w-sm", @`@template.kitchenSink.accordion()`),
@@ -92,6 +94,19 @@
 @template.layouts.base(
     title = "Kitchen Sink · Basecoat for JTE",
     description = "Try every Basecoat component on one page.",
+    head = @`
+        <script data-styles="${String.join(",", styles).toLowerCase(Locale.ROOT)}">
+            try {
+                const saved = localStorage.getItem('styleVariant');
+                if (document.currentScript.dataset.styles.split(',').includes(saved)) {
+                    const pack = document.getElementById('style-pack');
+                    pack.setAttribute('blocking', 'render');
+                    pack.href = new URL(saved + '.css', pack.href).href;
+                    document.documentElement.dataset.styleVariant = saved;
+                }
+            } catch (_) {}
+        </script>
+    `,
     content = @`
         @template.basecoat.sidebar(
             id = "sidebar",
@@ -123,11 +138,6 @@
                     </ul>
                     <p class="text-muted-foreground p-2 text-sm" role="status" hidden>No matching components</p>
                 </div>
-            `,
-            footer = @`
-                <a class="btn justify-start" data-variant="ghost" href="/examples/admin-dashboard">
-                    ${lucideLayoutDashboard()} Admin Dashboard
-                </a>
             `
         )
         <main id="content">
@@ -146,10 +156,14 @@
                 </button>
                 <span class="hidden text-sm font-medium sm:inline">Kitchen Sink</span>
                 <select id="style-picker" class="select ms-auto w-28" data-size="sm" aria-label="Style pack">
-                    @for(var style : List.of("Nova", "Vega", "Maia", "Lyra", "Mira", "Luma", "Sera", "Rhea"))
-                        <option value="${style.toLowerCase(java.util.Locale.ROOT)}">${style}</option>
+                    @for(var style : styles)
+                        <option value="${style.toLowerCase(Locale.ROOT)}">${style}</option>
                     @endfor
                 </select>
+                <script>
+                    document.getElementById('style-picker').value =
+                        document.documentElement.dataset.styleVariant ?? 'nova';
+                </script>
                 @template.kitchenSink.themeSwitcher()
                 <a
                     class="btn"

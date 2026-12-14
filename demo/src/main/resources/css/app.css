@@ -11,25 +11,3 @@
 @import '@fontsource/geist-mono/700.css';
 
 @source '../../jte';
-@source '../../java';
-
-/* HTMX */
-.htmx-indicator {
-  @apply invisible opacity-0 transition-all transition-discrete;
-}
-.htmx-indicator:not(.htmx-request) {
-  @apply hidden;
-}
-.htmx-request,
-.htmx-request.htmx-indicator {
-  @apply visible opacity-100;
-}
-
-/* Admin Dashboard data-table column visibility follows the Basecoat checkbox menu state. */
-#outline-table:has([data-column-toggle='type'][aria-checked='false']) [data-column='type'],
-#outline-table:has([data-column-toggle='status'][aria-checked='false']) [data-column='status'],
-#outline-table:has([data-column-toggle='target'][aria-checked='false']) [data-column='target'],
-#outline-table:has([data-column-toggle='limit'][aria-checked='false']) [data-column='limit'],
-#outline-table:has([data-column-toggle='reviewer'][aria-checked='false']) [data-column='reviewer'] {
-  display: none;
-}

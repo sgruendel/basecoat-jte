@@ -12,7 +12,7 @@
     <artifactId>basecoat-jte-demo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>Basecoat for JTE Demo</name>
-    <description>Kitchen sink and example pages for Basecoat for JTE</description>
+    <description>Kitchen Sink for Basecoat for JTE</description>
     <url/>
     <licenses>
         <license/>
@@ -38,10 +38,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.data</groupId>
-            <artifactId>spring-data-commons</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

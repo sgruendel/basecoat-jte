@@ -1,7 +1,9 @@
+import Chart from 'chart.js/auto';
 import flatpickr from 'flatpickr';
+import 'basecoat-css/chart';
 import 'basecoat-css/date-picker';
-import '../static/js/chart.js';
 
+window.Chart = Chart;
 window.flatpickr = flatpickr;
 
 // Show the same JTE source that renders the preview, including its imports.
@@ -45,20 +47,12 @@ for (const example of examples) observer.observe(example);
 
 const picker = document.getElementById('style-picker');
 const pack = document.getElementById('style-pack');
-function applyStyle() {
-    const url = new URL(picker.value + '.css', pack.href).href;
-    if (pack.href !== url) pack.href = url;
-    document.documentElement.dataset.styleVariant = picker.value;
-}
+document.documentElement.dataset.styleVariant = picker.value;
 pack.addEventListener('load', () => document.dispatchEvent(new CustomEvent('basecoat:stylechange')));
 picker.addEventListener('change', () => {
-    applyStyle();
+    pack.href = new URL(picker.value + '.css', pack.href).href;
+    document.documentElement.dataset.styleVariant = picker.value;
     try {
         localStorage.setItem('styleVariant', picker.value);
     } catch {}
 });
-try {
-    const saved = localStorage.getItem('styleVariant');
-    if (Array.from(picker.options).some((option) => option.value === saved)) picker.value = saved;
-} catch {}
-applyStyle();
