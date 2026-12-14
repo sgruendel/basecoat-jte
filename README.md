@@ -318,21 +318,49 @@ are set with `with*` methods, for example
 | `Option.listOf(E[] values, Function<E, String> f)` | result of `f`         | enum constant name |
 | `Option.listOf(Collection<?> values)`              | string representation | element            |
 
-Values are converted with `JteHelper.value(Object)`: enum constants by `name()`, anything else by `toString()`. The
-`selected` and `selectedList` parameters of the select and combobox templates take any object and convert it the same
-way, so IDs and enum constants can be passed directly:
+`JteHelper.value(Object)` converts enum constants with `name()` and other values with `toString()`. The select and
+combobox templates apply the same conversion to `selected` and each element of `selectedList`, so you can pass enum
+constants and numeric IDs directly.
+
+In this example, the select displays **In progress** and the combobox displays **Sam Lee**. With these selections,
+the controls submit `status=IN_PROGRESS` and `ownerId=42` when included in a form.
 
 ```jte
 @import io.github.sgruendel.basecoat.jte.BasecoatItem.Option
 
+@import java.util.Map
+
+!{
+  enum Status {
+    OPEN("Open"), IN_PROGRESS("In progress"), DONE("Done");
+
+    private final String displayName;
+
+    Status(String displayName) {
+      this.displayName = displayName;
+    }
+
+    public String getDisplayName() {
+      return displayName;
+    }
+  }
+
+  record Item(Status status, long ownerId) {}
+
+  var item = new Item(Status.IN_PROGRESS, 42L);
+  var ownerNamesById = Map.of(17L, "Alex Chen", 42L, "Sam Lee");
+}
+
 @template.basecoat.select(
   id = "status",
-  selected = item.getStatus(),
+  name = "status",
+  selected = item.status(),
   items = Option.listOf(Status.values(), Status::getDisplayName)
 )
 @template.basecoat.combobox(
   id = "owner",
-  selected = item.getOwnerId(),
+  name = "ownerId",
+  selected = item.ownerId(),
   items = Option.listOf(ownerNamesById)
 )
 ```
