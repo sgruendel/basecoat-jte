@@ -425,13 +425,15 @@ The demo depends on the library module. Install it into your local Maven reposit
 ./mvnw install -pl basecoat-jte
 ```
 
+### With the Vite dev server
+
 For local development, open two terminals in the repository root. Start Spring Boot in one and the Vite dev server in
 the other.
 
-1. Start the Spring Boot app on port `8080`:
+1. Start Spring Boot on port `8080` with the `local` profile so JTE picks up template changes without a restart.
 
    ```sh
-   ./mvnw -pl demo spring-boot:run
+   ./mvnw -pl demo spring-boot:run -Dspring-boot.run.profiles=local
    ```
 
 2. Start the Vite dev server on port `8081`:
@@ -450,7 +452,20 @@ the other.
 The Vite dev server proxies pages and backend requests to the Spring Boot app on `http://localhost:8080`. It serves
 JavaScript modules and CSS directly, with CSS hot updates and page reloads for JTE template changes.
 
-To run without the Vite dev server, build the frontend assets once and run only Spring Boot:
+### Without the Vite dev server
+
+The demo uses JTE in production mode by default. If you changed
+[`demo/src/main/resources/application.yaml`](demo/src/main/resources/application.yaml), restore these JTE settings.
+
+```yaml
+gg:
+  jte:
+    developmentMode: false
+    usePrecompiledTemplates: true
+```
+
+Build the frontend assets and start Spring Boot without the `local` profile.
+[`application-local.yaml`](demo/src/main/resources/application-local.yaml) overrides these settings for development.
 
 ```sh
 npm install
@@ -458,11 +473,10 @@ npm run build
 ./mvnw -pl demo spring-boot:run
 ```
 
-Then open:
+Open the demo at [http://localhost:8080](http://localhost:8080).
 
-```text
-http://localhost:8080
-```
+Maven precompiles the JTE templates when you start the app. After editing a Kitchen Sink example, rerun
+`npm run build` to refresh its **Code** tab and restart Spring Boot with the Maven command above to update its preview.
 
 ## Build
 
