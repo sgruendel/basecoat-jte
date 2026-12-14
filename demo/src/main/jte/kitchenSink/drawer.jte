@@ -2,36 +2,49 @@
 
 @import static io.github.sgruendel.lucide.jte.LucideIcons.*
 
-<section id="drawer" class="w-full scroll-mt-14 rounded-lg border">
-    <header class="flex items-center justify-between border-b px-4 py-3">
-        <h2 class="text-sm font-medium">Drawer</h2>
-        <a
-            href="https://basecoatui.com/components/drawer"
-            class="text-muted-foreground hover:text-foreground"
-            aria-label="Drawer documentation"
-            data-tooltip="See documentation"
-            data-side="left"
-        >
-            ${lucideBookOpen().cssClass("size-4")}
-        </a>
-    </header>
-    <div class="p-4">
-        @template.basecoat.drawer(
-            id = "demo-drawer",
-            trigger = "Open Drawer",
-            triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
-            title = "Move Goal",
-            description = "Set your daily activity goal.",
-            content = @`
-                <p class="text-muted-foreground text-center text-7xl font-bold tracking-tighter">350</p>
-                <p class="text-muted-foreground text-center text-xs uppercase">Calories/day</p>
-            `,
-            footer = @`
-                <button type="button" class="btn">Submit</button>
-                <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">
-                    Cancel
+@template.basecoat.drawer(
+    id = "demo-drawer",
+    trigger = "Open Drawer",
+    title = "Move Goal",
+    description = "Set your daily activity goal.",
+    triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
+    headerAttrs = Map.of("class", "mx-auto w-full max-w-sm"),
+    footerAttrs = Map.of("class", "mx-auto w-full max-w-sm"),
+    bodyAttrs = Map.of("class", "px-4"),
+    content = @`
+        <div class="mx-auto w-full max-w-sm">
+            <div class="flex items-center justify-center gap-6">
+                <button
+                    type="button"
+                    class="btn rounded-full"
+                    data-variant="outline"
+                    data-size="icon-sm"
+                    aria-label="Decrease"
+                    onclick="const goal = document.getElementById('calories'); goal.value = Math.max(0, goal.value - 10)"
+                >
+                    ${lucideMinus()}
                 </button>
-            `
-        )
-    </div>
-</section>
+                <div class="text-center">
+                    <output id="calories" class="text-7xl font-bold">350</output>
+                    <div class="text-muted-foreground text-xs uppercase">Calories/day</div>
+                </div>
+                <button
+                    type="button"
+                    class="btn rounded-full"
+                    data-variant="outline"
+                    data-size="icon-sm"
+                    aria-label="Increase"
+                    onclick="const goal = document.getElementById('calories'); goal.value = Number(goal.value) + 10"
+                >
+                    ${lucidePlus()}
+                </button>
+            </div>
+        </div>
+    `,
+    footer = @`
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
+        <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">
+            Cancel
+        </button>
+    `
+)

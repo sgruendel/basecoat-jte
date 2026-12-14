@@ -1,0 +1,7 @@
+<select class="select w-full" aria-label="Fruit">
+    <option value="">Select a fruit</option>
+    <option value="apple">Apple</option>
+    <option value="banana">Banana</option>
+    <option value="blueberry">Blueberry</option>
+    <option value="pineapple">Pineapple</option>
+</select>

@@ -1,0 +1,3 @@
+@reference "tailwindcss";
+@reference "basecoat-css/base";
+@import "basecoat-css/styles/luma";

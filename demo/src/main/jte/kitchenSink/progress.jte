@@ -1,0 +1,20 @@
+<div
+    id="progress-demo"
+    class="progress"
+    role="progressbar"
+    aria-label="Loading"
+    aria-valuenow="13"
+    aria-valuemin="0"
+    aria-valuemax="100"
+>
+    <span style="width: 13%"></span>
+</div>
+<script>
+    setTimeout(() => {
+        const progress = document.getElementById('progress-demo');
+        const indicator = progress?.querySelector('span');
+        if (!progress || !indicator) return;
+        progress.setAttribute('aria-valuenow', '66');
+        indicator.style.width = '66%';
+    }, 500);
+</script>

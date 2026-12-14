@@ -27,7 +27,7 @@ Compatible with [Basecoat 1.4.6](https://github.com/hunvreus/basecoat/releases/t
   web applications provide; only `JsonHelper` needs it, which the select and combobox templates use.
 - `demo` A Spring Boot app with the component templates and examples. It is not published.
   - `demo/src/main/jte/basecoat` JTE templates that mirror the original Basecoat Nunjucks macros.
-  - `demo/src/main/jte/kitchenSink` Example pages showing how to use the components and icons.
+  - `demo/src/main/jte/kitchenSink` Live examples showing how to use the components and icons.
   - `demo/src/main/jte/examples/adminDashboard` A port of the shadcn admin dashboard example.
 
 The kitchen sink examples use the markup of the current Basecoat version 1.4.6, and they are the best reference for how
@@ -74,7 +74,8 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    templates import their helpers from `io.github.sgruendel.basecoat.jte`.
 
 3. Include Basecoat's CSS and JavaScript from the [`basecoat-css`](https://www.npmjs.com/package/basecoat-css) npm
-   package, as the demo does in `demo/src/main/resources/css/app.css` and `demo/src/main/resources/js/app.js`.
+   package. For Nova, import `basecoat-css/nova` after Tailwind in your CSS and `basecoat-css/all` in your JavaScript.
+   The demo loads the base CSS and style pack separately so you can switch styles.
 
 To update, diff `demo/src/main/jte/basecoat/` between the old and new release tags and apply the changes to your copies.
 
@@ -370,15 +371,17 @@ templates in `demo/src/main/jte/kitchenSink/toast`, served by `ToastController`.
 
 ## Kitchen Sink
 
-The kitchen sink examples under `demo/src/main/jte/kitchenSink` are the best reference for how the JTE templates are
-meant to be used.
+The demo follows the [Basecoat Kitchen Sink](https://basecoatui.com/kitchen-sink/). Use the sidebar to find a component,
+then switch between **Preview** and **Code** to try the example or copy its JTE source. The header lets you select any of
+the eight Basecoat styles and toggle dark mode.
 
-They show:
+Each example lives in `demo/src/main/jte/kitchenSink`. Register it in `kitchenSink.jte` using a kebab-case ID matching
+the camel-case file name, e.g. `date-picker` for `datePicker.jte`. Vite reads the same files for the Code tabs.
+Calendar and Date Picker use flatpickr. Chart uses the same Chart.js adapter as the admin dashboard. Toast buttons
+request JTE fragments from `ToastController` with htmx.
 
-- direct Lucide icon usage
-- Basecoat component template usage
-- form/select/dropdown/tab/dialog patterns
-- toast examples and partial rendering
+The examples and chat avatars are adapted from [Basecoat](https://github.com/hunvreus/basecoat)
+under its [MIT license](demo/BASECOAT-LICENSE.md).
 
 ## Run The Demo
 

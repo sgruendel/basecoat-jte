@@ -43,17 +43,28 @@ export default defineConfig({
         outDir: resolve(demoDir, 'target/classes/static'),
         // Maven also copies static resources here; retain those files.
         emptyOutDir: false,
-        cssCodeSplit: false,
         rolldownOptions: {
             input: {
                 bundle: resolve(resourcesDir, 'js/app.js'),
+                app: resolve(resourcesDir, 'css/app.css'),
+                'kitchen-sink': resolve(resourcesDir, 'js/kitchen-sink.js'),
                 'admin-dashboard': resolve(resourcesDir, 'js/admin-dashboard.js'),
+                ...Object.fromEntries(
+                    ['nova', 'vega', 'maia', 'lyra', 'mira', 'luma', 'sera', 'rhea'].map((style) => [
+                        style,
+                        resolve(resourcesDir, 'css/styles', style + '.css'),
+                    ]),
+                ),
             },
             output: {
                 entryFileNames: 'js/[name].js',
                 chunkFileNames: 'js/[name]-[hash].js',
-                assetFileNames: (asset) =>
-                    asset.names.some((name) => name.endsWith('.css')) ? 'css/bundle.css' : 'assets/[name]-[hash][extname]',
+                assetFileNames: (asset) => {
+                    if (asset.names.includes('app.css')) return 'css/bundle.css';
+                    return asset.names.some((name) => name.endsWith('.css'))
+                        ? 'css/[name].css'
+                        : 'assets/[name]-[hash][extname]';
+                },
             },
         },
     },
