@@ -7,8 +7,8 @@
 
   @param component {string} - The component class: dialog, alert-dialog, sheet, or drawer.
   @param id {string} - Unique identifier for the dialog.
-  @param trigger {string} [optional] - Text for the button that opens the dialog.
-  @param triggerContent {Content} [optional] - Rich content for the button that opens the dialog, instead of trigger.
+  @param triggerText {string} [optional] - Text for the button that opens the dialog.
+  @param triggerContent {Content} [optional] - Rich content for the button that opens the dialog, instead of triggerText.
   @param title {string} [optional] - Title displayed in the header and referenced by aria-labelledby.
   @param description {string} [optional] - Description displayed below the title and referenced by aria-describedby.
   @param media {Content} [optional] - An icon or image, rendered in a <figure> in the header.
@@ -36,7 +36,7 @@
 
 @param String component
 @param String id
-@param String trigger
+@param String triggerText
 @param Content triggerContent
 @param String title
 @param String description
@@ -55,8 +55,8 @@
 @param Content footer
 
 !{
-    if (trigger != null && triggerContent != null) {
-        throw new IllegalArgumentException("trigger and triggerContent are exclusive");
+    if (triggerText != null && triggerContent != null) {
+        throw new IllegalArgumentException("triggerText and triggerContent are exclusive");
     }
 }
 
@@ -74,12 +74,12 @@
       : null;
 }
 
-@if(trigger != null || triggerContent != null)
+@if(triggerText != null || triggerContent != null)
     <button type="button" onclick="document.getElementById('${id}').showModal()" $unsafe{JteHelper.attrs(triggerAttrs)}>
         @if(triggerContent != null)
             ${triggerContent}
         @else
-            ${trigger}
+            ${triggerText}
         @endif
     </button>
 @endif

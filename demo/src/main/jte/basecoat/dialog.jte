@@ -4,8 +4,8 @@
   alertDialog, sheet and drawer for the other dialog-family templates.
 
   @param id {string} - Unique identifier for the dialog.
-  @param trigger {string} [optional] - Text for the button that opens the dialog.
-  @param triggerContent {Content} [optional] - Rich content for the button that opens the dialog, instead of trigger.
+  @param triggerText {string} [optional] - Text for the button that opens the dialog.
+  @param triggerContent {Content} [optional] - Rich content for the button that opens the dialog, instead of triggerText.
   @param title {string} [optional] - Title displayed in the header and referenced by aria-labelledby.
   @param description {string} [optional] - Description displayed below the title and referenced by aria-describedby.
   @param dialogAttrs {object} [optional] - Additional HTML attributes for the <dialog> element.
@@ -25,7 +25,7 @@
 @import java.util.Map
 
 @param String id
-@param String trigger = null
+@param String triggerText = null
 @param Content triggerContent = null
 @param String title = null
 @param String description = null
@@ -43,7 +43,7 @@
 @template.basecoat.dialogRender(
     component = "dialog",
     id = id,
-    trigger = trigger,
+    triggerText = triggerText,
     triggerContent = triggerContent,
     title = title,
     description = description,

@@ -3,11 +3,12 @@
   Renders a dropdown menu component.
 
   @param id {string} [optional] - Unique identifier for the dropdown component.
-  @param trigger {string} [optional] - HTML content for the button that triggers the dropdown.
+  @param triggerText {string} [optional] - Text for the button that opens the dropdown.
+  @param triggerContent {Content} [optional] - Rich content for the trigger button, instead of triggerText.
   @param items {array} [optional] - Array of menu items for the dropdown: menu items with optional shortcut, checkbox
     and radio menu items, groups with optional label, and separators.
   @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
-  @param trigger_attrs {object} [optional] - Additional HTML attributes for the trigger button.
+  @param triggerAttrs {object} [optional] - Additional HTML attributes for the trigger button.
   @param popover_attrs {object} [optional] - Additional HTML attributes for the dropdown content div.
   @param menu_attrs {object} [optional] - Additional HTML attributes for the menu div.
 --%>

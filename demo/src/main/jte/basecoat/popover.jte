@@ -3,9 +3,10 @@
   Renders a generic popover component, often used internally by other components like dropdowns or selects.
 
   @param id {string} [optional] - Unique identifier for the popover component.
-  @param trigger {string} [optional] - HTML content for the element that triggers the popover.
+  @param triggerText {string} [optional] - Text for the button that opens the popover.
+  @param triggerContent {Content} [optional] - Rich content for the trigger button, instead of triggerText.
   @param main_attrs {object} [optional] - Additional HTML attributes for the main container div.
-  @param trigger_attrs {object} [optional] - Additional HTML attributes for the trigger element.
+  @param triggerAttrs {object} [optional] - Additional HTML attributes for the trigger button.
   @param popover_attrs {object} [optional] - Additional HTML attributes for the popover content div.
 --%>
 

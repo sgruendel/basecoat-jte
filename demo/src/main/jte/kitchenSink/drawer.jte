@@ -4,7 +4,7 @@
 
 @template.basecoat.drawer(
     id = "demo-drawer",
-    trigger = "Open Drawer",
+    triggerText = "Open Drawer",
     title = "Move Goal",
     description = "Set your daily activity goal.",
     triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),

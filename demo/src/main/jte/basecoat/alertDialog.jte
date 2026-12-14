@@ -4,9 +4,9 @@
   body, and footer. It has no close button and ignores overlay clicks, so the user must choose an action in the footer.
 
   @param id {string} - Unique identifier for the alert dialog.
-  @param trigger {string} [optional] - Text for the button that opens the alert dialog.
+  @param triggerText {string} [optional] - Text for the button that opens the alert dialog.
   @param triggerContent {Content} [optional] - Rich content for the button that opens the alert dialog, instead of
-    trigger.
+    triggerText.
   @param title {string} [optional] - Title displayed in the header and referenced by aria-labelledby.
   @param description {string} [optional] - Description displayed below the title and referenced by aria-describedby.
   @param media {Content} [optional] - An icon or image, rendered in a <figure> in the header.
@@ -25,7 +25,7 @@
 @import java.util.Map
 
 @param String id
-@param String trigger = null
+@param String triggerText = null
 @param Content triggerContent = null
 @param String title = null
 @param String description = null
@@ -41,7 +41,7 @@
 @template.basecoat.dialogRender(
     component = "alert-dialog",
     id = id,
-    trigger = trigger,
+    triggerText = triggerText,
     triggerContent = triggerContent,
     title = title,
     description = description,

@@ -77,6 +77,8 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    The demo loads the base CSS and style pack separately so you can switch styles.
 
 To update, diff `demo/src/main/jte/basecoat/` between the old and new release tags and apply the changes to your copies.
+If you used `trigger` in calls to `dialog`, `alertDialog`, `drawer`, or `sheet`, rename it to `triggerText`.
+Calls using `triggerContent` need no changes.
 
 ## Differences from the Nunjucks Templates
 
@@ -143,9 +145,9 @@ Supporting render helpers are also present for nested item structures and the di
 Most of these templates support an `attrs`-style API through `Map<?, ?>` parameters for passing HTML attributes through
 to the rendered elements.
 
-Triggers take either plain text, which is HTML-escaped, or rich content: `triggerText` or `triggerContent` for the
-dropdown menu and popover, `trigger` or `triggerContent` for the dialog family, `targetText` or `targetContent` for the
-context menu's target. Passing both throws an `IllegalArgumentException`.
+For dropdown menus, popovers, and the dialog family, use `triggerText` for HTML-escaped plain text or `triggerContent`
+for rich JTE content. The context menu uses `targetText` and `targetContent` for its target. Passing both parameters
+in a pair throws an `IllegalArgumentException`.
 
 The sheet and drawer need Basecoat's drawer script, which `basecoat-css/all` includes.
 
@@ -156,7 +158,7 @@ Example dialog usage:
 
 @template.basecoat.dialog(
   id = "demo-dialog",
-  trigger = "Open dialog",
+  triggerText = "Open dialog",
   triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),
   title = "Edit profile",
   description = "Make changes to your profile here.",

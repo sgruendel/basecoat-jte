@@ -325,9 +325,6 @@ class BasecoatTemplatesTest {
         assertThat(render("basecoat/popover.jte", Map.of("id", "pop", "triggerContent", ICON, "content", html("x"))))
                 .contains("> <svg class=\"icon\"></svg> </button>")
                 .contains("<div id=\"pop-popover\" data-popover aria-hidden=\"true\" inert > x </div>");
-        assertThat(render("basecoat/dialog.jte", Map.of("id", "dlg", "triggerContent", ICON)))
-                .contains("showModal()\" > <svg class=\"icon\"></svg> </button>");
-        assertThat(render("basecoat/dialog.jte", Map.of("id", "dlg"))).doesNotContain("showModal()");
 
         assertThatThrownBy(() -> render(
                         "basecoat/dropdownMenu.jte",
@@ -341,11 +338,23 @@ class BasecoatTemplatesTest {
                 .rootCause()
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("triggerText and triggerContent are exclusive");
-        assertThatThrownBy(() ->
-                        render("basecoat/dialog.jte", Map.of("id", "dlg", "trigger", "Open", "triggerContent", ICON)))
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+            strings = {"basecoat/dialog.jte", "basecoat/alertDialog.jte", "basecoat/drawer.jte", "basecoat/sheet.jte"})
+    void dialogFamilyTriggersRenderEitherTextOrContent(String template) {
+
+        assertThat(render(template, Map.of("id", "dlg", "triggerText", "<Open>")))
+                .contains("showModal()\" > &lt;Open&gt; </button>");
+        assertThat(render(template, Map.of("id", "dlg", "triggerContent", ICON)))
+                .contains("showModal()\" > <svg class=\"icon\"></svg> </button>");
+        assertThat(render(template, Map.of("id", "dlg"))).doesNotContain("showModal()");
+
+        assertThatThrownBy(() -> render(template, Map.of("id", "dlg", "triggerText", "Open", "triggerContent", ICON)))
                 .rootCause()
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("trigger and triggerContent are exclusive");
+                .hasMessage("triggerText and triggerContent are exclusive");
     }
 
     @Test
@@ -723,7 +732,7 @@ class BasecoatTemplatesTest {
                 Map.of(
                         "id",
                         "alert",
-                        "trigger",
+                        "triggerText",
                         "Delete",
                         "title",
                         "Sure?",

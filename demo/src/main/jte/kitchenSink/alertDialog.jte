@@ -2,7 +2,7 @@
 
 @template.basecoat.alertDialog(
     id = "demo-alert-dialog",
-    trigger = "Show Dialog",
+    triggerText = "Show Dialog",
     title = "Are you absolutely sure?",
     description = "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
     triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),

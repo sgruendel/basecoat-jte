@@ -2,7 +2,7 @@
 
 @template.basecoat.dialog(
     id = "demo-dialog-edit-profile",
-    trigger = "Open Dialog",
+    triggerText = "Open Dialog",
     title = "Edit profile",
     description = "Make changes to your profile here. Click save when you're done.",
     triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),

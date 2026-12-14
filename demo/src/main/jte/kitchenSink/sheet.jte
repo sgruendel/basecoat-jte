@@ -2,7 +2,7 @@
 
 @template.basecoat.sheet(
     id = "sheet-profile",
-    trigger = "Open",
+    triggerText = "Open",
     title = "Edit profile",
     description = "Make changes to your profile here. Click save when you're done.",
     triggerAttrs = Map.of("class", "btn", "data-variant", "outline"),

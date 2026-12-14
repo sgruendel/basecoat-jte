@@ -5,8 +5,8 @@
   closing.
 
   @param id {string} - Unique identifier for the sheet.
-  @param trigger {string} [optional] - Text for the button that opens the sheet.
-  @param triggerContent {Content} [optional] - Rich content for the button that opens the sheet, instead of trigger.
+  @param triggerText {string} [optional] - Text for the button that opens the sheet.
+  @param triggerContent {Content} [optional] - Rich content for the button that opens the sheet, instead of triggerText.
   @param title {string} [optional] - Title displayed in the header and referenced by aria-labelledby.
   @param description {string} [optional] - Description displayed below the title and referenced by aria-describedby.
   @param side {string} [optional] [default="right"] - Edge to attach to: top, right, bottom, or left.
@@ -25,7 +25,7 @@
 @import java.util.Map
 
 @param String id
-@param String trigger = null
+@param String triggerText = null
 @param Content triggerContent = null
 @param String title = null
 @param String description = null
@@ -42,7 +42,7 @@
 @template.basecoat.dialogRender(
     component = "sheet",
     id = id,
-    trigger = trigger,
+    triggerText = triggerText,
     triggerContent = triggerContent,
     title = title,
     description = description,
