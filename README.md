@@ -16,7 +16,7 @@ JTE templates for [Basecoat](https://basecoatui.com/) components, using
 [Lucide for JTE](https://github.com/sgruendel/lucide-jte) for icons.
 
 Compatible with [Basecoat 1.4.6](https://github.com/hunvreus/basecoat/releases/tag/1.4.6) and
-[Lucide for JTE 1.88.0](https://github.com/sgruendel/lucide-jte/releases/tag/v1.88.0).
+[Lucide for JTE 1.93.0](https://github.com/sgruendel/lucide-jte/releases/tag/v1.93.0).
 
 ## What This Repo Contains
 
@@ -58,7 +58,7 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    <dependency>
        <groupId>io.github.sgruendel</groupId>
        <artifactId>lucide-jte</artifactId>
-       <version>1.88.0</version>
+       <version>1.93.0</version>
    </dependency>
    ```
 
@@ -66,7 +66,7 @@ shadcn/ui components. The library provides the Java classes they need, so you do
 
    ```kotlin
    implementation("io.github.sgruendel:basecoat-jte:1.4.6")
-   implementation("io.github.sgruendel:lucide-jte:1.88.0")
+   implementation("io.github.sgruendel:lucide-jte:1.93.0")
    ```
 
 2. Copy `demo/src/main/jte/basecoat/` from the matching `vX.Y.Z` tag into your project's `src/main/jte/basecoat/`. The
