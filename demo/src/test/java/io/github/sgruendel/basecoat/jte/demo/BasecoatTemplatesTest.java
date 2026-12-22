@@ -522,6 +522,22 @@ class BasecoatTemplatesTest {
     }
 
     @Test
+    void tabsDefaultToHorizontalOrientationUnlessSet() {
+
+        final var tablistAttrs = new HashMap<String, Object>();
+        final Map<String, Object> params = Map.of("id", "demo", "tablistAttrs", tablistAttrs);
+        assertThat(render("basecoat/tabs.jte", params)).contains("aria-orientation=\"horizontal\"");
+
+        tablistAttrs.put("aria-orientation", null);
+        assertThat(render("basecoat/tabs.jte", params)).contains("aria-orientation=\"horizontal\"");
+
+        tablistAttrs.put("aria-orientation", "vertical");
+        assertThat(render("basecoat/tabs.jte", params))
+                .contains("aria-orientation=\"vertical\"")
+                .doesNotContain("horizontal");
+    }
+
+    @Test
     void tabPanelsDoNotCarryAriaSelected() {
 
         final var html = render(

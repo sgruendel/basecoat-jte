@@ -32,7 +32,7 @@
 
 !{
     final String orientation;
-    if (tablistAttrs != null && tablistAttrs.containsKey("aria-orientation")) {
+    if (JteHelper.hasAttr(tablistAttrs, "aria-orientation")) {
       orientation = tablistAttrs.get("aria-orientation").toString();
     } else {
       orientation = "horizontal";
