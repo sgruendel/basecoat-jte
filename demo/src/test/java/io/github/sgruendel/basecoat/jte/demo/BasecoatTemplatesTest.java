@@ -110,6 +110,18 @@ class BasecoatTemplatesTest {
     }
 
     @Test
+    void singleSelectWithoutOptionsClearsSelectedValue() {
+
+        final var params = new HashMap<String, Object>();
+        params.put("id", "fruit");
+        params.put("selected", "banana");
+        assertThat(render("basecoat/select.jte", params)).contains("name=\"fruit-value\" value=\"\"");
+
+        params.put("items", List.of());
+        assertThat(render("basecoat/select.jte", params)).contains("name=\"fruit-value\" value=\"\"");
+    }
+
+    @Test
     void selectTriggerShowsContentOfOptionWithoutTextLabel() {
 
         final var html = render(
