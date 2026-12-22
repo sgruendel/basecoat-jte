@@ -3,7 +3,8 @@
  *
  * <ul>
  *   <li>{@link io.github.sgruendel.basecoat.jte.BasecoatItem} describes the items passed to the select, combobox,
- *       dropdown menu, command, and sidebar templates
+ *       command, dropdown menu, context menu, menubar, sidebar, and navigation menu templates
+ *   <li>{@link io.github.sgruendel.basecoat.jte.BasecoatMenu} describes the menus passed to the menubar template
  *   <li>{@link io.github.sgruendel.basecoat.jte.BasecoatTab} describes the tabs passed to the tabs template
  *   <li>{@link io.github.sgruendel.basecoat.jte.BasecoatToast} describes the toasts passed to the toaster template
  *   <li>{@link io.github.sgruendel.basecoat.jte.JteHelper} renders HTML attribute maps safely
