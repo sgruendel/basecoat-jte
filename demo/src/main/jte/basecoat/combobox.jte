@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.6/src/templates/nunjucks/combobox.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.5.0/src/templates/nunjucks/combobox.njk --%>
 <%--
   Renders an input-first combobox component.
 

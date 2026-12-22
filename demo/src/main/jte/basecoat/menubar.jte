@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.6/src/templates/nunjucks/menubar.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.5.0/src/templates/nunjucks/menubar.njk --%>
 <%--
   Renders a menubar: a labelled bar of menus, each with a button and the menu it opens. Arrow keys move between the
   menus, so only the first button is in the tab order.

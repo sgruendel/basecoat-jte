@@ -6,7 +6,7 @@
 
 @import static io.github.sgruendel.lucide.jte.LucideIcons.*
 
-<%-- https://github.com/hunvreus/basecoat/blob/1.4.6/site/src/docs/kitchen-sink.mdx --%>
+<%-- https://github.com/hunvreus/basecoat/blob/1.5.0/site/src/docs/kitchen-sink.mdx --%>
 !{
     var styles = List.of("Nova", "Vega", "Maia", "Lyra", "Mira", "Luma", "Sera", "Rhea");
     record Example(String id, String title, String classes, Content preview) {}

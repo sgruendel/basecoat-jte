@@ -6,7 +6,8 @@ const root = path.resolve(__dirname, '..');
 const libraryPom = 'basecoat-jte/pom.xml';
 const demoPom = 'demo/pom.xml';
 const templateDir = 'demo/src/main/jte/basecoat';
-const files = [libraryPom, demoPom, 'README.md', 'package.json', 'package-lock.json'];
+const kitchenSink = 'demo/src/main/jte/kitchenSink.jte';
+const files = [libraryPom, demoPom, kitchenSink, 'README.md', 'package.json', 'package-lock.json'];
 const basecoatPackage = 'basecoat-css';
 const projectVersion = /(<artifactId>basecoat-jte<\/artifactId>\s*<version>)([^<]+)(<\/version>)/;
 const templateSource = /(https:\/\/github\.com\/hunvreus\/basecoat\/blob\/)([^/\s]+)(\/)/g;
@@ -117,6 +118,15 @@ function sync(version, { projectRoot = root, check = false, install = npmInstall
         version,
     );
     updates.set('README.md', readme);
+
+    const sink = replaceField(
+        originals.get(kitchenSink),
+        kitchenSink,
+        'kitchen sink source link',
+        /(https:\/\/github\.com\/hunvreus\/basecoat\/blob\/)([^/\s]+)(\/site\/src\/docs\/kitchen-sink\.mdx)/,
+        version,
+    );
+    updates.set(kitchenSink, sink);
 
     for (const file of templates) {
         // Not every template has an upstream counterpart, so a missing link is fine.

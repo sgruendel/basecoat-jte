@@ -6,9 +6,11 @@ const { test } = require('node:test');
 const { sync } = require('./sync-version');
 
 const templateDir = 'demo/src/main/jte/basecoat';
+const kitchenSink = 'demo/src/main/jte/kitchenSink.jte';
 const files = [
     'basecoat-jte/pom.xml',
     'demo/pom.xml',
+    kitchenSink,
     'README.md',
     'package.json',
     'package-lock.json',
@@ -85,6 +87,11 @@ test('sync updates every release field and check mode accepts the result', (t) =
             .read(selectTemplate)
             .includes(`https://github.com/hunvreus/basecoat/blob/${version}/src/templates/nunjucks/select.njk`),
     );
+    assert.ok(
+        project
+            .read(kitchenSink)
+            .includes(`https://github.com/hunvreus/basecoat/blob/${version}/site/src/docs/kitchen-sink.mdx`),
+    );
     const pkg = JSON.parse(project.read('package.json'));
     assert.equal(pkg.version, version);
     assert.equal(pkg.dependencies['basecoat-css'], version);
@@ -132,6 +139,12 @@ test('check mode reports a stale Basecoat template link', (t) => {
     const project = fixture(t);
     project.write(selectTemplate, project.read(selectTemplate).replace(/(hunvreus\/basecoat\/blob\/)[^/]+/, '$19.9.9'));
     assert.throws(() => sync(undefined, { projectRoot: project.projectRoot, check: true }), /select\.jte/);
+});
+
+test('check mode reports a stale kitchen sink link', (t) => {
+    const project = fixture(t);
+    project.write(kitchenSink, project.read(kitchenSink).replace(/(hunvreus\/basecoat\/blob\/)[^/]+/, '$19.9.9'));
+    assert.throws(() => sync(undefined, { projectRoot: project.projectRoot, check: true }), /kitchenSink\.jte/);
 });
 
 test('check mode reports a stale basecoat-css dependency', (t) => {

@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.4.6/src/templates/nunjucks/navigation-menu.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.5.0/src/templates/nunjucks/navigation-menu.njk --%>
 <%--
   Renders a navigation menu: top-level links and buttons, each opening its own dropdown panel with a list of links.
 
