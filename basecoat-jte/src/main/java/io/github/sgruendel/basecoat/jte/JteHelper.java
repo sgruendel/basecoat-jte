@@ -200,6 +200,18 @@ public final class JteHelper {
         return Collections.unmodifiableMap(copy);
     }
 
+    /**
+     * Copies an attribute map, so later changes to it don't affect the item it was passed to. Unlike
+     * {@link Map#copyOf(Map)}, the copy keeps the insertion order and {@code null} values, which omit an attribute.
+     *
+     * @param attrs the attributes, may be {@code null}
+     * @return an unmodifiable copy of {@code attrs}, or {@code null} if {@code attrs} is {@code null}
+     */
+    static Map<?, ?> copyAttrs(final Map<?, ?> attrs) {
+
+        return attrs == null ? null : Collections.unmodifiableMap(new LinkedHashMap<>(attrs));
+    }
+
     private static void requireHtmlAttrName(final String name) {
 
         if (name == null || !HTML_ATTR_NAME.matcher(name).matches()) {

@@ -11,6 +11,7 @@ import gg.jte.Content;
 import io.github.sgruendel.basecoat.jte.BasecoatToast.Button;
 import io.github.sgruendel.basecoat.jte.BasecoatToast.Category;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -104,5 +105,14 @@ class BasecoatToastTest {
                                 Map.of("data-x", "1"),
                                 false)
                         .withAttr("data-y", "2"));
+    }
+
+    @Test
+    void copiesAttrs() {
+
+        final var attrs = new HashMap<>(Map.of("data-x", "1"));
+        final var toast = BasecoatToast.of(Category.INFO, "Title").withAttrs(attrs);
+        attrs.clear();
+        assertEquals(Map.of("data-x", "1"), toast.attrs());
     }
 }

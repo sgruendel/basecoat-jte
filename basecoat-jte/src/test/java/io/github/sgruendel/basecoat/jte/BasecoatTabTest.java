@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import gg.jte.Content;
+import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -88,5 +89,15 @@ class BasecoatTabTest {
         final var tab = BasecoatTab.of("Tab").withTabAttr("disabled", true);
         assertTrue(tab.isDisabled());
         assertFalse(tab.withTabAttr("disabled", null).isDisabled());
+    }
+
+    @Test
+    void copiesAttrs() {
+
+        final var attrs = new HashMap<>(Map.of("data-x", "1"));
+        final var tab = BasecoatTab.of("Tab").withTabAttrs(attrs).withPanelAttrs(attrs);
+        attrs.clear();
+        assertEquals(Map.of("data-x", "1"), tab.tabAttrs());
+        assertEquals(Map.of("data-x", "1"), tab.panelAttrs());
     }
 }

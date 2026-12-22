@@ -7,7 +7,7 @@ import java.util.Map;
 /**
  * A toast rendered initially by the toaster template, with the same fields as the toast template parameters and the
  * toast objects of Basecoat's Nunjucks {@code toaster()} macro. Optional fields are set with {@code with*} methods,
- * each returning a new toast.
+ * each returning a new toast. A toast is immutable and copies the attribute map passed to it.
  *
  * @param category the category, which determines the icon and ARIA role; {@code null} for a toast without category and
  *     icon
@@ -33,6 +33,12 @@ public record BasecoatToast(
 
     /** Duration that keeps a toast open until it is dismissed, rendered as {@code data-duration="-1"}. */
     public static final Duration PERSISTENT = Duration.ofMillis(-1);
+
+    /** Creates a toast. */
+    public BasecoatToast {
+
+        attrs = JteHelper.copyAttrs(attrs);
+    }
 
     /**
      * Creates a toast with a title and a close button.

@@ -6,7 +6,8 @@ import java.util.Map;
 /**
  * A tab of the tabs template, consisting of the tab button and its panel. The tab button shows either plain
  * text, which is HTML-escaped, or rich content, so exactly one of {@code tabText} and {@code tabContent} must be set.
- * Optional fields are set with {@code with*} methods, each returning a new tab.
+ * Optional fields are set with {@code with*} methods, each returning a new tab. A tab is immutable and copies the
+ * attribute maps passed to it.
  *
  * @param tabText the tab button text; {@code null} if {@code tabContent} is set
  * @param tabContent rich tab button content; {@code null} if {@code tabText} is set
@@ -28,6 +29,8 @@ public record BasecoatTab(String tabText, Content tabContent, Map<?, ?> tabAttrs
         if ((tabText == null) == (tabContent == null)) {
             throw new IllegalArgumentException("exactly one of tabText and tabContent is required");
         }
+        tabAttrs = JteHelper.copyAttrs(tabAttrs);
+        panelAttrs = JteHelper.copyAttrs(panelAttrs);
     }
 
     /**

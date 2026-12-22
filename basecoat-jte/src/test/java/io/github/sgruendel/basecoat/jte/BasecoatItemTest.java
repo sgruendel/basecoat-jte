@@ -15,6 +15,7 @@ import io.github.sgruendel.basecoat.jte.BasecoatItem.NavItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Option;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.RadioMenuItem;
 import io.github.sgruendel.basecoat.jte.BasecoatItem.Submenu;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -210,5 +211,49 @@ class BasecoatItemTest {
         assertEquals(Map.of("data-x", "1", "disabled", true), option.attrs());
         assertEquals(Map.of("disabled", true), option.withAttr("data-x", null).attrs());
         assertThrows(IllegalArgumentException.class, () -> option.withAttr("a b", "1"));
+    }
+
+    @Test
+    void itemsCopyListsAndAttrs() {
+
+        final Map<String, Object> attrs = new LinkedHashMap<>();
+        attrs.put("data-x", "1");
+        attrs.put("title", null);
+        final List<BasecoatItem> items = new ArrayList<>(List.of(NavItem.of("Home", "/")));
+
+        final var group = new Group(null, "Group", attrs, items);
+        final var submenu = new Submenu("Submenu", null, null, false, null, attrs, items);
+        final var copies = List.of(
+                group.attrs(),
+                submenu.attrs(),
+                Option.of("Apple", "apple").withAttrs(attrs).attrs(),
+                MenuItem.of("Profile").withAttrs(attrs).attrs(),
+                CheckboxMenuItem.of("Status Bar", true).withAttrs(attrs).attrs(),
+                RadioMenuItem.of("Top", true).withAttrs(attrs).attrs(),
+                NavItem.of("Home", "/").withAttrs(attrs).attrs());
+        final var expectedAttrs = new LinkedHashMap<>(attrs);
+        attrs.put("data-y", "2");
+        items.clear();
+
+        for (final var copy : copies) {
+            assertEquals(expectedAttrs, copy);
+            assertThrows(UnsupportedOperationException.class, copy::clear);
+        }
+        for (final var copy : List.of(group.items(), submenu.items())) {
+            assertEquals(List.of(NavItem.of("Home", "/")), copy);
+            assertThrows(UnsupportedOperationException.class, copy::clear);
+        }
+    }
+
+    @Test
+    void itemListsMayBeNullButNotContainNull() {
+
+        assertNull(Group.of("Group", null).items());
+        assertNull(Submenu.of("Submenu", null).items());
+
+        final List<BasecoatItem> items = new ArrayList<>();
+        items.add(null);
+        assertThrows(NullPointerException.class, () -> Group.of(items));
+        assertThrows(NullPointerException.class, () -> Submenu.of("Submenu", items));
     }
 }

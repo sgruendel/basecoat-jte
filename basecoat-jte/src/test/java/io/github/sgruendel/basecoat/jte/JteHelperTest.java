@@ -208,4 +208,19 @@ class JteHelperTest {
         assertThrows(IllegalArgumentException.class, () -> JteHelper.withAttr(null, "", "1"));
         assertThrows(IllegalArgumentException.class, () -> JteHelper.withAttr(null, null, "1"));
     }
+
+    @Test
+    void copyAttrsKeepsOrderAndNullValues() {
+
+        final Map<String, Object> attrs = new LinkedHashMap<>();
+        attrs.put("title", "Save");
+        attrs.put("id", null);
+        attrs.put("class", "btn");
+
+        final var copy = JteHelper.copyAttrs(attrs);
+        attrs.clear();
+        assertEquals(List.of("title", "id", "class"), List.copyOf(copy.keySet()));
+        assertThrows(UnsupportedOperationException.class, copy::clear);
+        assertNull(JteHelper.copyAttrs(null));
+    }
 }

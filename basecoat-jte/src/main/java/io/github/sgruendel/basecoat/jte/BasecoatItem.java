@@ -22,7 +22,8 @@ import java.util.function.Function;
  * <p>Templates reject leaf types they don't render. Leaf labels are plain text and HTML-escaped; use the factories
  * taking {@link Content} for rich labels, which are rendered instead of the text label.
  *
- * <p>All items are immutable. Optional fields are set with {@code with*} methods, each returning a new item.
+ * <p>All items are immutable: they copy the lists and attribute maps passed to them, and lists must not contain
+ * {@code null}. Optional fields are set with {@code with*} methods, each returning a new item.
  */
 public sealed interface BasecoatItem {
 
@@ -38,6 +39,12 @@ public sealed interface BasecoatItem {
      * @param items the grouped items
      */
     record Group(String id, String label, Map<?, ?> attrs, List<? extends BasecoatItem> items) implements BasecoatItem {
+
+        public Group {
+
+            attrs = JteHelper.copyAttrs(attrs);
+            items = items == null ? null : List.copyOf(items);
+        }
 
         /**
          * Creates a group with a heading.
@@ -117,6 +124,7 @@ public sealed interface BasecoatItem {
         public Option {
 
             requireLabel(label, content);
+            attrs = JteHelper.copyAttrs(attrs);
         }
 
         /**
@@ -254,6 +262,7 @@ public sealed interface BasecoatItem {
         public MenuItem {
 
             requireLabel(label, content);
+            attrs = JteHelper.copyAttrs(attrs);
         }
 
         /**
@@ -449,6 +458,7 @@ public sealed interface BasecoatItem {
         public CheckboxMenuItem {
 
             requireLabel(label, content);
+            attrs = JteHelper.copyAttrs(attrs);
         }
 
         /**
@@ -546,6 +556,7 @@ public sealed interface BasecoatItem {
         public RadioMenuItem {
 
             requireLabel(label, content);
+            attrs = JteHelper.copyAttrs(attrs);
         }
 
         /**
@@ -649,6 +660,7 @@ public sealed interface BasecoatItem {
         public NavItem {
 
             requireLabel(label, content);
+            attrs = JteHelper.copyAttrs(attrs);
         }
 
         /**
@@ -763,6 +775,8 @@ public sealed interface BasecoatItem {
         public Submenu {
 
             requireLabel(label, content);
+            attrs = JteHelper.copyAttrs(attrs);
+            items = items == null ? null : List.copyOf(items);
         }
 
         /**
