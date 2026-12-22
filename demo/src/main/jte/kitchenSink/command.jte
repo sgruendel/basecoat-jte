@@ -10,7 +10,6 @@
 @template.basecoat.command(
     id = "demo-command-standalone",
     mainAttrs = Map.of("class", "border"),
-    inputAttrs = Map.of("autocorrect", "off"),
     items = List.of(
         Group.of(
             "Suggestions",

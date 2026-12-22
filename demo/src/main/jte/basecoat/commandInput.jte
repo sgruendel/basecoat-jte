@@ -17,6 +17,7 @@
         id="${id}-input"
         placeholder="${placeholder}"
         autocomplete="off"
+        autocorrect="off"
         spellcheck="false"
         aria-autocomplete="list"
         role="combobox"

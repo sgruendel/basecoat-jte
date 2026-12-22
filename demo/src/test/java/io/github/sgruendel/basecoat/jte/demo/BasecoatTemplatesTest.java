@@ -266,6 +266,14 @@ class BasecoatTemplatesTest {
                 .doesNotContain("data-keywords");
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"basecoat/command.jte", "basecoat/commandDialog.jte"})
+    void commandInputsDisableBrowserTextAssistance(String template) {
+
+        assertThat(render(template, Map.of("id", "command")))
+                .contains("autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\"");
+    }
+
     @Test
     void commandRendersKeywordsAndDisabledItems() {
 
