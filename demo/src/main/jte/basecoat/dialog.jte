@@ -8,7 +8,8 @@
   @param triggerContent {Content} [optional] - Rich content for the button that opens the dialog, instead of triggerText.
   @param title {string} [optional] - Title displayed in the header and referenced by aria-labelledby.
   @param description {string} [optional] - Description displayed below the title and referenced by aria-describedby.
-  @param dialogAttrs {object} [optional] - Additional HTML attributes for the <dialog> element.
+  @param dialogAttrs {object} [optional] - Additional HTML attributes for the <dialog> element. With closeOnOverlayClick,
+    its onclick and onpointerdown handlers run after the ones closing the dialog.
   @param triggerAttrs {object} [optional] - Additional HTML attributes for the trigger button.
   @param headerAttrs {object} [optional] - Additional HTML attributes for the header.
   @param bodyAttrs {object} [optional] - Additional HTML attributes for the body section.

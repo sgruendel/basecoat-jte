@@ -13,7 +13,8 @@
   @param description {string} [optional] - Description displayed below the title and referenced by aria-describedby.
   @param media {Content} [optional] - An icon or image, rendered in a <figure> in the header.
   @param side {string} [optional] - Edge to attach to, rendered as data-side; overrides data-side of dialogAttrs.
-  @param dialogAttrs {object} [optional] - Additional HTML attributes for the <dialog> element.
+  @param dialogAttrs {object} [optional] - Additional HTML attributes for the <dialog> element. With closeOnOverlayClick,
+    its onclick and onpointerdown handlers run after the ones closing the dialog.
   @param triggerAttrs {object} [optional] - Additional HTML attributes for the trigger button.
   @param headerAttrs {object} [optional] - Additional HTML attributes for the header.
   @param bodyAttrs {object} [optional] - Additional HTML attributes for the body section.
@@ -29,6 +30,7 @@
 @import gg.jte.Content
 @import io.github.sgruendel.basecoat.jte.JteHelper
 
+@import java.util.ArrayList
 @import java.util.List
 @import java.util.Map
 
@@ -65,13 +67,24 @@
     final var dialogDescriptionId = description != null ? id + "-description" : null;
     // an alert dialog keeps a role set by the caller, e.g. dialog for a non-urgent confirmation
     final var role = "alert-dialog".equals(component) && !JteHelper.hasAttr(dialogAttrs, "role") ? "alertdialog" : null;
-    // Only close if the press also started on the backdrop.
-    final var overlayClickHandlers = closeOnOverlayClick
-      ? Map.of(
-          "onpointerdown", "this.dataset.backdropPress = event.target === this",
-          "onclick", "if (event.target === this && this.dataset.backdropPress === 'true') this.close()"
-        )
-      : null;
+    final var renderedDialogAttrs = new ArrayList<String>(List.of("class"));
+    if (side != null) {
+      renderedDialogAttrs.add("data-side");
+    }
+    // Only close if the press also started on the backdrop. An element has one handler attribute per event, so append
+    // the caller's handlers.
+    final Map<String, String> overlayClickHandlers;
+    if (closeOnOverlayClick) {
+      overlayClickHandlers = Map.of(
+        "onpointerdown", "this.dataset.backdropPress = event.target === this"
+          + (JteHelper.hasAttr(dialogAttrs, "onpointerdown") ? "; " + dialogAttrs.get("onpointerdown") : ""),
+        "onclick", "if (event.target === this && this.dataset.backdropPress === 'true') this.close()"
+          + (JteHelper.hasAttr(dialogAttrs, "onclick") ? "; " + dialogAttrs.get("onclick") : "")
+      );
+      renderedDialogAttrs.addAll(overlayClickHandlers.keySet());
+    } else {
+      overlayClickHandlers = null;
+    }
 }
 
 @if(triggerText != null || triggerContent != null)
@@ -92,7 +105,7 @@
     aria-describedby="${dialogDescriptionId}"
     open="${open}"
     $unsafe{JteHelper.attrs(overlayClickHandlers)}
-    $unsafe{JteHelper.attrs(dialogAttrs, side != null ? List.of("class", "data-side") : List.of("class"))}
+    $unsafe{JteHelper.attrs(dialogAttrs, renderedDialogAttrs)}
 >
     <div>
         @if(title != null || description != null || media != null)
