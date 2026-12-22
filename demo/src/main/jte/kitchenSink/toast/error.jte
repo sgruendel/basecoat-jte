@@ -4,5 +4,5 @@
 @template.basecoat.toast(
     category = Category.ERROR,
     title = "Event has not been created",
-    cancel = Button.of("Dismiss", "close()")
+    cancel = Button.of("Dismiss")
 )
