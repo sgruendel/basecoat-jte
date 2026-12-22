@@ -105,6 +105,22 @@ class JteHelperTest {
     }
 
     @Test
+    void overlayClickHandlersIgnoreOmittedHandlersAndPreserveOtherAttributes() {
+
+        final Map<String, Object> attrs = new LinkedHashMap<>();
+        attrs.put("onClick", false);
+        attrs.put("ONPOINTERDOWN", null);
+        attrs.put("data-id", "123");
+
+        final var merged = JteHelper.withOverlayClickHandlers(attrs);
+        final var defaults = JteHelper.withOverlayClickHandlers(null);
+        assertEquals(defaults.get("onclick"), merged.get("onclick"));
+        assertEquals(defaults.get("onpointerdown"), merged.get("onpointerdown"));
+        assertEquals("123", merged.get("data-id"));
+        assertEquals(3, merged.size());
+    }
+
+    @Test
     void attrsHandlesBooleanAndNullValues() {
 
         final Map<String, Object> attrs = new LinkedHashMap<>();

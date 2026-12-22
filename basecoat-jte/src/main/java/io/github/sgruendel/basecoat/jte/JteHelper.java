@@ -5,6 +5,7 @@ import gg.jte.html.escape.Escape;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Pattern;
@@ -120,6 +121,33 @@ public final class JteHelper {
             return false;
         }
         return isRendered(key.toString(), attrs.get(key));
+    }
+
+    /**
+     * Adds handlers that close a dialog when a click starts and ends on its backdrop. Matches attribute names
+     * case-insensitively and appends the caller's trusted handlers after the built-in ones.
+     *
+     * @param attrs the dialog attributes, may be {@code null}
+     * @return an unmodifiable copy with the combined {@code onpointerdown} and {@code onclick} handlers
+     */
+    public static Map<?, ?> withOverlayClickHandlers(final Map<?, ?> attrs) {
+
+        final Map<Object, Object> merged = new LinkedHashMap<>();
+        merged.put("onpointerdown", "this.dataset.backdropPress = event.target === this");
+        merged.put("onclick", "if (event.target === this && this.dataset.backdropPress === 'true') this.close()");
+        if (attrs != null) {
+            attrs.forEach((key, value) -> {
+                final String name = key.toString().toLowerCase(Locale.ROOT);
+                if ("onclick".equals(name) || "onpointerdown".equals(name)) {
+                    if (isRendered(name, value)) {
+                        merged.put(name, merged.get(name) + "; " + value);
+                    }
+                } else {
+                    merged.put(key, value);
+                }
+            });
+        }
+        return Collections.unmodifiableMap(merged);
     }
 
     /**

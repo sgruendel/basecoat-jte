@@ -435,12 +435,15 @@ class BasecoatTemplatesTest {
     @ValueSource(strings = {"basecoat/dialog.jte", "basecoat/commandDialog.jte"})
     void dialogsRunHandlersSetByCallerAfterTheirOwn(String template) {
 
-        final var dialogAttrs = Map.of("onclick", "clicked()", "onpointerdown", "pressed()");
-        assertThat(render(template, Map.of("id", "dlg", "dialogAttrs", dialogAttrs)))
-                .contains("event.target === this; pressed()\"")
-                .contains("this.close(); clicked()\"")
-                .doesNotContain("onclick=\"clicked()\"")
-                .doesNotContain("onpointerdown=\"pressed()\"");
+        for (final var dialogAttrs : List.of(
+                Map.of("onclick", "clicked()", "onpointerdown", "pressed()"),
+                Map.of("onClick", "clicked()", "onPointerDown", "pressed()"))) {
+            assertThat(render(template, Map.of("id", "dlg", "dialogAttrs", dialogAttrs)))
+                    .contains("event.target === this; pressed()\"")
+                    .contains("this.close(); clicked()\"")
+                    .containsOnlyOnce("clicked()")
+                    .containsOnlyOnce("pressed()");
+        }
     }
 
     @Test

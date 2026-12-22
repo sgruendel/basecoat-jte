@@ -30,7 +30,6 @@
 @import gg.jte.Content
 @import io.github.sgruendel.basecoat.jte.JteHelper
 
-@import java.util.ArrayList
 @import java.util.List
 @import java.util.Map
 
@@ -67,24 +66,7 @@
     final var dialogDescriptionId = description != null ? id + "-description" : null;
     // an alert dialog keeps a role set by the caller, e.g. dialog for a non-urgent confirmation
     final var role = "alert-dialog".equals(component) && !JteHelper.hasAttr(dialogAttrs, "role") ? "alertdialog" : null;
-    final var renderedDialogAttrs = new ArrayList<String>(List.of("class"));
-    if (side != null) {
-      renderedDialogAttrs.add("data-side");
-    }
-    // Only close if the press also started on the backdrop. An element has one handler attribute per event, so append
-    // the caller's handlers.
-    final Map<String, String> overlayClickHandlers;
-    if (closeOnOverlayClick) {
-      overlayClickHandlers = Map.of(
-        "onpointerdown", "this.dataset.backdropPress = event.target === this"
-          + (JteHelper.hasAttr(dialogAttrs, "onpointerdown") ? "; " + dialogAttrs.get("onpointerdown") : ""),
-        "onclick", "if (event.target === this && this.dataset.backdropPress === 'true') this.close()"
-          + (JteHelper.hasAttr(dialogAttrs, "onclick") ? "; " + dialogAttrs.get("onclick") : "")
-      );
-      renderedDialogAttrs.addAll(overlayClickHandlers.keySet());
-    } else {
-      overlayClickHandlers = null;
-    }
+    final var attrs = closeOnOverlayClick ? JteHelper.withOverlayClickHandlers(dialogAttrs) : dialogAttrs;
 }
 
 @if(triggerText != null || triggerContent != null)
@@ -104,8 +86,7 @@
     aria-labelledby="${dialogTitleId}"
     aria-describedby="${dialogDescriptionId}"
     open="${open}"
-    $unsafe{JteHelper.attrs(overlayClickHandlers)}
-    $unsafe{JteHelper.attrs(dialogAttrs, renderedDialogAttrs)}
+    $unsafe{JteHelper.attrs(attrs, side != null ? List.of("class", "data-side") : List.of("class"))}
 >
     <div>
         @if(title != null || description != null || media != null)

@@ -33,24 +33,12 @@
 @param boolean open = false
 @param Content content = null
 
-!{
-    // Only close if the press also started on the backdrop. An element has one handler attribute per event, so append
-    // the caller's handlers.
-    final var overlayClickHandlers = Map.of(
-      "onpointerdown", "this.dataset.backdropPress = event.target === this"
-        + (JteHelper.hasAttr(dialogAttrs, "onpointerdown") ? "; " + dialogAttrs.get("onpointerdown") : ""),
-      "onclick", "if (event.target === this && this.dataset.backdropPress === 'true') this.close()"
-        + (JteHelper.hasAttr(dialogAttrs, "onclick") ? "; " + dialogAttrs.get("onclick") : "")
-    );
-}
-
 <dialog
     id="${id}"
     class="${JteHelper.classAppend("command-dialog", dialogAttrs)}"
     aria-label="${JteHelper.hasAttr(dialogAttrs, "aria-label") || JteHelper.hasAttr(dialogAttrs, "aria-labelledby") ? null : "Command menu"}"
     open="${open}"
-    $unsafe{JteHelper.attrs(overlayClickHandlers)}
-    $unsafe{JteHelper.attrs(dialogAttrs, List.of("class", "onpointerdown", "onclick"))}
+    $unsafe{JteHelper.attrs(JteHelper.withOverlayClickHandlers(dialogAttrs), "class")}
 >
     <div class="command">
         @template.basecoat.commandInput(
