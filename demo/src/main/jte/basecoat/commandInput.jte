@@ -10,6 +10,11 @@
 @param String placeholder
 @param Map<?, ?> inputAttrs = null
 
+!{
+    final boolean hasAutocorrect = inputAttrs != null && inputAttrs.keySet().stream()
+      .anyMatch(key -> "autocorrect".equalsIgnoreCase(key.toString()) && JteHelper.hasAttr(inputAttrs, key));
+}
+
 <header>
     ${lucideSearch()}
     <input
@@ -17,7 +22,7 @@
         id="${id}-input"
         placeholder="${placeholder}"
         autocomplete="off"
-        autocorrect="off"
+        autocorrect="${hasAutocorrect ? null : "off"}"
         spellcheck="false"
         aria-autocomplete="list"
         role="combobox"

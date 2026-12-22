@@ -268,10 +268,23 @@ class BasecoatTemplatesTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"basecoat/command.jte", "basecoat/commandDialog.jte"})
-    void commandInputsDisableBrowserTextAssistance(String template) {
+    void commandInputsDisableBrowserTextAssistanceByDefault(String template) {
 
         assertThat(render(template, Map.of("id", "command")))
                 .contains("autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\"");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"basecoat/command.jte", "basecoat/commandDialog.jte"})
+    void commandInputsRespectExplicitAutocorrect(String template) {
+
+        for (final var name : List.of("autocorrect", "autoCorrect")) {
+            assertThat(render(template, Map.of("id", "command", "inputAttrs", Map.of(name, "on"))))
+                    .contains(name + "=\"on\"")
+                    .doesNotContain("autocorrect=\"off\"");
+        }
+        assertThat(render(template, Map.of("id", "command", "inputAttrs", Map.of("autocorrect", false))))
+                .contains("autocorrect=\"off\"");
     }
 
     @Test
