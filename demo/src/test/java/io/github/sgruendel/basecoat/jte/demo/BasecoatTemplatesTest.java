@@ -94,6 +94,21 @@ class BasecoatTemplatesTest {
         assertThat(render(template, params)).contains("Apple").doesNotContain("Custom");
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"basecoat/select.jte", "basecoat/combobox.jte"})
+    void selectAndComboboxKeepSelectedValueOfCustomOptions(String template) {
+
+        final var params = new HashMap<String, Object>();
+        params.put("id", "fruit");
+        params.put("name", "fruit");
+        params.put("selected", "banana");
+        params.put("options", html("<div role=\"option\" data-value=\"banana\">Banana</div>"));
+        assertThat(render(template, params)).contains("<input type=\"hidden\" name=\"fruit\" value=\"banana\"");
+
+        params.put("items", List.of());
+        assertThat(render(template, params)).contains("<input type=\"hidden\" name=\"fruit\" value=\"banana\"");
+    }
+
     @Test
     void selectTriggerShowsContentOfOptionWithoutTextLabel() {
 

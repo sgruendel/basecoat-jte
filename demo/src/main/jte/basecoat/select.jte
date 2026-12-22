@@ -121,6 +121,9 @@
     if (multiple) {
       // Basecoat's select script reads and writes multiple values as a JSON array
       value = JsonHelper.write(selectedArray);
+    } else if ((items == null || items.isEmpty()) && !selectedArray.isEmpty()) {
+      // the values of custom options are unknown here; Basecoat's select script selects the option matching this value
+      value = selectedArray.getFirst();
     } else if (defaultOption != null && defaultOption.value() != null) {
       value = defaultOption.value();
     } else if (defaultOption != null && defaultOption.label() != null) {
