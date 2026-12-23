@@ -394,6 +394,10 @@ As with the Nunjucks macros, a `null` category renders a toast without category 
 icon button unless created with `withCloseButton(false)`. Use `Button.link(label, href)` for link buttons and
 `withDuration(BasecoatToast.PERSISTENT)` to keep a toast open.
 
+You can use `BasecoatToast` and `BasecoatToast.Button` for flash messages in sessions that use Java serialization.
+All supplied values must be serializable, including custom `gg.jte.Content` icons and attribute keys and values.
+If a value cannot be serialized, `ObjectOutputStream` throws `NotSerializableException`.
+
 To add toasts later, render `@template.basecoat.toast(...)` in a response and append it to the toaster, for example with
 htmx (`hx-target="#toaster" hx-swap="beforeend"`). The kitchen sink demo does this: its buttons fetch the example
 templates in `demo/src/main/jte/kitchenSink/toast`, served by `ToastController`.
