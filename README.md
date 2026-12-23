@@ -289,6 +289,21 @@ whose URL the optional `isCurrent` predicate accepts, including links in submenu
 rule to the app: `currentPath::equals` for an exact match, or a method of your own for prefix matches, query strings or
 context paths. It is only called for links with a URL, and `withCurrent(false)` can't override it.
 
+For links between pages that look like tabs, write the markup by hand. `tabs.jte` renders buttons that switch panels on
+the same page, like the Nunjucks macro. Basecoat's
+[navigation links](https://basecoatui.com/components/tabs/#navigation-links) need no JavaScript:
+
+```jte
+@param String currentPath
+
+<nav class="tabs" aria-label="Account">
+  <a href="/profile" aria-current="${"/profile".equals(currentPath) ? "page" : null}">Profile</a>
+  <a href="/billing" aria-current="${"/billing".equals(currentPath) ? "page" : null}">Billing</a>
+</nav>
+```
+
+JTE omits attributes that are `null`, so only the link to the current page gets `aria-current`.
+
 ### Items
 
 The select, combobox, dropdown menu, context menu, menubar, command, sidebar, and navigation menu templates take their
