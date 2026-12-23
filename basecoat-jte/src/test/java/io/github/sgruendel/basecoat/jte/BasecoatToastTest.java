@@ -10,8 +10,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import gg.jte.Content;
 import io.github.sgruendel.basecoat.jte.BasecoatToast.Button;
 import io.github.sgruendel.basecoat.jte.BasecoatToast.Category;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.NotSerializableException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.time.Duration;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -114,5 +121,45 @@ class BasecoatToastTest {
         final var toast = BasecoatToast.of(Category.INFO, "Title").withAttrs(attrs);
         attrs.clear();
         assertEquals(Map.of("data-x", "1"), toast.attrs());
+    }
+
+    @Test
+    void serializesTitleOnlyToast() throws IOException, ClassNotFoundException {
+
+        final var toast = BasecoatToast.of(Category.SUCCESS, "Saved");
+        assertEquals(toast, roundTrip(toast));
+    }
+
+    @Test
+    void serializationPreservesToastFieldsAndOrder() throws IOException, ClassNotFoundException {
+
+        final var toast = BasecoatToast.of(Category.INFO, "Event created", "Tomorrow at noon")
+                .withAction(Button.link("View", "/events/1"))
+                .withCancel(Button.of("Undo", "undo()"))
+                .withDuration(Duration.ofSeconds(10))
+                .withAttrs(Map.of("data-id", "1", "class", "event"))
+                .withCloseButton(false);
+        final var toasts = List.of(toast, BasecoatToast.of(Category.SUCCESS, "Invitations sent"));
+        assertEquals(toasts, roundTrip(toasts));
+    }
+
+    @Test
+    void serializationRejectsNonSerializableValues() {
+
+        final var toast = BasecoatToast.of(Category.INFO, "Saved");
+        final Content icon = output -> output.writeContent("<svg></svg>");
+        assertThrows(NotSerializableException.class, () -> roundTrip(toast.withIcon(icon)));
+        assertThrows(NotSerializableException.class, () -> roundTrip(toast.withAttr("data-x", new Object())));
+    }
+
+    private static Object roundTrip(final Object value) throws IOException, ClassNotFoundException {
+
+        final var bytes = new ByteArrayOutputStream();
+        try (var output = new ObjectOutputStream(bytes)) {
+            output.writeObject(value);
+        }
+        try (var input = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return input.readObject();
+        }
     }
 }

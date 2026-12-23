@@ -16,7 +16,7 @@ JTE templates for [Basecoat](https://basecoatui.com/) components, using
 [Lucide for JTE](https://github.com/sgruendel/lucide-jte) for icons.
 
 Compatible with [Basecoat 1.5.0](https://github.com/hunvreus/basecoat/releases/tag/1.5.0) and
-[Lucide for JTE 1.93.0](https://github.com/sgruendel/lucide-jte/releases/tag/v1.93.0).
+[Lucide for JTE 1.96.0](https://github.com/sgruendel/lucide-jte/releases/tag/v1.96.0).
 
 ## What This Repo Contains
 
@@ -58,7 +58,7 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    <dependency>
        <groupId>io.github.sgruendel</groupId>
        <artifactId>lucide-jte</artifactId>
-       <version>1.93.0</version>
+       <version>1.96.0</version>
    </dependency>
    ```
 
@@ -66,7 +66,7 @@ shadcn/ui components. The library provides the Java classes they need, so you do
 
    ```kotlin
    implementation("io.github.sgruendel:basecoat-jte:1.5.0")
-   implementation("io.github.sgruendel:lucide-jte:1.93.0")
+   implementation("io.github.sgruendel:lucide-jte:1.96.0")
    ```
 
 2. Copy `demo/src/main/jte/basecoat/` from the matching `vX.Y.Z` tag into your project's `src/main/jte/basecoat/`. The
@@ -393,6 +393,11 @@ Example toaster with an initial toast:
 As with the Nunjucks macros, a `null` category renders a toast without category and icon, and every toast has a close
 icon button unless created with `withCloseButton(false)`. Use `Button.link(label, href)` for link buttons and
 `withDuration(BasecoatToast.PERSISTENT)` to keep a toast open.
+
+You can use `BasecoatToast` and `BasecoatToast.Button` for flash messages in sessions that use Java serialization.
+All supplied values must be serializable, including custom `gg.jte.Content` icons and attribute keys and values.
+If a value cannot be serialized, `ObjectOutputStream` throws `NotSerializableException`. Lucide for JTE icons are
+serializable since version 1.96.0, so `withIcon(lucideRocket())` works in flash messages, too.
 
 To add toasts later, render `@template.basecoat.toast(...)` in a response and append it to the toaster, for example with
 htmx (`hx-target="#toaster" hx-swap="beforeend"`). The kitchen sink demo does this: its buttons fetch the example
