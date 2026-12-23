@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.5.0/src/templates/nunjucks/dialog.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.5.2/src/templates/nunjucks/dialog.njk --%>
 <%--
   Renders a drawer: an optional trigger button and a native <dialog> sliding in from an edge of the screen, with an
   optional header, body, and footer. Requires Basecoat's drawer script, which handles overlay clicks and animated

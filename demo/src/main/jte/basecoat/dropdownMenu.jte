@@ -1,4 +1,4 @@
-<%-- see https://github.com/hunvreus/basecoat/blob/1.5.0/src/templates/nunjucks/dropdown-menu.njk --%>
+<%-- see https://github.com/hunvreus/basecoat/blob/1.5.2/src/templates/nunjucks/dropdown-menu.njk --%>
 <%--
   Renders a dropdown menu component.
 
