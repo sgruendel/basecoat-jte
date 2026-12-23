@@ -77,8 +77,8 @@ shadcn/ui components. The library provides the Java classes they need, so you do
    The demo loads the base CSS and style pack separately so you can switch styles.
 
 To update, diff `demo/src/main/jte/basecoat/` between the old and new release tags and apply the changes to your copies.
-If you used `trigger` in calls to `dialog`, `alertDialog`, `drawer`, or `sheet`, rename it to `triggerText`.
-Calls using `triggerContent` need no changes.
+If you used `trigger` in calls to `dialog`, `alertDialog`, `drawer`, or `sheet`, rename it to `triggerText`. Calls using
+`triggerContent` need no changes.
 
 ## Differences from the Nunjucks Templates
 
@@ -146,8 +146,8 @@ Most of these templates support an `attrs`-style API through `Map<?, ?>` paramet
 to the rendered elements.
 
 For dropdown menus, popovers, and the dialog family, use `triggerText` for HTML-escaped plain text or `triggerContent`
-for rich JTE content. The context menu uses `targetText` and `targetContent` for its target. Passing both parameters
-in a pair throws an `IllegalArgumentException`.
+for rich JTE content. The context menu uses `targetText` and `targetContent` for its target. Passing both parameters in
+a pair throws an `IllegalArgumentException`.
 
 The sheet and drawer need Basecoat's drawer script, which `basecoat-css/all` includes.
 
@@ -337,8 +337,8 @@ are set with `with*` methods, for example
 combobox templates apply the same conversion to `selected` and each element of `selectedList`, so you can pass enum
 constants and numeric IDs directly.
 
-In this example, the select displays **In progress** and the combobox displays **Sam Lee**. With these selections,
-the controls submit `status=IN_PROGRESS` and `ownerId=42` when included in a form.
+In this example, the select displays **In progress** and the combobox displays **Sam Lee**. With these selections, the
+controls submit `status=IN_PROGRESS` and `ownerId=42` when included in a form.
 
 ```jte
 @import io.github.sgruendel.basecoat.jte.BasecoatItem.Option
@@ -409,10 +409,10 @@ As with the Nunjucks macros, a `null` category renders a toast without category 
 icon button unless created with `withCloseButton(false)`. Use `Button.link(label, href)` for link buttons and
 `withDuration(BasecoatToast.PERSISTENT)` to keep a toast open.
 
-You can use `BasecoatToast` and `BasecoatToast.Button` for flash messages in sessions that use Java serialization.
-All supplied values must be serializable, including custom `gg.jte.Content` icons and attribute keys and values.
-If a value cannot be serialized, `ObjectOutputStream` throws `NotSerializableException`. Lucide for JTE icons are
-serializable since version 1.96.0, so `withIcon(lucideRocket())` works in flash messages, too.
+You can use `BasecoatToast` and `BasecoatToast.Button` for flash messages in sessions that use Java serialization. All
+supplied values must be serializable, including custom `gg.jte.Content` icons and attribute keys and values. If a value
+cannot be serialized, `ObjectOutputStream` throws `NotSerializableException`. Lucide for JTE icons are serializable
+since version 1.96.0, so `withIcon(lucideRocket())` works in flash messages, too.
 
 To add toasts later, render `@template.basecoat.toast(...)` in a response and append it to the toaster, for example with
 htmx (`hx-target="#toaster" hx-swap="beforeend"`). The kitchen sink demo does this: its buttons fetch the example
@@ -427,8 +427,8 @@ of the eight Basecoat styles and toggle dark mode.
 Each example lives in `demo/src/main/jte/kitchenSink`. Register it in `kitchenSink.jte` using a kebab-case ID matching
 the camel-case file name, e.g. `date-picker` for `datePicker.jte`. Vite reads the same files for the Code tabs.
 
-Calendar and Date Picker use flatpickr. The Chart example uses Basecoat's Chart.js adapter (`basecoat-css/chart`).
-Toast buttons request JTE fragments from `ToastController` with htmx.
+Calendar and Date Picker use flatpickr. The Chart example uses Basecoat's Chart.js adapter (`basecoat-css/chart`). Toast
+buttons request JTE fragments from `ToastController` with htmx.
 
 The examples and chat avatars are adapted from [Basecoat](https://github.com/hunvreus/basecoat) under its
 [MIT license](demo/BASECOAT-LICENSE.md).
@@ -495,8 +495,8 @@ npm run build
 
 Open the demo at [http://localhost:8080](http://localhost:8080).
 
-Maven precompiles the JTE templates when you start the app. After editing a Kitchen Sink example, rerun
-`npm run build` to refresh its **Code** tab and restart Spring Boot with the Maven command above to update its preview.
+Maven precompiles the JTE templates when you start the app. After editing a Kitchen Sink example, rerun `npm run build`
+to refresh its **Code** tab and restart Spring Boot with the Maven command above to update its preview.
 
 ## Build
 
