@@ -418,6 +418,18 @@ To add toasts later, render `@template.basecoat.toast(...)` in a response and ap
 htmx (`hx-target="#toaster" hx-swap="beforeend"`). The kitchen sink demo does this: its buttons fetch the example
 templates in `demo/src/main/jte/kitchenSink/toast`, served by `ToastController`.
 
+### GraalVM Native Image
+
+The library JAR includes reachability metadata for the Java serialization of `BasecoatToast`, covering string and boxed
+primitive attribute values. Register your application's session models and any other attribute or icon types for
+serialization in your native image. Lucide for JTE includes the metadata for its icons. Java serialization in native
+images requires GraalVM for JDK 25 or newer.
+
+The component templates are compiled in your application, so their metadata has to come from there, too: add JTE's
+[`NativeResourcesExtension`](https://github.com/casid/jte/blob/main/docs/maven-plugin.md#native-resources-extension) to
+your build, with `gg.jte:jte-native-resources` as a dependency of the JTE Maven plugin. If you pass your own types to
+`JsonHelper`, register them for reflection.
+
 ## Kitchen Sink
 
 The demo follows the [Basecoat Kitchen Sink](https://basecoatui.com/kitchen-sink/). Use the sidebar to find a component,

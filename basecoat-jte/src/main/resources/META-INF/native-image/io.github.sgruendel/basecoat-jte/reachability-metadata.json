@@ -1,0 +1,23 @@
+{
+  "reflection": [
+    { "type": "io.github.sgruendel.basecoat.jte.BasecoatToast", "serializable": true },
+    { "type": "io.github.sgruendel.basecoat.jte.BasecoatToast$Button", "serializable": true },
+    { "type": "io.github.sgruendel.basecoat.jte.BasecoatToast$Category", "serializable": true },
+    { "type": "java.lang.Enum", "serializable": true },
+    { "type": "java.time.Duration", "serializable": true },
+    { "type": "java.time.Ser", "serializable": true },
+    { "type": "java.util.Collections$UnmodifiableMap", "serializable": true },
+    { "type": "java.util.HashMap", "serializable": true },
+    { "type": "java.util.LinkedHashMap", "serializable": true },
+    { "type": "java.lang.String", "serializable": true },
+    { "type": "java.lang.Boolean", "serializable": true },
+    { "type": "java.lang.Character", "serializable": true },
+    { "type": "java.lang.Number", "serializable": true },
+    { "type": "java.lang.Byte", "serializable": true },
+    { "type": "java.lang.Short", "serializable": true },
+    { "type": "java.lang.Integer", "serializable": true },
+    { "type": "java.lang.Long", "serializable": true },
+    { "type": "java.lang.Float", "serializable": true },
+    { "type": "java.lang.Double", "serializable": true }
+  ]
+}
